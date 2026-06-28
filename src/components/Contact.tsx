@@ -1,60 +1,52 @@
 "use client";
 
+import Section from "./Section";
 import RevealOnScroll from "./RevealOnScroll";
+import {
+  MailIcon,
+  LinkedInIcon,
+  ArrowUpRightIcon,
+} from "./Icons";
 
 const links = [
-  { label: "omjade2854@gmail.com", href: "mailto:omjade2854@gmail.com" },
-  { label: "github.com/Omjade", href: "https://github.com/Omjade" },
-  { label: "linkedin.com/in/om-jade", href: "https://linkedin.com/in/om-jade" },
-  { label: "@omjade2854", href: "https://x.com/omjade2854" },
+  { label: "omjade2854@gmail.com", href: "mailto:omjade2854@gmail.com", sub: "Email", Icon: MailIcon },
+  { label: "linkedin.com/in/om-jade", href: "https://www.linkedin.com/in/om-jade/", sub: "LinkedIn", Icon: LinkedInIcon },
 ];
 
 export default function Contact() {
   return (
-    <section id="contact" className="py-24 md:py-32">
-      <div className="max-w-4xl mx-auto px-6 lg:pl-28">
-        <RevealOnScroll>
-          <p className="font-mono text-xs tracking-[0.08em] uppercase text-accent mb-4">
-            CONTACT
-          </p>
-          <h2 className="font-mono font-medium text-[2rem] text-text-primary mb-6">
-            Let's talk.
-          </h2>
-          <p className="text-text-secondary text-base leading-[1.7] mb-10 max-w-xl">
-            Open to full-time roles in Generative AI Engineering, Agentic AI,
-            Machine Learning, and Data Science. Based in Nashik, India —
-            remote-ready.
-          </p>
-        </RevealOnScroll>
-
-        <RevealOnScroll>
-          <div className="flex flex-col gap-3">
-            {links.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                target={link.href.startsWith("mailto") ? undefined : "_blank"}
-                rel={
-                  link.href.startsWith("mailto")
-                    ? undefined
-                    : "noopener noreferrer"
-                }
-                className="font-mono text-lg text-text-secondary hover:text-accent transition-colors w-fit"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-        </RevealOnScroll>
-      </div>
-
-      <footer className="mt-24 border-t border-border py-8">
-        <div className="max-w-4xl mx-auto px-6 lg:pl-28">
-          <p className="font-mono text-xs text-text-tertiary">
-            Om Vinayak Jade — Built with care. 2026
-          </p>
+    <Section
+      id="contact"
+      label="Contact"
+      heading="Let's talk."
+      intro="Open to full-time roles in Generative AI Engineering, Agentic AI, Machine Learning, and Data Science. Based in Nashik, India, remote ready."
+    >
+      <RevealOnScroll delay={0.1}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {links.map(({ label, href, sub, Icon }) => (
+            <a
+              key={label}
+              href={href}
+              target={href.startsWith("mailto") ? undefined : "_blank"}
+              rel={href.startsWith("mailto") ? undefined : "noopener noreferrer"}
+              className="card-hover group flex items-center gap-4 p-4 sm:p-5 rounded-xl border border-border bg-bg-card hover:border-border-hover"
+            >
+              <span className="flex items-center justify-center w-10 h-10 rounded-lg bg-bg-secondary border border-border/60 text-accent shrink-0 group-hover:bg-accent group-hover:text-bg-primary transition-all duration-300">
+                <Icon width={17} height={17} />
+              </span>
+              <span className="flex flex-col min-w-0">
+                <span className="font-mono text-[10px] text-text-tertiary uppercase tracking-wider">
+                  {sub}
+                </span>
+                <span className="font-mono text-sm text-text-secondary group-hover:text-accent transition-colors duration-300 truncate">
+                  {label}
+                </span>
+              </span>
+              <ArrowUpRightIcon className="ml-auto text-text-tertiary group-hover:text-accent transition-colors duration-300 shrink-0" />
+            </a>
+          ))}
         </div>
-      </footer>
-    </section>
+      </RevealOnScroll>
+    </Section>
   );
 }
