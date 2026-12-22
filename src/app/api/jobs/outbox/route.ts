@@ -4,7 +4,8 @@ import { requireCron } from "@/server/handle-form";
 
 export const dynamic = "force-dynamic";
 
-// Vercel Cron, every 5 minutes: retries deliveries that are due.
+// Vercel Cron, once a day (the free plan allows no more): a safety net for quiet days.
+// Normal retries run from site traffic, see retryDue in src/server/outbox.ts.
 export async function GET(req: NextRequest) {
   const denied = requireCron(req);
   if (denied) return denied;

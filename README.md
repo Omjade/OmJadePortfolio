@@ -38,7 +38,7 @@ Every entry is saved first and delivered after, with retries. The browser and th
 | --- | --- |
 | `/api/subscribe`, `/api/contact` | Check, save, queue emails |
 | `/api/webhooks/gumroad`, `/calcom`, `/kit` | Sales, bookings, unsubscribes |
-| `/api/jobs/outbox` | Retry deliveries, every 5 minutes |
+| `/api/jobs/outbox` | Retry deliveries, daily. Page views and forms also retry what is due, at most every 5 minutes |
 | `/api/jobs/summary`, `/api/jobs/prices` | Daily email to Om, daily price check |
 | `/api/health` | Uptime check |
 

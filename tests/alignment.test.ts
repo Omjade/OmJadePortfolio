@@ -25,6 +25,9 @@ describe("frontend, backend and docs match", () => {
     for (const t of all(code, /contact\?topic=([a-z-]+)/g)) expect(contactTopics).toContain(t);
     expect(all(read("src/designs/contact/Rise.tsx"), /name="topic" defaultValue="([^"]+)"/g).sort()).toEqual([...contactTopics].sort());
   });
+  it("runs scheduled jobs at most once a day, or Vercel's free plan refuses the deployment", () => {
+    for (const c of JSON.parse(read("vercel.json")).crons) expect(c.schedule, c.path).toMatch(/^\d+ \d+ /);
+  });
   it("has a route for every scheduled job and form", () => {
     for (const c of JSON.parse(read("vercel.json")).crons) expect(fs.existsSync(`src/app${c.path}/route.ts`), c.path).toBe(true);
     for (const a of all(code, /action="(\/api\/[a-z/]+)"/g)) expect(fs.existsSync(`src/app${a}/route.ts`), a).toBe(true);

@@ -4,7 +4,7 @@ import type { z } from "zod";
 import { firstError, type FormResult } from "@/lib/forms";
 import { getDb } from "./db/client";
 import { humanCheck, ipHash, rateLimit, sameSite, secretOk } from "./guard";
-import { processOutbox } from "./outbox";
+import { processOutbox, retryDue } from "./outbox";
 
 // Shared path for every form: read, check, guard, save, respond, then deliver.
 // JSON requests (from the page) get JSON; plain form posts (no JavaScript) get a redirect to /thanks.
@@ -47,7 +47,10 @@ export async function handleForm<S extends z.ZodTypeAny>(
       return reply({ ok: false, message: "We couldn't confirm you're human. Please refresh the page and try again." }, 403);
     }
     const res = await save(parsed.data);
-    if (res.queued.length) after(() => processOutbox({ ids: res.queued }).catch((e) => console.error("[outbox] immediate run failed", e)));
+    after(async () => {
+      if (res.queued.length) await processOutbox({ ids: res.queued }).catch((e) => console.error("[outbox] immediate run failed", e));
+      await retryDue();
+    });
     return reply({ ok: true, message: res.message });
   } catch (e) {
     console.error(`[form:${name}] could not save`, e);

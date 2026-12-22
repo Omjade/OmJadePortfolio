@@ -70,6 +70,15 @@ export async function processOutbox(opts: { ids?: string[]; limit?: number } = {
   return result;
 }
 
+// Retries what is due, at most every 5 minutes per server. Called after page views and forms,
+// so retries stay quick without a frequent scheduled job.
+let lastRetry = 0;
+export async function retryDue() {
+  if (Date.now() - lastRetry < 5 * 60_000) return;
+  lastRetry = Date.now();
+  await processOutbox({ limit: 10 }).catch((e) => console.error("[outbox] retry run failed", e));
+}
+
 export async function enqueue(db: Pick<DB, "insert">, kind: OutboxKind, payload: Payload, dedupeKey?: string) {
   const rows = await db
     .insert(outbox)

@@ -1,5 +1,6 @@
 import { after, type NextRequest } from "next/server";
 import { getDb, schema } from "@/server/db/client";
+import { retryDue } from "@/server/outbox";
 import { ipHash, rateLimit, sameSite } from "@/server/guard";
 import { readSession, SESSION_COOKIE } from "@/lib/session";
 import { areaOf, channelOf, cleanHost, cleanPath, cleanTag, deviceOf, isBot } from "@/lib/visit";
@@ -37,6 +38,7 @@ export async function POST(req: NextRequest) {
     } catch (e) {
       console.error("[hit] not saved", e);
     }
+    await retryDue();
   });
   return done;
 }
