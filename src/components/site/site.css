@@ -34,14 +34,14 @@
 .oj-foot-brand .oj-logo { color: #F4F4F1; }
 .oj-foot-brand p { margin: 0; font-size: 15px; line-height: 1.6; color: #A3A6AD; max-width: 320px; }
 .oj-social { display: flex; flex-wrap: wrap; gap: 10px; }
-.oj-sq { width: 44px; height: 44px; border-radius: 999px; display: flex; align-items: center; justify-content: center; border: 1px solid #3A3B3F; flex: none; transition: background-color .3s ease, transform .3s ease; }
+.oj-sq { color: #F4F4F1; width: 44px; height: 44px; border-radius: 999px; display: flex; align-items: center; justify-content: center; border: 1px solid #3A3B3F; flex: none; transition: background-color .3s ease, transform .3s ease; }
 .oj-sq:hover { background: #C8F542; transform: translateY(-3px); }
-.oj-sq:hover svg { stroke: #0E0E0E; }
+.oj-sq:hover { color: #0E0E0E; }
 .oj-fl { display: flex; flex-direction: column; gap: 12px; font-size: 15px; min-width: 140px; }
 .oj-fl .mono { font: 500 12px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: #8A8C92; }
 .oj-fl a { color: #C9CAC4; text-decoration: none; transition: color .25s ease; }
 .oj-fl a:hover { color: #C8F542; }
-.oj-wordmark { font: 800 clamp(72px, 15vw, 196px)/.8 var(--f-tight); letter-spacing: -.055em; color: #F4F4F1; margin: 0; }
+.oj-wordmark { font: 800 clamp(60px, 11vw, 144px)/.8 var(--f-tight); letter-spacing: -.055em; color: #F4F4F1; margin: 0; }
 .oj-wordmark span { color: #C8F542; display: inline-block; animation: oj-hop 2.4s cubic-bezier(.3,0,.3,1) infinite; }
 .oj-foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 13px; color: #8A8C92; border-top: 1px solid #2A2B2E; padding-top: 24px; }
 .oj-foot-bottom nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { isLive, type SectionKey } from "@/lib/sections";
 import { site } from "@/lib/site";
+import BrandIcon, { type Brand } from "@/components/BrandIcon";
 import "./site.css";
 
 type L = { label: string; href: string; section?: SectionKey };
@@ -34,12 +35,12 @@ const columns: { title: string; links: L[] }[] = [
   },
 ];
 
-const social = [
-  { label: "Instagram", href: site.social.instagram, icon: <><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /></> },
-  { label: "YouTube", href: site.social.youtube, icon: <><rect x="2.5" y="5.5" width="19" height="13" rx="4" /><path d="M10 9.5l5 2.5-5 2.5z" /></> },
-  { label: "LinkedIn", href: site.social.linkedin, icon: <><rect x="3.5" y="3.5" width="17" height="17" rx="3" /><path d="M8 10.5v6M12 16.5v-3.5a2.5 2.5 0 0 1 5 0v3.5M12 10.5v6" /></> },
-  { label: "X", href: site.social.x, icon: <path d="M4 4l16 16M20 4L4 20" /> },
-  { label: "Facebook", href: site.social.facebook, icon: <><circle cx="12" cy="12" r="8.5" /><path d="M13.5 20.5V12h2.5M13.5 12V9.8a1.8 1.8 0 0 1 1.8-1.8h1.2M10.5 12h3" /></> },
+const social: { label: string; href: string; brand: Brand }[] = [
+  { label: "Instagram", href: site.social.instagram, brand: "instagram" },
+  { label: "YouTube", href: site.social.youtube, brand: "youtube" },
+  { label: "LinkedIn", href: site.social.linkedin, brand: "linkedin" },
+  { label: "X", href: site.social.x, brand: "x" },
+  { label: "Facebook", href: site.social.facebook, brand: "facebook" },
 ];
 
 const legal = [
@@ -62,9 +63,7 @@ export default function SiteFooter() {
             <div className="oj-social">
               {social.map((s) => (
                 <a key={s.label} href={s.href} className="oj-sq" aria-label={s.label} target="_blank" rel="noopener noreferrer me">
-                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F4F4F1" strokeWidth="1.8">
-                    {s.icon}
-                  </svg>
+                  <BrandIcon name={s.brand} />
                 </a>
               ))}
             </div>

@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
 const out = {};
-for (const dir of ["images", "logos"]) {
+for (const dir of ["images", "logos", "videos"]) {
   const abs = path.join("public", dir);
   if (!fs.existsSync(abs)) continue;
   for (const f of fs.readdirSync(abs).sort()) {

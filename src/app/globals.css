@@ -18,3 +18,14 @@ img { height: auto; }
 @supports (content-visibility: auto) {
   main :not(article) > section ~ section { content-visibility: auto; contain-intrinsic-size: auto 760px; }
 }
+
+/* ---- One type scale for the whole site (the designs ranged from 56 to 108 px). ----
+   Two classes of weight so it wins over each page's own sizes. */
+:root:root main h1:not(.mast-h, .pg-links *) { font-size: clamp(38px, calc(2.1vw + 30px), 62px) !important; line-height: 1.05 !important; letter-spacing: -.035em !important; }
+:root:root main h2:not(.legal *, .lt-guide *, .prose-sec *, .art *) { font-size: clamp(28px, calc(1.2vw + 23px), 42px) !important; line-height: 1.1 !important; letter-spacing: -.03em !important; }
+:root:root main h3 { font-size: clamp(18px, calc(.3vw + 17px), 22px) !important; line-height: 1.25 !important; letter-spacing: -.015em !important; }
+:root:root main .btn { min-height: 48px !important; padding-left: 22px; padding-right: 22px; font-size: 15px !important; }
+:root:root main .btn.b-line[style*="cursor"] { min-height: 42px !important; }
+/* no single stray words at the end of a paragraph or heading */
+p, li, dd { text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; }

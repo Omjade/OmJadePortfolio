@@ -37,6 +37,11 @@
 }
 .pg-store .nx .mono { display: block; margin-bottom: 14px; }
 /* contrast fixes (WCAG AA) */
-.pg-store .rl .stk { background: #D1206F; }
+.pg-store .rl .stk { background: #C2185B !important; }
 .pg-store .rl .rl-n { opacity: 1; }
 .pg-store .t2-top span { color: #A3A6AD; }
+.pg-store .prod-list .c-prod { max-width: none; }
+.pg-store .prod-list .c-prod:only-child { grid-template-columns: 300px minmax(0, 1fr); gap: 36px; padding: 22px; }
+.pg-store .prod-list .c-prod:only-child .cp-b b { font-size: 28px; }
+.pg-store .prod-list .c-prod:only-child .cp-b p { font-size: 17px; max-width: 520px; }
+@media (max-width: 760px) { .pg-store .prod-list .c-prod:only-child { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 16px; } }

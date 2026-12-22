@@ -81,7 +81,7 @@ export default function Acc() {
               A global community learning AI by building it. Real projects and people to ask when you're stuck.
             </p>
             <span style={{ display: "flex", alignItems: "baseline", gap: "10px" }}>
-              <span style={{ fontSize: "17px", color: "#6B6E75", textDecoration: "line-through" }}>
+              <span style={{ fontSize: "17px", color: "#55575C", textDecoration: "line-through" }}>
                 $9
               </span>
               <b className="disp" style={{ fontSize: "30px" }}>

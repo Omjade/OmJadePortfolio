@@ -1,3 +1,4 @@
+import StartWhenLoaded from "@/components/labs/StartWhenLoaded";
 import Link from "next/link";
 import { LabsFooter, LabsHeader } from "@/components/labs/LabsKit";
 import Hero from "./Hero";
@@ -10,6 +11,7 @@ export default function Lab() {
   return (
     <div className="lab">
       {" "}
+      <StartWhenLoaded />
       <LabsHeader />
       <main id="main">
       {" "}

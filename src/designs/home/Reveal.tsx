@@ -1,3 +1,4 @@
+import BrandIcon from "@/components/BrandIcon";
 import { site } from "@/lib/site";
 export default function Reveal() {
   return (
@@ -12,18 +13,14 @@ export default function Reveal() {
       </h2>
       {" "}
       <p style={{ margin: "0", fontSize: "17px", lineHeight: "1.6", color: "#A3A6AD", maxWidth: "460px" }}>
-        Reels for the quick version, YouTube for the deep dive, LinkedIn for AI at work. These previews show my newest post on each.
+        Reels for the quick version, YouTube for the deep dive, LinkedIn for AI at work. Some recent Shorts are below.
       </p>
       {" "}
       <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
         {" "}
         <a href={site.social.instagram} className="chip" target="_blank" rel="noopener noreferrer me">
           <span className="ic">
-            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" strokeWidth="2">
-              <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
-              <circle cx="12" cy="12" r="4" />
-              <circle cx="17.2" cy="6.8" r=".8" />
-            </svg>
+            <BrandIcon name="instagram" size={20} />
           </span>
           <span>
             <span className="nm">
@@ -37,10 +34,7 @@ export default function Reveal() {
         {" "}
         <a href={site.social.youtube} className="chip" target="_blank" rel="noopener noreferrer me">
           <span className="ic">
-            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" strokeWidth="2">
-              <rect x="2.5" y="5.5" width="19" height="13" rx="4" />
-              <path d="M10 9.5l5 2.5-5 2.5z" />
-            </svg>
+            <BrandIcon name="youtube" size={20} />
           </span>
           <span>
             <span className="nm">
@@ -54,10 +48,7 @@ export default function Reveal() {
         {" "}
         <a href={site.social.linkedin} className="chip" target="_blank" rel="noopener noreferrer me">
           <span className="ic">
-            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" strokeWidth="2">
-              <rect x="3.5" y="3.5" width="17" height="17" rx="3" />
-              <path d="M8 10.5v6M8 7.5v.1M12 16.5v-3.5a2.5 2.5 0 0 1 5 0v3.5M12 10.5v6" />
-            </svg>
+            <BrandIcon name="linkedin" size={20} />
           </span>
           <span>
             <span className="nm">
@@ -71,9 +62,7 @@ export default function Reveal() {
         {" "}
         <a href={site.social.x} className="chip" target="_blank" rel="noopener noreferrer me">
           <span className="ic">
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" strokeWidth="2.2">
-              <path d="M4 4l16 16M20 4L4 20" />
-            </svg>
+            <BrandIcon name="x" size={20} />
           </span>
           <span>
             <span className="nm">
@@ -87,10 +76,7 @@ export default function Reveal() {
         {" "}
         <a href={site.social.facebook} className="chip" target="_blank" rel="noopener noreferrer me">
           <span className="ic">
-            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" strokeWidth="2">
-              <circle cx="12" cy="12" r="8.5" />
-              <path d="M13.5 20.5V12h2.5M13.5 12V9.8a1.8 1.8 0 0 1 1.8-1.8h1.2M10.5 12h3" />
-            </svg>
+            <BrandIcon name="facebook" size={20} />
           </span>
           <span>
             <span className="nm">

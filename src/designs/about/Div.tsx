@@ -218,34 +218,26 @@ export default function Div() {
               </h2>
             </div>
             <p style={{ margin: "0", maxWidth: "380px", fontSize: "16px", lineHeight: "1.6", color: "#A3A6AD" }}>
-              Building, filming and testing. Real days, real setup.
+              Talks, demos and project days. Real rooms, real people.
             </p>
           </div>
           {" "}
           <div className="reveal" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "16px" }}>
             {" "}
-            <div className="g" style={{ gridRow: "span 2", aspectRatio: "3 / 4" }}>
-              <div data-picture-slot="" className="slot" style={{ width: "100%", height: "100%", background: "#1C1D20", color: "#A3A6AD" }}>
-                Filming a reel
-              </div>
+            <div className="g" style={{ gridRow: "span 2", position: "relative", minHeight: "100%" }}>
+              <Pic src="/images/om-jade-beyond-5.jpg" alt="Om Jade presenting a project" loading="lazy" sizes="(max-width: 700px) 60vw, 420px" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center", display: "block", position: "absolute", inset: 0 }} />
             </div>
             {" "}
             <div className="g" style={{ aspectRatio: "4 / 3" }}>
-              <div data-picture-slot="" className="slot" style={{ width: "100%", height: "100%", background: "#26272B", color: "#A3A6AD" }}>
-                Your desk setup
-              </div>
+              <Pic src="/images/om-jade-beyond-4.jpg" alt="Om Jade speaking on stage" loading="lazy" sizes="(max-width: 700px) 60vw, 420px" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "70% center", display: "block" }} />
             </div>
             {" "}
             <div className="g" style={{ aspectRatio: "4 / 3" }}>
-              <div data-picture-slot="" className="slot" style={{ width: "100%", height: "100%", background: "#1C1D20", color: "#A3A6AD" }}>
-                Screen of an agent you built
-              </div>
+              <Pic src="/images/om-jade-beyond-8.jpg" alt="Om Jade showing a project on a laptop" loading="lazy" sizes="(max-width: 700px) 60vw, 420px" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center", display: "block" }} />
             </div>
             {" "}
             <div className="g" style={{ gridColumn: "span 2", aspectRatio: "16 / 6" }}>
-              <div data-picture-slot="" className="slot" style={{ width: "100%", height: "100%", background: "#26272B", color: "#A3A6AD" }}>
-                A live session with the community
-              </div>
+              <Pic src="/images/om-jade-beyond-10.jpg" alt="An award presentation on stage" loading="lazy" sizes="(max-width: 700px) 60vw, 420px" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 62%", display: "block" }} />
             </div>
             {" "}
           </div>

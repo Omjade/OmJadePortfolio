@@ -14,3 +14,49 @@
   /* the views sticker stays, kept inside the screen */
   .pg-home .hero-pic .stk.views { display: flex !important; left: auto !important; right: 0; bottom: 0; max-width: calc(100% - 12px); }
 }
+/* real Shorts under the channels block */
+.pg-home .vrow { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+.pg-home .vrow a { color: #F4F4F1; display: flex; flex-direction: column; gap: 12px; }
+.pg-home .vrow-t { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: 18px; overflow: hidden; background: #1C1D20; }
+.pg-home .vrow-t img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.pg-home .vrow a:hover img { transform: scale(1.04); }
+.pg-home .vrow-t i { position: absolute; left: 12px; bottom: 12px; width: 38px; height: 38px; border-radius: 99px; background: #C8F542; color: #0E0E0E; display: grid; place-items: center; }
+.pg-home .vrow b { font: 700 15px/1.3 var(--f-tight); }
+@media (max-width: 1000px) {
+  .pg-home .vrow { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 40px -20px 0; padding: 0 20px 8px; scrollbar-width: none; }
+  .pg-home .vrow li { flex: 0 0 min(44vw, 190px); scroll-snap-align: center; }
+}
+/* the big email always fits its own column */
+.pg-home .mail { font-size: clamp(24px, 3.55vw, 48px); max-width: 100%; white-space: nowrap; }
+@media (max-width: 960px) { .pg-home .mail { font-size: clamp(24px, 7.4vw, 54px); } }
+/* hero stickers stay inside the content column below very wide windows */
+@media (max-width: 1400px) and (min-width: 701px) {
+  .pg-home .hero-pic .stk:not(.views) { max-width: 100%; }
+  .pg-home .hero-pic .stk:nth-of-type(odd):not(.views) { left: 0 !important; right: auto !important; }
+  .pg-home .hero-pic .stk:nth-of-type(even):not(.views) { right: 0 !important; left: auto !important; }
+}
+/* the highlight sits behind the letters and never covers the line above */
+.pg-home .hero-h { line-height: 1.08 !important; }
+.pg-home .hero-h .hl { padding: 0 .1em .03em; line-height: 1; display: inline-block; }
+@media (max-width: 900px) {
+  .pg-home .acc { height: auto; }
+  .pg-home .pn { flex: none !important; height: auto; min-height: 0; padding: 26px 24px 28px; justify-content: flex-start; gap: 14px; }
+  .pg-home .pn .mono { flex: none; overflow: visible; }
+  .pg-home .pn .more { overflow: visible; }
+}
+/* calmer supporting sizes */
+.pg-home .roles { font-size: clamp(22px, calc(1vw + 18px), 32px) !important; }
+.pg-home .pn .verb { font-size: 36px !important; }
+.pg-home .acc { height: 480px; }
+@media (max-width: 900px) { .pg-home .acc { height: auto; } }
+.pg-home .chip .nm { font-size: 18px; }
+.pg-home .chip .ic { width: 42px; height: 42px; color: #0E0E0E; }
+.pg-home .chip:hover .ic { color: #C8F542; }
+.pg-home .mail { font-size: clamp(22px, 2.5vw, 34px) !important; }
+.pg-home .hero-pic { height: 560px !important; }
+@media (max-width: 700px) { .pg-home .hero-pic { height: 460px !important; } }
+/* closed panels show just their number; the open one shows the full label */
+@media (min-width: 901px) {
+  .pg-home .pn .mono { max-width: 2.5ch; text-overflow: clip; }
+  .pg-home .acc:not(:hover) .pn.on .mono, .pg-home .pn:hover .mono { max-width: 100%; }
+}

@@ -27,3 +27,14 @@
 .pg-community .plan.best .pr s { color: #A3A6AD; }
 .pg-community .q p { color: #3F5210; }
 .pg-community .ladder .ld-t { background: #C9292F; }
+/* floating cards stay inside the screen below very wide windows */
+@media (max-width: 1400px) and (min-width: 641px) {
+  .pg-community .fl-card { left: 16px !important; right: auto !important; }
+  .pg-community .fl-card ~ .fl-card { left: auto !important; right: 16px !important; }
+}
+.pg-community .cert-in b, .pg-community .cert-in small, .pg-community .cert-in span { line-height: 1.35; }
+.pg-community .fl-card small { color: #55575C; }
+.pg-community .cert-in span { color: #A3A6AD; }
+.pg-community .tr-f .tr-s { color: #6B6E75 !important; font-size: 20px; }
+.pg-community .track:nth-child(7) .tr-s, .pg-community .tr-f .tr-s[style] { color: #A3A6AD !important; }
+@media (min-width: 1001px) { .pg-community .hx2-top { align-items: center; } }

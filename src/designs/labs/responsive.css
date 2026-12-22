@@ -7,3 +7,10 @@
   .pg-labs .lib-tabs label { flex: none; }
   .pg-labs .field { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* the hero demo starts after the page has loaded (StartWhenLoaded) */
+html:not(.demo-on) .pg-labs #demo *, html:not(.demo-on) .pg-labs #demo *::before, html:not(.demo-on) .pg-labs #demo *::after { animation-play-state: paused !important; }
+html:not(.demo-on) .pg-labs .ll { opacity: 1; }
+/* contrast (WCAG AA) */
+.pg-labs .code .c { color: #8FA39A !important; }
+.pg-labs .paper .mono, .pg-labs .white .mono { color: #4C5D55 !important; }
+.pg-labs #demo { margin-top: 44px; }

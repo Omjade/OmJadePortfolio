@@ -3,7 +3,8 @@
 .lk-wrap { max-width: 1240px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; }
 .lk a { text-decoration: none; }
 .lk-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 22px; border-radius: 999px; background: #6FDCAE; color: #07110E; font: 600 15px var(--f-sans); transition: transform .3s ease; }
-.lk-btn:hover { transform: translateY(-3px); color: #07110E; }
+.lk-btn:hover { transform: translateY(-3px); }
+.lk a.lk-btn, .lk a.lk-btn:hover { color: #07110E !important; }
 .lk-logo { color: #EFEBE1; font: 800 22px/1 var(--f-tight); letter-spacing: -.03em; white-space: nowrap; }
 .lk-logo i { color: #C9F543; font-style: normal; }
 .lk-hdr { border-bottom: 1px solid #16271F; position: relative; z-index: 20; }
@@ -46,8 +47,6 @@
 
 /* template pages */
 .pg-labs-service { background: #07110E; color: #EFEBE1; }
-.pg-labs-service .big { font-size: clamp(38px, 5.4vw, 60px) !important; line-height: 1.02 !important; }
-.pg-labs-service h1.big { font-size: clamp(42px, 6.2vw, 78px) !important; line-height: 1 !important; }
 .pg-labs-service .crumb a { color: inherit; }
 .lt-hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 56px; align-items: center; padding-top: 40px; padding-bottom: 96px; }
 .lt-hero > div { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
@@ -61,12 +60,16 @@
 .lt-chat { width: 100%; max-width: 420px; justify-self: end; background: #F4F0E7; color: #07110E; border-radius: 26px; padding: 22px; box-shadow: 0 30px 60px rgba(0,0,0,.5); display: flex; flex-direction: column; gap: 12px; }
 .lt-chat span:not(.mono) { background: #E4DECF; border-radius: 14px; padding: 12px 14px; font-size: 15px; line-height: 1.45; align-self: flex-start; }
 .lt-chat span.me { background: #6FDCAE !important; align-self: flex-end !important; }
-.lt-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.lt-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
 .lt-links a, .lt-links > div { border: 1px solid #1F342C; border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 10px; color: #EFEBE1; transition: border-color .25s ease, transform .25s ease; }
 .lt-links a:hover { border-color: #6FDCAE; transform: translateY(-4px); }
 .lt-links b { font: 800 22px/1.15 var(--f-tight); letter-spacing: -.02em; }
 .lt-links small { font-size: 15px; line-height: 1.55; color: #A8B7B0; }
-.lt-guide { max-width: 820px; display: flex; flex-direction: column; gap: 22px; padding-top: 32px; padding-bottom: 72px; margin: 0; }
+.lt-center { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; }
+.lt-center .lt-lead { border-left: 0; padding-left: 0; }
+.lt-center h1 { max-width: 1000px; }
+.lt-mid { justify-content: center; }
+.lt-guide { max-width: 820px; display: flex; flex-direction: column; gap: 22px; padding-top: 32px; padding-bottom: 72px; margin: 0 auto; }
 .lt-guide h2 { font: 800 clamp(26px, 3.4vw, 36px)/1.1 var(--f-tight); letter-spacing: -.03em; margin: 24px 0 0; }
 .lt-guide p, .lt-guide li { font-size: 18px; line-height: 1.7; color: #C7D1CB; margin: 0; }
 .lt-guide ul { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; }
@@ -84,14 +87,17 @@
 @media (max-width: 1000px) {
   .lt-hero, .lt-two { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .lt-chat { justify-self: start; }
-  .lt-grid3, .lt-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lt-grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
   .lt-hero { padding-bottom: 64px; }
-  .lt-grid3, .lt-links { grid-template-columns: minmax(0, 1fr); }
+  .lt-grid3 { grid-template-columns: minmax(0, 1fr); }
   .lt-card { padding: 22px 0; }
   .pg-labs-service .proc { grid-template-columns: minmax(0, 1fr); }
   .pg-labs-service .roi { font-size: 28px; }
   .pg-labs-service .inds { font-size: 28px !important; }
   .pg-labs-service .cta .btn, .pg-labs .cta .btn { width: 100%; }
 }
+.pg-labs-service .paper .mono, .pg-labs-service .white .mono { color: #4C5D55 !important; }
+.pg-labs-service .inds { font-size: clamp(22px, 2.3vw, 30px) !important; }
+.pg-labs-service .roi { font-size: clamp(22px, 2.3vw, 30px) !important; }

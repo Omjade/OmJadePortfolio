@@ -1,5 +1,5 @@
 .legal { padding-top: 32px; padding-bottom: 112px; display: flex; flex-direction: column; gap: 18px; }
-.legal > * { max-width: 820px; }
+.legal > * { width: 100%; max-width: 820px; align-self: center; box-sizing: border-box; }
 .legal-crumb { font-size: 14px; color: #55575C; }
 .legal-crumb a { color: #55575C; text-decoration: none; }
 .legal-crumb a:hover { color: #0E0E0E; }
@@ -12,3 +12,4 @@
 .legal p { margin: 0 0 12px; }
 .legal ul { margin: 0 0 12px; padding-left: 22px; }
 .legal a { color: #0E0E0E; }
+.legal h1, .legal-mono, .legal-intro, .legal-crumb { text-align: center; }

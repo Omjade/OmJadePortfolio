@@ -55,3 +55,9 @@
   .pg-portfolio .cl .ic { width: 40px; height: 40px; }
   .pg-portfolio .cl b { font-size: clamp(13px, 3.9vw, 16px); overflow-wrap: anywhere; }
 }
+/* contrast (WCAG AA) */
+.pg-portfolio .ab-path b { color: #55575C !important; }
+.pg-portfolio .ab-path .on b { color: #0E0E0E !important; }
+.pg-portfolio .pnum { color: #6B6E75 !important; font-size: 40px !important; }
+.pg-portfolio .hero .acts { gap: 10px; }
+:root:root .pg-portfolio .hero .acts .btn { padding-left: 16px; padding-right: 16px; }

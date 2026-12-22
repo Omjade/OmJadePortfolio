@@ -61,7 +61,7 @@ export function ServiceView({ s }: { s: Service }) {
         </div>
       </section>
       <Faq title={s.faqTitle} items={s.faq} />
-      <section className="wrap reveal lt-row" style={{ paddingTop: "24px", paddingBottom: "40px", alignItems: "center" }}>
+      <section className="wrap reveal lt-row lt-mid" style={{ paddingTop: "24px", paddingBottom: "40px", alignItems: "center" }}>
         <span className="mono" style={{ paddingRight: "8px" }}>Related</span>
         {s.related.map((r) => <Link key={r} href={`/labs/${r}`} className="btn b-line" style={{ minHeight: "44px" }}>{labsName(r)}</Link>)}
         {guides.map((g) => <Link key={g.slug} href={`/labs/guides/${g.slug}`} className="btn b-line" style={{ minHeight: "44px" }}>{g.name}</Link>)}
@@ -133,7 +133,7 @@ export function IndustryView({ x }: { x: Industry }) {
         </div>
       </section>
       <Faq title={x.faqTitle} items={x.faq} />
-      <section className="wrap reveal lt-row" style={{ paddingTop: "24px", paddingBottom: "40px", alignItems: "center" }}>
+      <section className="wrap reveal lt-row lt-mid" style={{ paddingTop: "24px", paddingBottom: "40px", alignItems: "center" }}>
         <span className="mono" style={{ paddingRight: "8px" }}>Services for you</span>
         {["ai-agents", "voice-agents", "ai-automation"].map((r) => <Link key={r} href={`/labs/${r}`} className="btn b-line" style={{ minHeight: "44px" }}>{labsName(r)}</Link>)}
       </section>
@@ -146,7 +146,7 @@ export function CountryView({ c }: { c: Country }) {
   return (
     <>
       <Crumb items={[{ name: "Locations", href: "/labs/locations" }, { name: c.name }]} />
-      <section className="wrap" style={{ paddingTop: "40px", paddingBottom: "80px", display: "flex", flexDirection: "column", gap: "24px", maxWidth: "1240px" }}>
+      <section className="wrap lt-center" style={{ paddingTop: "56px", paddingBottom: "80px" }}>
         <span className="mono rise">Locations · {c.name}</span>
         <h1 className="disp rise d1 big">AI automation agency <span className="lime">{c.place}.</span></h1>
         <p className="rise d2 lt-lead">{c.intro}</p>
@@ -167,7 +167,7 @@ export function CountryView({ c }: { c: Country }) {
       <section className="wrap lt-col" style={{ paddingTop: "96px", paddingBottom: "72px" }}>
         <Head kicker="Where to start" title="Good first projects." />
         <LinkCards items={c.starts} />
-        <p style={{ margin: 0, fontSize: "17px", lineHeight: 1.7, color: "#C7D1CB", maxWidth: "820px" }}>
+        <p style={{ margin: 0, fontSize: "17px", lineHeight: 1.7, color: "#C7D1CB", maxWidth: "820px", textAlign: "center", alignSelf: "center" }}>
           {c.cities.length > 1
             ? `We work remotely with teams in ${c.cities.slice(0, -1).join(", ")} and ${c.cities.at(-1)}, and everywhere in between.`
             : `We work remotely with teams across ${c.cities[0]}.`}
@@ -175,8 +175,8 @@ export function CountryView({ c }: { c: Country }) {
       </section>
       <Process />
       <Faq title={`Working with us ${c.place}`} items={c.faq} />
-      <p className="wrap" style={{ fontSize: "13px", color: "#8DA098", margin: "0 auto" }}>{c.note}</p>
-      <section className="wrap reveal lt-row" style={{ paddingTop: "24px", paddingBottom: "40px", alignItems: "center" }}>
+      <p className="wrap" style={{ textAlign: "center", fontSize: "13px", color: "#8DA098", margin: "0 auto" }}>{c.note}</p>
+      <section className="wrap reveal lt-row lt-mid" style={{ paddingTop: "24px", paddingBottom: "40px", alignItems: "center" }}>
         <span className="mono" style={{ paddingRight: "8px" }}>Services</span>
         {["ai-agents", "voice-agents", "ai-automation", "ai-consulting"].map((r) => <Link key={r} href={`/labs/${r}`} className="btn b-line" style={{ minHeight: "44px" }}>{labsName(r)}</Link>)}
       </section>
@@ -189,7 +189,7 @@ export function HubView({ name, title, intro, items }: { name: string; title: [s
   return (
     <>
       <Crumb items={[{ name }]} />
-      <section className="wrap" style={{ paddingTop: "40px", paddingBottom: "56px", display: "flex", flexDirection: "column", gap: "24px" }}>
+      <section className="wrap lt-center" style={{ paddingTop: "56px", paddingBottom: "56px" }}>
         <h1 className="disp rise d1 big">{title[0]}<span className="lime">{title[1]}</span></h1>
         <p className="rise d2 lt-lead">{intro}</p>
       </section>

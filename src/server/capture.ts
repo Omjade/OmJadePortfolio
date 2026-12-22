@@ -43,6 +43,14 @@ export async function captureSignup(input: SubscribeInput) {
     await tx.insert(consents).values({ personId: person.id, kind: input.list, text: consentText[input.list], page: input.page });
     const id = await enqueue(tx, "kit.subscribe", { email: input.email, name: input.name, list: input.list, source: input.source });
     if (id) queued.push(id);
+    if (input.list === "weekly" || input.list === "links") {
+      const kit = await enqueue(tx, "mail.confirm", {
+        to: input.email,
+        subject: "Your free AI starter kit",
+        text: `Hi${input.name ? ` ${input.name}` : ""},\n\nThanks for signing up. Here is your free AI starter kit: free courses, tools, prompts and a plan for your first week.\n\n${site.productionUrl}/starter-kit\n\nStart with one thing today. If you get stuck, reply to this email. I read every one.\n\nOm Jade\n${site.productionUrl}\n\nYou asked for this email on omjade.com. If that wasn't you, please ignore it.`,
+      }, `starter-kit-${input.email}-${new Date().toISOString().slice(0, 10)}`);
+      if (kit) queued.push(kit);
+    }
   });
   return { message: listWelcome[input.list] ?? "You're in.", queued };
 }

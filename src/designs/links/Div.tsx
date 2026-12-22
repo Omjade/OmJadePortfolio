@@ -1,3 +1,4 @@
+import BrandIcon from "@/components/BrandIcon";
 import SubscribeForm from "@/components/forms/SubscribeForm";
 import { live } from "@/lib/sections";
 import { offers } from "@/lib/site";
@@ -27,24 +28,12 @@ export default function Div() {
       {" "}
       <nav aria-label="Social profiles" style={{ display: "flex", gap: "10px" }}>
         {" "}
-        <a href="https://www.instagram.com/omjade_2854" className="soc" aria-label="Instagram">
-          IG
-        </a>
-        <a href="https://www.youtube.com/@OmJade2854" className="soc" aria-label="YouTube">
-          YT
-        </a>
-        <a href="https://www.linkedin.com/in/om-jade/" className="soc" aria-label="LinkedIn">
-          in
-        </a>
-        <a href="https://x.com/omjade2854" className="soc" aria-label="X">
-          X
-        </a>
-        <a href="https://www.facebook.com/people/Om-Jade/61584897874495/" className="soc" aria-label="Facebook">
-          FB
-        </a>
-        <a href="https://www.threads.com/@omjade_2854" className="soc" aria-label="Threads">
-          TH
-        </a>
+        <a href="https://www.instagram.com/omjade_2854" className="soc" aria-label="Instagram"><BrandIcon name="instagram" /></a>
+        <a href="https://www.youtube.com/@OmJade2854" className="soc" aria-label="YouTube"><BrandIcon name="youtube" /></a>
+        <a href="https://www.linkedin.com/in/om-jade/" className="soc" aria-label="LinkedIn"><BrandIcon name="linkedin" /></a>
+        <a href="https://x.com/omjade2854" className="soc" aria-label="X"><BrandIcon name="x" /></a>
+        <a href="https://www.facebook.com/people/Om-Jade/61584897874495/" className="soc" aria-label="Facebook"><BrandIcon name="facebook" /></a>
+        <a href="https://www.threads.com/@omjade_2854" className="soc" aria-label="Threads"><BrandIcon name="threads" /></a>
         {" "}
       </nav>
       {" "}
