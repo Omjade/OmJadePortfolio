@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { countries, guides, industries, services } from "@/content/labs";
 import { site } from "@/lib/site";
+import Year from "@/components/Year";
 import LabsMenu from "./LabsMenu";
 import "./labs-kit.css";
 
@@ -10,7 +11,10 @@ const nav = [
   { label: "Industries", href: "/labs/industries" },
   { label: "Locations", href: "/labs/locations" },
   { label: "Cost guides", href: "/labs/guides" },
+  { label: "Contact", href: "/labs/contact" },
 ];
+
+const footIndustries = ["healthcare", "dental-clinics", "real-estate", "ecommerce", "restaurants", "home-services", "law-firms"].flatMap((s) => industries.filter((x) => x.id === s));
 
 const Logo = () => (
   <Link href="/labs" className="lk-logo" aria-label="jade ai labs. home">
@@ -21,7 +25,7 @@ const Logo = () => (
 // "Book a free AI audit" appears exactly twice per page: here and in the closing block.
 export function LabsHeader({ current }: { current?: string }) {
   return (
-    <header className="lk lk-hdr">
+    <header className="lkit lk-hdr">
       <div className="lk-wrap">
         <Logo />
         <nav className="lk-nav" aria-label="Jade AI Labs">
@@ -37,7 +41,7 @@ export function LabsHeader({ current }: { current?: string }) {
           <span className="lk-logo">jade ai labs<i>.</i></span>
           <button type="button" className="lk-menu-btn" style={{ display: "inline-flex" }} popoverTarget="lk-menu" popoverTargetAction="hide">Close</button>
         </div>
-        <LabsMenu items={[{ label: "Jade AI Labs", href: "/labs" }, ...nav, { label: "Free audit", href: "/labs/book" }]} />
+        <LabsMenu items={[{ label: "Jade AI Labs", href: "/labs" }, ...nav, { label: "Free audit", href: "/labs/book" }, { label: "Community", href: "/community" }]} />
       </div>
     </header>
   );
@@ -51,28 +55,34 @@ export function LabsFooter() {
     </div>
   );
   return (
-    <footer className="lk lk-ft">
+    <footer className="lkit lk-ft">
       <div className="lk-wrap">
         <div className="lk-cols">
           <div>
             <Logo />
             <p>Jade AI Labs is a global AI agency that builds custom AI solutions end to end: agents, automation, software and whatever else your use case needs.</p>
-            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <Link href="/labs/contact" className="lk-ask">Contact the studio <span aria-hidden="true">→</span></Link>
           </div>
           {col("Services", services)}
-          {col("Industries", industries)}
+          <div>
+            <span className="lk-k">Industries</span>
+            {footIndustries.map((s) => <Link key={s.slug} href={`/labs/${s.slug}`}>{s.name}</Link>)}
+            <Link href="/labs/industries">All {industries.length} industries</Link>
+          </div>
           {col("Locations", countries.slice(0, 7))}
           <div>
             <span className="lk-k">More</span>
             <Link href="/labs/locations">All {countries.length} countries</Link>
             {guides.map((g) => <Link key={g.slug} href={`/labs/guides/${g.slug}`}>{g.name}</Link>)}
             <Link href="/labs/book">Free audit</Link>
+            <Link href="/labs/contact">Contact</Link>
+            <Link href="/community">Community</Link>
+            <Link href="/blog/topic/ai-for-business">AI for business</Link>
           </div>
         </div>
-        <Link href="/" className="lk-back">Built by Om Jade · Visit omjade.com <i aria-hidden="true">↗</i></Link>
         <div className="lk-big" aria-hidden="true" />
         <div className="lk-end">
-          <div>© {new Date().getFullYear()} Jade AI Labs. A studio by <Link href="/about">Om Jade</Link>.</div>
+          <div>© <Year /> Jade AI Labs. A studio by <Link href="/about">Om Jade</Link>.</div>
           <span>
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>
@@ -103,7 +113,7 @@ export const Head = ({ kicker, title }: { kicker: string; title: string }) => (
 
 export function Faq({ title, items }: { title: string; items: { q: string; a: string }[] }) {
   return (
-    <section className="wrap lt-two" style={{ paddingTop: "96px", paddingBottom: "56px" }}>
+    <section className="wrap lt-two" style={{ paddingTop: "var(--sec)", paddingBottom: "var(--sec)" }}>
       <Head kicker="FAQ" title={title} />
       <div className="reveal">
         {items.map((f, i) => (
@@ -120,7 +130,7 @@ export function Faq({ title, items }: { title: string; items: { q: string; a: st
 
 export function Cta({ label = "Free AI audit", title, text }: { label?: string; title: string; text: string }) {
   return (
-    <section id="book" className="wrap reveal" style={{ paddingTop: "40px", paddingBottom: "104px" }}>
+    <section id="book" className="wrap reveal" style={{ paddingTop: "var(--sec-top)", paddingBottom: "var(--sec)" }}>
       <div className="cta">
         <div className="ring" aria-hidden="true" />
         <div style={{ maxWidth: "640px", display: "flex", flexDirection: "column", gap: "18px", position: "relative" }}>
@@ -147,7 +157,7 @@ const steps = [
 ];
 export function Process() {
   return (
-    <section style={{ borderTop: "1px solid #16271F", padding: "96px 0" }}>
+    <section style={{ borderTop: "1px solid #16271F", padding: "var(--sec) 0" }}>
       <div className="wrap" style={{ display: "flex", flexDirection: "column", gap: "56px" }}>
         <Head kicker="Process and timeline" title="One team, from use case to live system." />
         <div className="proc reveal">
@@ -175,18 +185,22 @@ export function AnyUseCase({ title = "Your use case isn't on the list? We build 
         <div className="lt-h">
           <span className="mono">Custom requests welcome</span>
           <h2 className="disp big">{title}</h2>
-          <p>Our services are starting points, not limits. Tell us what you need, and one team plans, designs, builds, connects, launches and supports it, end to end.</p>
-          <Link href="/labs/custom-ai-solutions" className="btn b-line">How custom projects work <span className="ar" aria-hidden="true">→</span></Link>
+          <p>We take on all kinds of AI, automation, software and website work, small or large. If you can describe it, ask us. One team plans, designs, builds, connects, launches and supports it.</p>
+          <div className="lt-row"><Link href="/labs/contact" className="btn b-lime">Contact us <span className="ar" aria-hidden="true">→</span></Link><Link href="/labs/custom-ai-solutions" className="btn b-line">How custom projects work</Link></div>
         </div>
-        <ul aria-label="Examples of custom requests">{asks.map((a) => <li key={a}>{a}</li>)}</ul>
+        <ul aria-label="Pick what you need">
+          {asks.map((a) => (
+            <li key={a}><Link href={a === "Something new" ? "/labs/contact" : `/labs/contact?need=${encodeURIComponent(a.toLowerCase())}`}>{a}<span className="ar" aria-hidden="true">→</span></Link></li>
+          ))}
+        </ul>
       </div>
     </section>
   );
 }
 
-export function LinkCards({ items }: { items: { href?: string; t: string; d: string }[] }) {
+export function LinkCards({ items, cols }: { items: { href?: string; t: string; d: string }[]; cols?: 3 | 4 }) {
   return (
-    <div className="lt-links">
+    <div className={`lt-links${cols ? ` c${cols}` : ""}`}>
       {items.map((x) => {
         const body: ReactNode = <><b>{x.t}</b><small>{x.d}</small></>;
         return x.href ? <Link key={x.t} href={x.href}>{body}</Link> : <div key={x.t}>{body}</div>;

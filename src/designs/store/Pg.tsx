@@ -1,15 +1,21 @@
+import { productFaq } from "@/content/faqs";
 import SubscribeForm from "@/components/forms/SubscribeForm";
-import { live } from "@/lib/sections";
+import { CommunityOffer, LabsOffer } from "@/components/blog/Offers";
 import Link from "next/link";
 import Pic from "@/components/Pic";
 import Sec from "./Sec";
 import Sec2 from "./Sec2";
 
 import ProductList from "./ProductList";
+import ProductPage from "./ProductPage";
+import { featuredProduct, offers, type Product } from "@/lib/site";
 
-// view="home": the store front with every product. view="product": one product's full page.
-export default function Pg({ view }: { view: "home" | "product" }) {
-  const home = view === "home";
+const pack = "claude-video-editing-skills";
+
+// Without a product: the store front, led by the newest product. With one: that product's page.
+export default function Pg({ product }: { product?: Product }) {
+  const home = !product;
+  const p = featuredProduct;
   return (
     <div className="pg">
       {home && (
@@ -34,8 +40,8 @@ export default function Pg({ view }: { view: "home" | "product" }) {
           </p>
           {" "}
           <div className="acts">
-            <Link href="/store/claude-video-editing-skills" className="btn dark">
-              {"See the Claude skills pack "}
+            <Link href={`/store/${p.slug}`} className="btn dark">
+              {"See the newest product "}
               <span className="ar" aria-hidden="true">
                 →
               </span>
@@ -68,40 +74,31 @@ export default function Pg({ view }: { view: "home" | "product" }) {
         </div>
         {" "}
         <div className="sth-r reveal">
-          <div className="cov-wrap">
-            <Pic src="/images/claude-video-editing-skills-cover.jpg" alt="Claude Video Editing Skills Pack" className="cov" preload />
-            <span className="price-tag">
-              $29
+          <Link href={`/store/${p.slug}`} className="cov-wrap" aria-label={`${p.name}, $${p.price}`}>
+            <Pic src={p.cover} alt="" className="cov" preload sizes="(max-width: 1000px) 92vw, 760px" />
+            <span className="cov-b">
+              <span><small>Newest in the store</small><b>{p.name}</b></span>
+              <span className="cov-p">${p.price}</span>
             </span>
-            {" "}
-            <span className="sc sc1">
-              <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M4 20h4L19 9l-4-4L4 16z" />
-                <path d="m13 7 4 4" />
-              </svg>
-              Auto captions
-            </span>
-            <span className="sc sc2">
-              <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M6 18l3-3M15 9l3-3" />
-              </svg>
-              Silence removal
-            </span>
-            <span className="sc sc3">
-              10 styles
-            </span>
-          </div>
+            <span className="cov-t">{p.tags.map((t) => <span key={t}>{t}</span>)}</span>
+          </Link>
         </div>
       </section>
       )}
-      {home && <ProductList />}
-      {!home && (
+      {home && offers.products.length > 1 && <ProductList />}
+      {product && product.slug !== pack && <ProductPage p={product} />}
+      {product?.slug === pack && (
         <>
 <section className="sec soft" id="pack">
         <div className="wrap pk">
           {" "}
           <div className="pk-l">
-            <Pic src="/images/claude-video-editing-skills-cover.jpg" alt="Claude Video Editing Skills Pack cover" preload />
+            <Pic src="/images/claude-pack-cover-wide.jpg" alt="Claude Video Editing Skills Pack: turn Claude into your video editor" preload sizes="(max-width: 1000px) 92vw, 760px" />
+            <Pic src="/images/claude-pack-features.jpg" alt="What Claude does: removes silences and filler words, adds captions, reframes, cleans audio" loading="lazy" sizes="(max-width: 1000px) 92vw, 760px" />
+            <div className="pk-2">
+              <Pic src="/images/claude-pack-how.jpg" alt="How it works: record, prompt, post" loading="lazy" sizes="(max-width: 1000px) 46vw, 380px" />
+              <Pic src="/images/claude-pack-styles.jpg" alt="Styles for educators, podcasters, real estate, food, finance and creators" loading="lazy" sizes="(max-width: 1000px) 46vw, 380px" />
+            </div>
           </div>
           {" "}
           <div className="pk-r">
@@ -212,6 +209,23 @@ export default function Pg({ view }: { view: "home" | "product" }) {
           <Sec2 />
         </>
       )}
+{home && (
+<section className="sec soft">
+        <div className="wrap">
+          <div className="sh">
+            <span className="k">How buying works</span>
+            <h2>{"Pay once. "}<span className="hl">Use it today.</span></h2>
+            <p>Checkout happens on Gumroad. The files stay in your Gumroad library, with free updates.</p>
+          </div>
+          <div className="hb hb3">
+            {[["Buy on Gumroad", "Pay once in your currency. No subscription."], ["Download the files", "They arrive straight away and stay in your library."], ["Follow the guide", "Each product comes with a short setup guide in plain words."]].map(([t, d], i) => (
+              <div className="hbs" key={t}><span className="hs-n">{i + 1}</span><h3>{t}</h3><p>{d}</p></div>
+            ))}
+          </div>
+        </div>
+      </section>
+      )}
+      {product?.slug === pack && (
 <section className="sec">
         <div className="wrap">
           <div className="sh">
@@ -312,7 +326,8 @@ export default function Pg({ view }: { view: "home" | "product" }) {
           </div>
         </div>
       </section>
-      {!home && (
+      )}
+      {product?.slug === pack && (
 <section className="sec soft">
         <div className="wrap faq">
           <div>
@@ -324,38 +339,12 @@ export default function Pg({ view }: { view: "home" | "product" }) {
             </h2>
           </div>
           <div>
-            <details open>
-              <summary>
-                Can Claude edit videos?
-              </summary>
-              <p>
-                Yes. With these skills and code execution, Claude transcribes your video, cuts pauses and filler words, adds captions and graphics, mixes sound effects and renders a finished MP4.
-              </p>
-            </details>
-            <details>
-              <summary>
-                What do I need?
-              </summary>
-              <p>
-                An AI assistant that supports Agent Skills and can run code, like Claude Code or the Claude desktop app with code execution, plus free tools: ffmpeg and Python 3.10+.
-              </p>
-            </details>
-            <details>
-              <summary>
-                Does it add music?
-              </summary>
-              <p>
-                No. It adds sound design and leaves headroom so you can add your own licensed music.
-              </p>
-            </details>
-            <details>
-              <summary>
-                Can I use it for client videos?
-              </summary>
-              <p>
-                Yes, for unlimited personal and client videos. Resale or redistribution of the files is not allowed.
-              </p>
-            </details>
+            {productFaq[pack].map((f, i) => (
+              <details key={f.q} open={i === 0}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>
@@ -405,70 +394,8 @@ export default function Pg({ view }: { view: "home" | "product" }) {
           </div>
           {" "}
           <div className="duo" style={{ marginTop: "18px" }}>
-            {live.community && (
-<div className="c-com">
-              <svg aria-hidden="true" width="46" height="46" viewBox="0 0 40 40">
-                <rect width="40" height="40" rx="12" fill="#0E0E0E" />
-                <text x="20" y="26" textAnchor="middle" fontFamily="Inter Tight, Inter, sans-serif" fontWeight="800" fontSize="15" letterSpacing="-.8" fill="#FFFFFF">
-                  mas
-                  <tspan fill="#C8F542">
-                    .
-                  </tspan>
-                </text>
-              </svg>
-              <div>
-                <b>
-                  Learn to build this with us
-                </b>
-                <p>
-                  Step-by-step builds, templates and help inside Modern AI Society.
-                </p>
-              </div>
-              {" "}
-              <div className="c-com-p">
-                <span>
-                  <s>
-                    $9
-                  </s>
-                  <b>
-                    $6
-                  </b>
-                  /month for life
-                </span>
-                <Link href="/community" className="btn dark">
-                  {"Join the community "}
-                  <span className="ar" aria-hidden="true">
-                    →
-                  </span>
-                </Link>
-              </div>
-            </div>
-)}
-            {live.labs && (
-<div className="c-ag">
-              <div>
-                <span className="c-ag-l">
-                  jade ai labs
-                  <i style={{ color: "#C9F543", fontStyle: "normal" }}>
-                    .
-                  </i>
-                </span>
-                <b>
-                  Want this running in your business?
-                </b>
-                <p>
-                  Jade AI Labs builds AI agents and automations for businesses, from a free AI audit to a live system.
-                </p>
-              </div>
-              {" "}
-              <Link href="/labs" className="btn ag">
-                {"Book a free AI audit "}
-                <span className="ar" aria-hidden="true">
-                  →
-                </span>
-              </Link>
-            </div>
-)}
+            <CommunityOffer from="store" />
+            <LabsOffer from="store" />
           </div>
         </div>
       </section>

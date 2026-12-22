@@ -32,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const day = new Date("2026-12-22");
   if (live.store) for (const p of offers.products) out.push({ url: `${base}/store/${p.slug}`, lastModified: day, priority: 0.8 });
   if (live.labs) {
-    for (const h of ["services", "industries", "locations", "guides", "book"]) out.push({ url: `${base}/labs/${h}`, lastModified: day, priority: 0.6 });
+    for (const h of ["services", "industries", "locations", "guides", "book", "contact"]) out.push({ url: `${base}/labs/${h}`, lastModified: day, priority: 0.6 });
     for (const x of [...services, ...industries, ...countries]) out.push({ url: `${base}/labs/${x.slug}`, lastModified: day, priority: 0.8 });
     for (const g of guides) out.push({ url: `${base}/labs/guides/${g.slug}`, lastModified: new Date(g.updated), priority: 0.7 });
   }

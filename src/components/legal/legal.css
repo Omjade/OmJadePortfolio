@@ -3,10 +3,10 @@
 .legal-crumb { font-size: 14px; color: #55575C; }
 .legal-crumb a { color: #55575C; text-decoration: none; }
 .legal-crumb a:hover { color: #0E0E0E; }
-.legal-mono { font: 500 12px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: #55575C; margin-top: 16px; }
+.legal-mono { font: 500 13.5px var(--f-sans); letter-spacing:0; text-transform:none; color: #55575C; margin-top: 16px; }
 .legal h1 { margin: 0; font: 800 clamp(42px, 7vw, 72px)/.98 var(--f-tight); letter-spacing: -.04em; }
 .legal-intro { font-size: 19px; line-height: 1.6; color: #3A3B3F; margin: 0 0 12px; }
-.legal section { border-top: 1px solid #E6E6E3; padding-top: 22px; margin-top: 8px; }
+.legal section { border-top: 1px solid #CBCBC4; padding-top: 22px; margin-top: 8px; }
 .legal h2 { margin: 0 0 10px; font: 700 24px/1.2 var(--f-tight); letter-spacing: -.01em; }
 .legal p, .legal li { font-size: 17px; line-height: 1.7; color: #2A2B2E; }
 .legal p { margin: 0 0 12px; }

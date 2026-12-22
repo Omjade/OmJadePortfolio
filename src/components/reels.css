@@ -1,0 +1,42 @@
+/* Reel stage: the middle film plays, its neighbours step back to both sides. */
+.rs { --w: clamp(212px, 21vw, 316px); margin-top: clamp(28px, 3vw, 48px); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.rs-t { position: relative; height: calc(var(--w) * 16 / 9); }
+.rs-c { position: absolute; left: 50%; top: 0; width: var(--w); height: 100%; margin-left: calc(var(--w) / -2); padding: 0; border: 0; border-radius: 28px; overflow: hidden; background: #1C1D20; cursor: pointer; transform: translate3d(calc(var(--o) * var(--w) * (.94 - var(--a) * .045)), 0, 0) scale(calc(1 - var(--a) * .115)); filter: brightness(calc(1 - var(--a) * .17)); transition: transform .7s cubic-bezier(.2,.8,.2,1), filter .5s ease; }
+.rs-c.on { box-shadow: 0 0 0 2px #C8F542, 0 40px 90px -20px rgba(200,245,66,.22); }
+.rs-c img, .rs-c video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.rs-c:not(.on):hover { filter: brightness(1); }
+.rs-c:focus-visible { outline: 3px solid #C8F542; outline-offset: 4px; }
+.rs-p { position: absolute; left: 50%; bottom: 18px; translate: -50% 0; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px 0 12px; border-radius: 99px; background: rgba(14,14,14,.82); color: #fff; font: 600 14px var(--f-sans); white-space: nowrap; }
+.rs-c:hover .rs-p { background: #C8F542; color: #0E0E0E; }
+.rs-n { display: grid; grid-template-columns: 48px minmax(0, 440px) 48px; justify-content: center; align-items: center; gap: 16px; margin-top: 26px; padding: 0 20px; text-align: center; }
+.rs-n p { margin: 0; min-height: 50px; } .rs-n b { display: block; font: 700 18px/1.3 var(--f-tight); } .rs-n small { font-size: 14px; color: #A3A6AD; }
+.rs-n button { width: 48px; height: 48px; border-radius: 99px; border: 1px solid #44464B; background: none; color: inherit; font-size: 18px; cursor: pointer; transition: background-color .25s ease, color .25s ease; }
+.rs-n button:hover { background: #C8F542; color: #0E0E0E; border-color: #C8F542; }
+@media (max-width: 700px) { .rs { --w: min(62vw, 270px); } .rs-c { border-radius: 22px; } .rs-n { gap: 10px; } .rs-n b { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .rs-c { transition: none; } }
+
+.rl-c { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: 20px; overflow: hidden; background: #1C1D20; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+.rl-c img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .6s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+.rl-c::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+.rl-p { position: absolute; left: 12px; bottom: 12px; width: 42px; height: 42px; border-radius: 99px; background: #C8F542; color: #0E0E0E; display: grid; place-items: center; z-index: 1; transition: transform .3s ease; }
+
+.rp { border: 0; padding: 0; margin: auto; background: none; color: #fff; max-width: none; max-height: none; overflow: visible; }
+.rp::backdrop { background: rgba(8,8,8,.86); }
+.rp[open] { animation: rp-in .3s cubic-bezier(.2,.8,.2,1); }
+@keyframes rp-in { from { opacity: 0; transform: translateY(14px); } }
+.rp-in { width: min(92vw, calc((var(--vh) - 150px) * .5625)); display: flex; flex-direction: column; gap: 12px; }
+.rp video { width: 100%; aspect-ratio: 9 / 16; border-radius: 22px; background: #000; display: block; object-fit: contain; }
+.rp-h { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; }
+.rp-h b { font: 700 16px/1.25 var(--f-tight); }
+.rp button { flex: none; min-width: 44px; min-height: 44px; padding: 0 16px; border-radius: 99px; border: 1px solid rgba(255,255,255,.3); background: rgba(14,14,14,.6); color: #fff; font: 600 14px var(--f-sans); cursor: pointer; }
+.rp button:hover { background: #C8F542; color: #0E0E0E; border-color: #C8F542; }
+.rp-n { display: flex; justify-content: space-between; }
+
+/* one reel on its own: a side card or a phone frame */
+.r1 { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; align-items: center; width: 100%; padding: 12px; border: 1px solid #DEDED9; border-radius: 20px; background: #fff; color: #0E0E0E; text-align: left; font: inherit; cursor: pointer; transition: border-color .25s ease; }
+.r1:hover { border-color: #0E0E0E; }
+.r1 .rl-c { border-radius: 12px; }
+.r1 .rl-p { left: 50%; top: 50%; bottom: auto; width: 34px; height: 34px; margin: -17px 0 0 -17px; }
+.r1 small { display: block; font-size: 13px; color: #55575C; margin-bottom: 4px; }
+.r1 b { font: 700 15px/1.3 var(--f-tight); }
+.live-clip { width: 100%; height: 100%; object-fit: cover; display: block; background: #1C1D20; }

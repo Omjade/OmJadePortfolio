@@ -61,7 +61,7 @@ export default function Hx2() {
           {" "}
           <div className="acts">
             <a href="#join" className="btn dark">
-              {"Join for $6/month "}
+              {"Join the community "}
               <span className="ar" aria-hidden="true">
                 →
               </span>

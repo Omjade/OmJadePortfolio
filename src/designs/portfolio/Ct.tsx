@@ -1,3 +1,4 @@
+import { PhoneReel } from "@/components/Reels";
 import CtR from "./CtR";
 
 export default function Ct() {
@@ -22,29 +23,7 @@ export default function Ct() {
         </div>
         <div className="phone">
           <div className="ph-notch" />
-          <div className="reel">
-            <span className="r-tag">
-              REEL
-            </span>
-            <p className="r-h">
-              AI,
-              <br />
-              explained
-              <br />
-              <mark>
-                simply.
-              </mark>
-            </p>
-            <div className="r-play" />
-            <div className="r-side">
-              <i />
-              <i />
-              <i />
-            </div>
-            <div className="r-bar">
-              <b />
-            </div>
-          </div>
+          <div className="reel"><PhoneReel id="github-repos-for-agents" /></div>
         </div>
       </div>
       <CtR />

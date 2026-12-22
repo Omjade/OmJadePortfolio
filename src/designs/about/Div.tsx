@@ -1,4 +1,5 @@
 import MaybeLink from "@/components/MaybeLink";
+import TwoWays from "@/components/TwoWays";
 import Link from "next/link";
 import Pic from "@/components/Pic";
 
@@ -15,15 +16,12 @@ export default function Div() {
         {" / About"}
       </nav>
       {" "}
-      <section className="wrap" style={{ paddingTop: "40px", paddingBottom: "96px", display: "flex", flexWrap: "wrap", gap: "64px", alignItems: "center" }}>
+      <section className="wrap ab-hero">
         {" "}
-        <div style={{ flex: "1 1 560px", minWidth: "0", display: "flex", flexDirection: "column", gap: "24px" }}>
+        <div className="ab-txt">
           {" "}
-          <span className="mono rise">
-            About
-          </span>
           {" "}
-          <h1 className="disp rise d1" style={{ fontSize: "76px", lineHeight: "1" }}>
+          <h1 className="disp rise d1">
             Hi, I'm Om Jade.
           </h1>
           {" "}
@@ -46,6 +44,7 @@ export default function Div() {
           {" "}
         </div>
         {" "}
+        <TwoWays from="about" className="ab-two rise d3" />
         <div className="rise d2 ab-pic">
           {" "}
           <div style={{ borderRadius: "32px", overflow: "hidden", aspectRatio: "4 / 5" }}>
@@ -66,7 +65,7 @@ export default function Div() {
         {" "}
       </section>
       {" "}
-      <section style={{ background: "#F7F7F4", padding: "96px 0" }}>
+      <section style={{ background: "#F7F7F4", padding: "var(--sec) 0" }}>
         {" "}
         <div className="wrap" style={{ display: "flex", flexWrap: "wrap", gap: "64px" }}>
           {" "}
@@ -151,7 +150,7 @@ export default function Div() {
         {" "}
       </section>
       {" "}
-      <section className="wrap" style={{ paddingTop: "104px", paddingBottom: "104px", display: "flex", flexDirection: "column", gap: "40px" }}>
+      <section className="wrap" style={{ paddingTop: "var(--sec)", paddingBottom: "var(--sec)", display: "flex", flexDirection: "column", gap: "40px" }}>
         {" "}
         <div className="reveal" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
           <span className="mono">
@@ -204,7 +203,7 @@ export default function Div() {
         {" "}
       </section>
       {" "}
-      <section style={{ background: "#0E0E0E", color: "#F4F4F1", padding: "104px 0" }}>
+      <section style={{ background: "#0E0E0E", color: "#F4F4F1", padding: "var(--sec) 0" }}>
         {" "}
         <div className="wrap" style={{ display: "flex", flexDirection: "column", gap: "48px" }}>
           {" "}
@@ -290,7 +289,7 @@ export default function Div() {
         {" "}
       </section>
       {" "}
-      <section className="wrap" style={{ paddingTop: "104px", paddingBottom: "104px", display: "flex", flexWrap: "wrap", gap: "24px" }}>
+      <section className="wrap" style={{ paddingTop: "var(--sec)", paddingBottom: "var(--sec)", display: "flex", flexWrap: "wrap", gap: "24px" }}>
         {" "}
         <Link href="/contact" className="reveal belief" style={{ flex: "1 1 420px", background: "#C8F542" }}>
           <span className="mono" style={{ color: "#0E0E0E" }}>

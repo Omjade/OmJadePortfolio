@@ -18,7 +18,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
       <h1>
         That didn&apos;t load. <span>Let&apos;s try again.</span>
       </h1>
-      <p>It&apos;s on our side, not yours. If it keeps happening, email omjade2854@gmail.com.</p>
+      <p>It&apos;s on our side, not yours. If it keeps happening, tell me on the contact page.</p>
       <div className="status-links">
         <button type="button" onClick={reset}>
           Try again <span aria-hidden="true">↻</span>

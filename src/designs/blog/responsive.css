@@ -19,7 +19,7 @@
 @media (max-width: 640px) {
   .pg-blog .wrap { padding-left: 20px; padding-right: 20px; }
   .pg-blog .bh h1 { font-size: clamp(40px, 11vw, 52px); }
-  .pg-blog .sec { padding: 72px 0; }
+  .pg-blog .sec { padding: var(--sec) 0; }
   .pg-blog .sec h2 { font-size: clamp(30px, 8.5vw, 40px); }
   .pg-blog .pgrid, .pg-blog .hubs { grid-template-columns: minmax(0, 1fr) !important; }
   .pg-blog .catbar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding-left: 20px; padding-right: 20px; }
@@ -38,13 +38,21 @@
 .pg-blog .niche { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .pg-blog .niche-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-top: 2px solid #0E0E0E; padding-top: 14px; }
 .pg-blog .niche-h a { color: #0E0E0E; }
-.pg-blog .niche-h span { font: 500 12px var(--f-mono); color: #55575C; }
+.pg-blog .niche-h span { font: 500 13.5px var(--f-sans); color: #55575C; }
 .pg-blog .niche .pc { flex: 1; }
 .pg-blog .niche ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
-.pg-blog .niche li a { display: block; padding: 10px 0; border-bottom: 1px solid #E6E6E3; font-weight: 600; font-size: 15px; color: #0E0E0E; }
+.pg-blog .niche li a { display: block; padding: 10px 0; border-bottom: 1px solid #CBCBC4; font-weight: 600; font-size: 15px; color: #0E0E0E; }
 .pg-blog .niche .t-go { color: #0E0E0E; min-height: 24px; }
 .pg-blog .pgrid:has(> .pc:only-child) { grid-template-columns: minmax(0, 1fr) !important; max-width: 760px; margin: 0 auto; }
 .pg-blog .bh-list { justify-items: center; text-align: center; }
 .pg-blog .bh-list .bh-l { align-items: center; }
 @media (max-width: 1000px) { .pg-blog .niche-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .pg-blog .niche-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* list and search pages: everything on one centre line, with the same space above the footer as elsewhere */
+.pg-blog .bh-list { padding-bottom: 20px; }
+.pg-blog .bh-list:last-child { padding-bottom: calc(var(--sec) * 1.6); min-height: 46vh; align-content: start; }
+.pg-blog .bh-list .kick { align-self: center; }
+.pg-blog .bh-list .bh-l, .pg-blog .search-form { width: 100%; }
+.pg-blog .search-form { text-align: left; }
+.pg-blog .sec-list { padding-top: 28px; }

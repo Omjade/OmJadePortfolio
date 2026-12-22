@@ -3,15 +3,15 @@
 .pg-about{margin:0;background:#FFFFFF}
 .pg-about a{color:#0E0E0E;text-decoration:none;transition:color .25s ease}.pg-about a:hover{color:#55575C}
 .pg-about .wrap{max-width:var(--page);margin:0 auto;padding:0 var(--gut);box-sizing:border-box}
-.pg-about .mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#55575C}
+.pg-about .mono{font-family:var(--f-sans);font-size:13.5px;letter-spacing:0;text-transform:none;color:#55575C}
 .pg-about .disp{font-family:var(--f-tight);font-weight:800;letter-spacing:-.035em;margin:0}
 .pg-about .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;box-sizing:border-box;border:0;cursor:pointer;font-family:var(--f-sans);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease}
 .pg-about .btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(14,14,14,.22)}
 .pg-about .slot{display:flex;align-items:flex-end;padding:16px;box-sizing:border-box;font-size:13px;font-weight:600}
 .pg-about .belief{border-radius:24px;padding:30px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .pg-about .belief:hover{transform:translateY(-6px) rotate(-.5deg)}
-.pg-about .row{display:flex;flex-wrap:wrap;gap:6px 24px;padding:16px 0;border-top:1px solid #E6E6E3}
-.pg-about .row dt{flex:0 0 160px;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#55575C;padding-top:3px}
+.pg-about .row{display:flex;flex-wrap:wrap;gap:6px 24px;padding:16px 0;border-top:1px solid #CBCBC4}
+.pg-about .row dt{flex:0 0 160px;font-family:var(--f-sans);font-size:13.5px;letter-spacing:0;text-transform:none;color:#55575C;padding-top:3px}
 .pg-about .row dd{flex:1 1 260px;margin:0;font-size:16px;line-height:1.5;font-weight:500}
 .pg-about .proj{display:flex;align-items:center;gap:20px;padding:24px 0;border-top:1px solid #2A2B2E;color:#F4F4F1;transition:padding .35s ease}
 .pg-about .proj:hover{padding-left:12px;color:#C8F542}
@@ -25,6 +25,12 @@
 
 /* scroll reveals start fully hidden (never the main content); entrance animations start at 1% for LCP */
 @keyframes about-reveal{from{opacity:0;transform:translateY(28px)}}
-/* portrait: a calm size next to the intro, centred on phones */
-.pg-about .ab-pic{flex:0 1 clamp(300px,27vw,400px);min-width:0;position:relative;margin:0 auto}
-@media (max-width:900px){.pg-about .ab-pic{flex:0 1 320px}}
+/* hero: intro, two next steps, portrait. The three fill the row, so there is no empty middle on wide screens. */
+.pg-about .ab-hero{padding-top:clamp(28px,3vw,48px);padding-bottom:var(--sec);display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,17vw,330px) clamp(300px,24vw,420px);gap:clamp(28px,3vw,56px);align-items:stretch}
+.pg-about .ab-txt{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:24px}
+.pg-about .ab-txt h1{font-size:clamp(46px,5vw,92px);line-height:1}
+.pg-about .ab-pic{position:relative;min-width:0;align-self:center;width:100%}
+.pg-about .ab-two{grid-template-columns:minmax(0,1fr)}
+@media (max-width:1400px){.pg-about .ab-hero{grid-template-columns:minmax(0,1fr) clamp(280px,30vw,400px)}.pg-about .ab-two{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.pg-about .ab-hero{grid-template-columns:minmax(0,1fr)}.pg-about .ab-pic{max-width:320px;justify-self:center;grid-row:2}.pg-about .ab-two{grid-row:3}}
+@media (max-width:560px){.pg-about .ab-two{grid-template-columns:minmax(0,1fr)}}

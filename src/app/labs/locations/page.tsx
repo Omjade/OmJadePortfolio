@@ -11,7 +11,7 @@ export default function Hub() {
     <>
       <JsonLd data={graph(breadcrumbs([{ name: "Jade AI Labs", path: "/labs" }, { name: "Locations", path: "/labs/locations" }]))} />
       <LabsShell current="/labs/locations">
-        <HubView name="Locations" title={["One studio, ", "19 countries."]} intro="We are based in Nashik, India, and work remotely. Each page covers what changes in your country: working hours, privacy rules, languages and good first projects." items={locationItems} />
+        <HubView name="Locations" title={["One studio, ", "19 countries."]} intro="We work remotely with teams everywhere, from our studio in India. Each page covers what changes in your country: working hours, privacy rules, languages and good first projects." items={locationItems} />
       </LabsShell>
     </>
   );

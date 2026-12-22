@@ -357,10 +357,13 @@ export default function Shell() {
         </div>
         {" "}
         <div className="badge" aria-hidden="true">
-          <svg className="ring"><use href="/sprites/portfolio.svg#iba6e284e" /></svg>
-          <svg className="mark" width="84" height="84" viewBox="0 0 32 32" role="img" aria-label="omjade">
+          <svg className="ring" viewBox="0 0 200 200">
+            <path id="ring-cp" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" fill="none" />
+            <text textLength="486"><textPath href="#ring-cp" textLength="486">OPEN TO WORK · GENERATIVE AI · AGENTIC AI · DATA · </textPath></text>
+          </svg>
+          <svg className="mark" width="112" height="112" viewBox="0 0 32 32" role="img" aria-label="omjade">
             <text x="16" y="22.5" textAnchor="middle" fontWeight="800" fontSize="21" letterSpacing="-1" fill="#0E0E0E" style={{ fontFamily: "var(--f-tight)" }}>
-              o<tspan fill="#FFFFFF">.</tspan>
+              oj
             </text>
           </svg>
         </div>

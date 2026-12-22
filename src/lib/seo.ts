@@ -76,3 +76,5 @@ export function breadcrumbs(items: { name: string; path: string }[]) {
 
 export const graph = (...nodes: object[]) => ({ "@context": "https://schema.org", "@graph": nodes });
 export { personId, orgId, websiteId };
+
+export const faqLd = (items: { q: string; a: string }[]) => ({ "@type": "FAQPage", mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) });

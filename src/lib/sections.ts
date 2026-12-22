@@ -1,7 +1,8 @@
 // Which sections are live. A link to a section shows only when it is true, so there are never dead links.
 // Flip a flag when its phase passes the quality gates (plan section 9).
 export const live = {
-  news: false, // phase 2
+  // The stories are drafts until Om approves them: shown on this computer, hidden on the live site. Then set this to true.
+  news: process.env.NODE_ENV !== "production",
   blog: true,
   free: false, // phase 2
   community: true,
@@ -9,7 +10,7 @@ export const live = {
   labs: true,
   course: false, // phase 2: AI in 7 Days emails written and approved in Kit
   dailyBrief: false, // phase 2: someone approves an issue every day
-} as const;
+};
 
 export type SectionKey = keyof typeof live;
 

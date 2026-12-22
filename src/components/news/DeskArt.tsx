@@ -11,7 +11,16 @@ const icon: Record<Story["desk"], React.ReactNode> = {
   compare: <path d="M12 3v18M5 7h14M5 7l-3 6h6zM19 7l-3 6h6z" />,
   policy: <><path d="M12 3v18M7 21h10M4 7h16" /><path d="M4 7l-3 7h6zM20 7l-3 7h6z" /></>,
 };
+// Tile colours follow each company's own brand colour.
+const tile: Partial<Record<NonNullable<Story["brand"]>, [string, string, string]>> = {
+  openai: ["#0E0E0E", "#FFFFFF", "OpenAI"], claude: ["#D97757", "#FFFFFF", "Claude"], gemini: ["#E8F0FE", "#1A5FD0", "Gemini"], google: ["#E8F0FE", "#1A5FD0", "Google"],
+  meta: ["#0467DF", "#FFFFFF", "Meta"], databricks: ["#FFE9E4", "#E0301E", "Databricks"], replit: ["#F26207", "#FFFFFF", "Replit"], sap: ["#0070B8", "#FFFFFF", ""],
+  robinhood: ["#CCFF00", "#0E0E0E", "Robinhood"], eu: ["#003399", "#FFCC00", "European Union"],
+};
+export const tileStyle = (s: Pick<Story, "brand">) => { const t = s.brand && tile[s.brand]; return t ? { background: t[0], color: t[1] } : undefined; };
+
 export default function DeskArt({ s, size = 56 }: { s: Pick<Story, "desk" | "brand">; size?: number }) {
-  if (s.brand) return <BrandIcon name={s.brand} size={size} />;
-  return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">{icon[s.desk]}</svg>;
+  if (!s.brand) return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">{icon[s.desk]}</svg>;
+  const name = tile[s.brand]?.[2];
+  return <span className="lgo"><BrandIcon name={s.brand} size={size} />{name && <b style={{ fontSize: Math.round(size * 0.52) }}>{name}</b>}</span>;
 }

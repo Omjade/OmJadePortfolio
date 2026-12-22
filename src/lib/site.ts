@@ -28,6 +28,23 @@ export const site = {
   resume: "/resume.pdf",
 } as const;
 
+export type Product = { slug: string; name: string; short: string; about: string; kind: string; price: number; currency: "USD"; url: string; cover: string; og?: string; tags: string[] };
+const products: Product[] = [
+  {
+    slug: "claude-video-editing-skills",
+    name: "Claude Video Editing Skills Pack",
+    short: "10 reel styles, auto captions and silence removal. One-time purchase.",
+    about: "Ten video editing styles and a core skill for Claude: auto captions, silence removal, reframing and clips.",
+    kind: "Claude skills",
+    price: 29,
+    currency: "USD",
+    url: "https://omjade.gumroad.com/l/claude-video-editing-skills",
+    cover: "/images/claude-pack-cover-wide.jpg",
+    og: "/og/claude-pack.png",
+    tags: ["Auto captions", "Silence removal", "10 styles"],
+  },
+];
+
 export const offers = {
   community: {
     name: "Modern AI Society",
@@ -39,18 +56,12 @@ export const offers = {
     checkoutMonthly: process.env.NEXT_PUBLIC_SKOOL_MONTHLY_URL || "https://www.skool.com/modern-ai-society-4973/about",
     checkoutYearly: process.env.NEXT_PUBLIC_SKOOL_YEARLY_URL || "",
   },
-  products: [
-    {
-      slug: "claude-video-editing-skills",
-      name: "Claude Video Editing Skills Pack",
-      short: "10 reel styles, auto captions and silence removal. One-time purchase.",
-      price: 29,
-      currency: "USD",
-      url: "https://omjade.gumroad.com/l/claude-video-editing-skills",
-      cover: "/images/claude-video-editing-skills-cover.jpg",
-    },
-  ],
+  // Newest first: the first product is the one shown on Home, in the store front, in posts and on /links.
+  // Add one here (cover in public/images, then npm run images) and its page and every card follow.
+  products: products,
 } as const;
+
+export const featuredProduct = offers.products[0];
 
 const join = (url: string, plan: string) => (url ? `${url}${url.includes("?") ? "&" : "?"}utm_source=omjade&utm_medium=site&utm_campaign=community&utm_content=${plan}` : "#join");
 export const joinMonthly = join(offers.community.checkoutMonthly, "monthly");

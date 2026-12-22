@@ -34,7 +34,7 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["@electric-sql/pglite", "@neondatabase/serverless"],
   images: {
     formats: ["image/avif", "image/webp"],
-    qualities: [60, 75],
+    qualities: [60, 75, 80],
   },
   async headers() {
     return [

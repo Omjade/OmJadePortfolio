@@ -12,6 +12,10 @@ export type List = (typeof lists)[number];
 export const contactTopics = ["brand", "ai-project", "speaking", "collab", "help", "other"] as const;
 export type ContactTopic = (typeof contactTopics)[number];
 
+// Extra questions on the Jade AI Labs forms. They are saved with the message, under these labels.
+export const contactDetails = { d_phone: "Phone or WhatsApp", d_country: "Country", d_industry: "Industry", d_service: "Needs", d_budget: "Budget", d_timeline: "Start" } as const;
+export type DetailKey = keyof typeof contactDetails;
+
 export type FormResult = { ok: true; message: string } | { ok: false; message: string; field?: string };
 
 // Browser-side checks. The server checks everything again with the full schemas.

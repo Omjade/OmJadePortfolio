@@ -1,11 +1,27 @@
 {
+  "/images/claude-pack-cover-wide.jpg": {
+    "w": 1600,
+    "h": 900
+  },
+  "/images/claude-pack-features.jpg": {
+    "w": 1600,
+    "h": 900
+  },
+  "/images/claude-pack-how.jpg": {
+    "w": 1600,
+    "h": 900
+  },
+  "/images/claude-pack-styles.jpg": {
+    "w": 1600,
+    "h": 900
+  },
   "/images/claude-video-editing-skills-cover.jpg": {
     "w": 684,
     "h": 684
   },
   "/images/om-jade-beyond-1.jpg": {
-    "w": 840,
-    "h": 1100
+    "w": 1080,
+    "h": 1414
   },
   "/images/om-jade-beyond-10.jpg": {
     "w": 1080,
@@ -16,8 +32,8 @@
     "h": 784
   },
   "/images/om-jade-beyond-3.jpg": {
-    "w": 945,
-    "h": 1100
+    "w": 1080,
+    "h": 1257
   },
   "/images/om-jade-beyond-4.jpg": {
     "w": 1080,
@@ -40,12 +56,140 @@
     "h": 603
   },
   "/images/om-jade-beyond-9.jpg": {
-    "w": 829,
-    "h": 1100
+    "w": 1080,
+    "h": 1433
   },
   "/images/om-jade-portrait.jpg": {
     "w": 1100,
     "h": 1100
+  },
+  "/images/post-astra-vs-claude.jpg": {
+    "w": 1080,
+    "h": 1350
+  },
+  "/images/post-this-week-in-ai.jpg": {
+    "w": 1080,
+    "h": 1350
+  },
+  "/images/industries/accounting-firms.jpg": {
+    "w": 1280,
+    "h": 853
+  },
+  "/images/industries/auto-repair-and-dealers.jpg": {
+    "w": 1280,
+    "h": 745
+  },
+  "/images/industries/coaches-and-creators.jpg": {
+    "w": 1280,
+    "h": 853
+  },
+  "/images/industries/construction.jpg": {
+    "w": 1280,
+    "h": 853
+  },
+  "/images/industries/dental-clinics.jpg": {
+    "w": 960,
+    "h": 640
+  },
+  "/images/industries/ecommerce.jpg": {
+    "w": 960,
+    "h": 640
+  },
+  "/images/industries/education.jpg": {
+    "w": 1280,
+    "h": 854
+  },
+  "/images/industries/enterprise-and-public-sector.jpg": {
+    "w": 1280,
+    "h": 855
+  },
+  "/images/industries/events-and-venues.jpg": {
+    "w": 1280,
+    "h": 854
+  },
+  "/images/industries/financial-services.jpg": {
+    "w": 1280,
+    "h": 853
+  },
+  "/images/industries/gyms-and-fitness.jpg": {
+    "w": 1280,
+    "h": 850
+  },
+  "/images/industries/healthcare.jpg": {
+    "w": 960,
+    "h": 640
+  },
+  "/images/industries/home-services.jpg": {
+    "w": 1280,
+    "h": 850
+  },
+  "/images/industries/hotels-and-travel.jpg": {
+    "w": 1280,
+    "h": 853
+  },
+  "/images/industries/insurance.jpg": {
+    "w": 1280,
+    "h": 758
+  },
+  "/images/industries/law-firms.jpg": {
+    "w": 1280,
+    "h": 853
+  },
+  "/images/industries/logistics.jpg": {
+    "w": 1280,
+    "h": 854
+  },
+  "/images/industries/manufacturing.jpg": {
+    "w": 1280,
+    "h": 851
+  },
+  "/images/industries/marketing-agencies.jpg": {
+    "w": 1280,
+    "h": 820
+  },
+  "/images/industries/nonprofits.jpg": {
+    "w": 1280,
+    "h": 853
+  },
+  "/images/industries/property-management.jpg": {
+    "w": 1280,
+    "h": 853
+  },
+  "/images/industries/real-estate.jpg": {
+    "w": 960,
+    "h": 720
+  },
+  "/images/industries/recruitment.jpg": {
+    "w": 1280,
+    "h": 853
+  },
+  "/images/industries/restaurants.jpg": {
+    "w": 1280,
+    "h": 853
+  },
+  "/images/industries/retail-stores.jpg": {
+    "w": 1280,
+    "h": 853
+  },
+  "/images/industries/saas.jpg": {
+    "w": 960,
+    "h": 640
+  },
+  "/images/industries/salons-and-spas.jpg": {
+    "w": 1280,
+    "h": 853
+  },
+  "/images/industries/startups-and-it.jpg": {
+    "w": 960,
+    "h": 640
+  },
+  "/images/industries/veterinary-clinics.jpg": {
+    "w": 1024,
+    "h": 683
+  },
+  "/images/industries/wholesale-and-distribution.jpg": {
+    "w": 960,
+    "h": 640
   },
   "/logos/jade-ai-labs-wordmark-light.png": {
     "w": 640,
@@ -79,28 +223,40 @@
     "w": 520,
     "h": 140
   },
-  "/videos/FYwqhiNiIgk.jpg": {
-    "w": 720,
-    "h": 1280
+  "/videos/reels/ai-edited-this.jpg": {
+    "w": 1080,
+    "h": 1920
   },
-  "/videos/UmZe5P3-td4.jpg": {
-    "w": 720,
-    "h": 1280
+  "/videos/reels/ai-software-factory.jpg": {
+    "w": 1080,
+    "h": 1920
   },
-  "/videos/WOnyqO4Wzak.jpg": {
-    "w": 720,
-    "h": 1280
+  "/videos/reels/chatgpt-skydive.jpg": {
+    "w": 1080,
+    "h": 1920
   },
-  "/videos/hJxpvY_lkXc.jpg": {
-    "w": 720,
-    "h": 1280
+  "/videos/reels/computers-in-space.jpg": {
+    "w": 1080,
+    "h": 1920
   },
-  "/videos/sGG6HBx_6p0.jpg": {
-    "w": 720,
-    "h": 1280
+  "/videos/reels/free-ai-certificates.jpg": {
+    "w": 1080,
+    "h": 1920
   },
-  "/videos/wmoC26DaqF0.jpg": {
-    "w": 720,
-    "h": 1280
+  "/videos/reels/github-repos-for-agents.jpg": {
+    "w": 1080,
+    "h": 1920
+  },
+  "/videos/reels/ishowspeed-robot.jpg": {
+    "w": 1080,
+    "h": 1920
+  },
+  "/videos/reels/nano-banana-3.jpg": {
+    "w": 1080,
+    "h": 1920
+  },
+  "/videos/reels/vibe-coded-app-leak.jpg": {
+    "w": 1080,
+    "h": 1920
   }
 }

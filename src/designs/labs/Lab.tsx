@@ -23,7 +23,7 @@ export default function Lab() {
       {" "}
       <Library />
       {" "}
-      <section style={{ borderTop: "1px solid #152620", padding: "104px 0" }}>
+      <section style={{ borderTop: "1px solid #152620", padding: "var(--sec) 0" }}>
         <div className="wrap" style={{ display: "flex", flexDirection: "column", gap: "40px" }}>
           {" "}
           <div className="reveal" style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "20px" }}>
@@ -112,7 +112,7 @@ export default function Lab() {
       {" "}
       
       {" "}
-      <section className="wrap reveal" style={{ paddingBottom: "40px" }}>
+      <section className="wrap reveal" style={{ paddingBottom: "var(--sec)" }}>
         <div className="trust">
           {" "}
           <div>
@@ -169,7 +169,7 @@ export default function Lab() {
         </div>
       </section>
       {" "}
-      <section className="wrap" style={{ paddingTop: "72px", paddingBottom: "64px", display: "flex", flexWrap: "wrap", gap: "48px" }}>
+      <section className="wrap" style={{ paddingTop: "var(--sec)", paddingBottom: "var(--sec)", display: "flex", flexWrap: "wrap", gap: "48px" }}>
         {" "}
         <div className="reveal" style={{ flex: "1 1 300px", display: "flex", flexDirection: "column", gap: "14px" }}>
           <span className="mono">
@@ -241,7 +241,7 @@ export default function Lab() {
         {" "}
       </section>
       {" "}
-      <section id="book" className="wrap reveal" style={{ padding: "40px var(--gut) 104px" }}>
+      <section id="book" className="wrap reveal" style={{ paddingTop: "0", paddingBottom: "var(--sec)" }}>
         <div className="cta">
           <div className="ring" aria-hidden="true" />
           {" "}

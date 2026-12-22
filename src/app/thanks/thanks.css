@@ -3,5 +3,5 @@
 .thanks > * { max-width: 760px; }
 .thanks h1 { margin: 0; font: 800 clamp(44px, 8vw, 88px)/.95 var(--f-tight); letter-spacing: -.04em; }
 .thanks p { margin: 0; font-size: 19px; line-height: 1.6; color: #3A3B3F; max-width: 560px; }
-.thanks-mono { font: 500 12px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: #55575C; }
+.thanks-mono { font: 500 13.5px var(--f-sans); letter-spacing:0; text-transform:none; color: #55575C; }
 .thanks-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 8px; }

@@ -12,7 +12,7 @@
   .pg-community .wrap { padding-left: 20px; padding-right: 20px; }
   .pg-community h1 { font-size: clamp(44px, 13vw, 60px) !important; line-height: .98 !important; }
   .pg-community .sec h2, .pg-community h2 { font-size: clamp(30px, 8.6vw, 40px) !important; line-height: 1.05 !important; }
-  .pg-community .sec { padding-top: 64px; padding-bottom: 64px; }
+  .pg-community .sec { padding: var(--sec) 0; }
   .pg-community .tracks, .pg-community .how, .pg-community .gg, .pg-community .plans { grid-template-columns: minmax(0, 1fr); }
   .pg-community .cta-band { padding: 32px 22px; border-radius: 28px; }
   .pg-community .ladder { grid-template-columns: minmax(0, 1fr) !important; }
@@ -38,3 +38,8 @@
 .pg-community .tr-f .tr-s { color: #6B6E75 !important; font-size: 20px; }
 .pg-community .track:nth-child(7) .tr-s, .pg-community .tr-f .tr-s[style] { color: #A3A6AD !important; }
 @media (min-width: 1001px) { .pg-community .hx2-top { align-items: center; } }
+
+/* white cards on white: a clear edge and a soft shadow */
+.pg-community .tr, .pg-community .plan, .pg-community .hs, .pg-community .ladder, .pg-community .tz-c, .pg-community .cal { box-shadow: 0 14px 30px -22px rgba(14,14,14,.35); }
+
+@media (max-width: 760px) { .pg-community .ladder .ld-t { justify-self: start; } }

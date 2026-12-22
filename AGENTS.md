@@ -29,12 +29,16 @@ Next.js 16 (App Router), React 19, TypeScript. Before changing framework code, r
 5. Never invent numbers, clients or reviews. No emoji and no em or en dashes in site copy. Prices in USD.
 6. Database changes only add things (`src/server/db/migrations.ts`); removals happen in a later release.
 7. One type scale and button height for every page live in `src/app/globals.css`. Text must pass WCAG AA contrast (`scripts/ui-audit.mjs`), and pages stay balanced left and right (`scripts/balance.mjs`).
-8. News needs two sources; new blog posts and stories stay `draft` until Om approves them. Home "The Latest" and `/blog` fill themselves from published posts.
+8. News needs two sources and is written by hand, so nothing updates it automatically; new blog posts and stories stay `draft` until Om approves them. Home "The Latest" and `/blog` fill themselves from published posts.
 9. When you add an environment key, form list or scheduled job, `tests/alignment.test.ts` checks that code, docs and settings still match.
 
 10. Post addresses are `/blog/<niche>/<title>` (niche = `path` in `src/content/taxonomy.ts`). Use `post.url` and `categoryUrl()`, never a hand-written address.
 11. Visits are counted without cookies, visitor IDs or stored IP addresses (`src/lib/visit.ts`, `src/app/api/hit/`). Keep it that way, and keep `/privacy` true.
-12. `/admin` opens only for the Google account in `ADMIN_EMAIL`. Every admin page and action checks the session itself. New form or job routes must use the guards in `src/server/guard.ts`; new outside scripts or embeds need a line in the CSP in `next.config.ts`.
+12. `/admin` opens only with Om's password and phone code (`src/server/signin.ts`). There is no other way in, also not in development. Every admin page and action checks the session itself. New form or job routes must use the guards in `src/server/guard.ts`; new outside scripts or embeds need a line in the CSP in `next.config.ts`.
+
+13. Industry pages live at `/labs/ai-for-<id>`, country pages at `/labs/ai-automation-agency-<country>`. Name an address after what people search for.
+14. Blog and news pictures are official: a company's real logo (`brand:` in the story, drawn from `BrandIcon.tsx`), a press image with a credit where its terms allow it, or our own screenshots. No AI-made pictures. Stock photos are CC0 only, listed in `docs/photo-sources.md`, and never shown as clients or team.
+15. The agency takes on any AI work. Never write that it does "only" certain things; send open requests to `/labs/contact`.
 
 ## Commands
 
@@ -46,7 +50,7 @@ npm run check:e2e      # browser journeys: signup, contact, phone menu, no-JavaS
 node scripts/shot.mjs http://localhost:3300/ out/home 390,820,1440 --full   # screenshots + layout check
 ```
 
-Local `/admin` sign-in: put `ADMIN_DEV_LOGIN=1` in `.env.local`. All keys are listed in `.env.example`.
+Local `/admin` sign-in: run `npm run admin:setup` once. All keys are listed in `.env.example`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

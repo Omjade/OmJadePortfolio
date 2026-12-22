@@ -2,10 +2,11 @@ import Link from "next/link";
 import Pic from "@/components/Pic";
 import SubscribeForm from "@/components/forms/SubscribeForm";
 import { live } from "@/lib/sections";
-import { offers } from "@/lib/site";
+import { featuredProduct, offers } from "@/lib/site";
+import "./offers.css";
 import type { List } from "@/lib/rules";
 
-// The four offers every post carries (blog playbook section 3), drawn with the post design's classes.
+// The four offers every post carries (blog playbook section 3). Each has its own look, so a reader never sees the same box twice.
 // UTM tags follow the playbook. An offer whose section is not live yet is not shown.
 const utm = (campaign: string, content: string) => `utm_source=omjade&utm_medium=blog&utm_campaign=${campaign}&utm_content=${content}`;
 
@@ -38,18 +39,22 @@ export function EmailOffer({ slug, list, title, text }: { slug: string; list: Li
   );
 }
 
-export function LabsOffer() {
+// Dark green, for business readers: what happens, in three steps.
+export function LabsOffer({ from = "blog", links = [] }: { from?: string; links?: { href: string; label: string }[] }) {
   if (!live.labs) return null;
   return (
-    <div className="c-ag">
-      <div>
-        <span className="c-ag-l">jade ai labs<i style={{ color: "#6FDCAE", fontStyle: "normal" }}>.</i></span>
-        <b>Want this running in your business?</b>
-        <p>Jade AI Labs builds AI agents and automations for businesses, from a free AI audit to a live system.</p>
-      </div>
-      <Link href={`/labs?${utm("labs", "cta2-labs")}`} className="btn ag">
-        Book a free AI audit <span className="ar" aria-hidden="true">→</span>
+    <div className="o-labs">
+      <span className="o-labs-l">jade ai labs<i>.</i></span>
+      <b className="o-labs-h">Want this running in your business?</b>
+      <ol>
+        <li><b>Free AI audit</b>30 minutes about your work</li>
+        <li><b>A written plan</b>What to build, and the price</li>
+        <li><b>A live system</b>Built, tested and handed over</li>
+      </ol>
+      <Link href={`/labs/book?${utm("labs", `${from}-labs`)}`} className="btn ag">
+        Book the free audit <span className="ar" aria-hidden="true">→</span>
       </Link>
+      {links.length > 0 && <p className="o-labs-x">Read more: {links.map((l, i) => <span key={l.href}>{i > 0 && ", "}<Link href={l.href}>{l.label}</Link></span>)}</p>}
     </div>
   );
 }
@@ -65,59 +70,59 @@ function MasMark() {
   );
 }
 
-export function CommunityOffer() {
+// Lime, for people who want to learn: who it is for and what is inside.
+export function CommunityOffer({ from = "blog" }: { from?: string }) {
   if (!live.community) return null;
   const c = offers.community;
   return (
-    <div className="c-com">
-      <MasMark />
-      <div>
-        <b>Learn to build this with us</b>
-        <p>Step-by-step builds, templates and help inside Modern AI Society.</p>
+    <div className="o-com">
+      <div className="o-com-t">
+        <MasMark />
+        <span>Modern AI Society</span>
       </div>
-      <div className="c-com-p">
-        <span><s>${c.wasMonthly}</s><b>${c.monthly}</b>/month for life</span>
-        <Link href={`/community?${utm("community", "cta3-community")}`} className="btn dark">
-          Join the community <span className="ar" aria-hidden="true">→</span>
+      <b className="o-com-h">Learn to build this with us</b>
+      <p>Step-by-step builds, ready templates and people who answer when you get stuck.</p>
+      <div className="o-com-f">
+        <Link href={`/community?${utm("community", `${from}-community`)}`} className="btn dark">
+          See what&apos;s inside <span className="ar" aria-hidden="true">→</span>
         </Link>
+        <span><b>${c.monthly}</b> a month, for life</span>
       </div>
     </div>
   );
 }
 
 export function ProductCard({ small = true }: { small?: boolean }) {
-  const p = offers.products[0];
-  const href = live.store ? `/store/${p.slug}` : `${p.url}?${utm("product", "cta4-product")}`;
-  const ext = !live.store;
+  const p = featuredProduct;
   return (
-    <a href={href} className={`c-prod${small ? " cp-s" : ""}`} target={ext ? "_blank" : undefined} rel={ext ? "noopener" : undefined}>
-      <Pic src={p.cover} alt={`${p.name} cover`} loading="lazy" sizes="(max-width: 700px) 90vw, 280px" />
-      <div className="cp-b">
-        <span className="c-tag dk">Digital product</span>
+    <Link href={`/store/${p.slug}`} className={`o-prod${small ? " sm" : ""}`}>
+      <Pic src={p.cover} alt={`${p.name} cover`} loading="lazy" sizes={small ? "300px" : "(max-width: 700px) 90vw, 420px"} />
+      <span className="o-prod-b">
         <b>{p.name}</b>
-        <p>10 reel styles, auto captions and silence removal. One-time purchase.</p>
-        <span className="cp-p">
-          <b>${p.price}</b>
-          <span className="btn lime">
-            {live.store ? "See the pack" : "Get it on Gumroad"} <span className="ar" aria-hidden="true">→</span>
-          </span>
-        </span>
-      </div>
-    </a>
+        {!small && <span>{p.short}</span>}
+        <span className="o-prod-f"><b>${p.price}</b><span className="o-go">See the pack <span aria-hidden="true">→</span></span></span>
+      </span>
+    </Link>
   );
 }
 
 export function CommunityMini() {
   if (!live.community) return null;
-  const c = offers.community;
   return (
-    <div className="r-mini">
+    <Link href={`/community?${utm("community", "rail")}`} className="o-mini">
       <MasMark />
-      <b>Modern AI Society</b>
-      <p><s>${c.wasMonthly}</s> <b>${c.monthly}</b>/month for life</p>
-      <Link href={`/community?${utm("community", "rail")}`} className="t-go">
-        Join <span className="ar" aria-hidden="true">→</span>
-      </Link>
-    </div>
+      <span><b>Modern AI Society</b><small>Learn AI by building it</small></span>
+      <span className="o-mini-a" aria-hidden="true">→</span>
+    </Link>
+  );
+}
+
+export function LabsMini() {
+  if (!live.labs) return null;
+  return (
+    <Link href={`/labs/book?${utm("labs", "rail")}`} className="o-mini labs">
+      <span><b>Free AI audit</b><small>For your business, by Jade AI Labs</small></span>
+      <span className="o-mini-a" aria-hidden="true">→</span>
+    </Link>
   );
 }

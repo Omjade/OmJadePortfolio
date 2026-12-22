@@ -28,6 +28,7 @@ export default function Pic({ src, alt, style, className, loading, preload, size
       className={className}
       preload={preload}
       loading={preload ? undefined : loading}
+      quality={80}
       sizes={sizes ?? "(max-width: 700px) 100vw, 50vw"}
     />
   );

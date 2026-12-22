@@ -2,6 +2,7 @@ import Link from "next/link";
 import { isLive, type SectionKey } from "@/lib/sections";
 import { site } from "@/lib/site";
 import BrandIcon, { type Brand } from "@/components/BrandIcon";
+import Year from "@/components/Year";
 import "./site.css";
 
 type L = { label: string; href: string; section?: SectionKey };
@@ -87,7 +88,7 @@ export default function SiteFooter() {
           omjade<span>.</span>
         </p>
         <div className="oj-foot-bottom">
-          <span>© {new Date().getFullYear()} Om Jade. Made for curious people everywhere.</span>
+          <span>© <Year /> Om Jade. Made for curious people everywhere.</span>
           <nav aria-label="Legal">
             {legal.map((l) => (
               <Link key={l.href} href={l.href}>

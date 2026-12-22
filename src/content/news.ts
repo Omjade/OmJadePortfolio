@@ -32,7 +32,8 @@ const front = z.object({
   whatHappened: z.string().min(20),
   whyItMatters: z.string().min(20),
   tryThis: z.string().optional(),
-  brand: z.enum(["claude", "openai", "youtube", "x", "facebook", "instagram"]).optional(), // logo on the card
+  brand: z.enum(["claude", "openai", "gemini", "google", "meta", "databricks", "replit", "sap", "robinhood", "eu", "youtube", "x", "facebook", "instagram"]).optional(), // official logo on the card
+  model: z.object({ name: z.string(), maker: z.string(), date: z.coerce.date(), best: z.string().max(40), access: z.string().max(45) }).optional(), // fills the "Latest AI models" table
   company: z.string().optional(), // for the Big Tech tracker
   sources: z.array(z.object({ title: z.string(), url: z.string().url() })).min(2, "every story needs two sources"),
   related: z.string().optional(), // blog slug for the explainer link
@@ -72,6 +73,9 @@ export const getStory = (desk: string, slug: string) => allStories().find((s) =>
 export const storiesOnDay = (day: string) => allStories().filter((s) => s.day === day);
 export const storiesInDesk = (desk: DeskKey) => allStories().filter((s) => s.desk === desk);
 export const days = () => [...new Set(allStories().map((s) => s.day))];
+
+// Newest AI models, from the stories that describe one.
+export const latestModels = () => allStories().flatMap((s) => (s.model ? [{ ...s.model, story: s }] : [])).sort((a, b) => b.date.getTime() - a.date.getTime()).slice(0, 8);
 
 // ISO week key, e.g. 2026-W52
 export function weekOf(d: Date): string {

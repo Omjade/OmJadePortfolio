@@ -1,8 +1,9 @@
 import Page from "@/designs/home/Page";
+import { faq } from "@/designs/home/Div";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 import JsonLd from "@/components/JsonLd";
-import { graph, organization, pageMeta, person, website } from "@/lib/seo";
+import { faqLd, graph, organization, pageMeta, person, website } from "@/lib/seo";
 import { absolute } from "@/lib/site";
 
 export const metadata = pageMeta({
@@ -24,7 +25,7 @@ export default function Route() {
           name: "Om Jade: AI & Tech Content Creator and AI Engineer",
           about: { "@id": person["@id"] },
           isPartOf: { "@id": website["@id"] },
-        })}
+        }, faqLd(faq))}
       />
       <SiteHeader current="/" cta={{ label: "Get the weekly email", href: "#newsletter" }} />
       <main id="main">

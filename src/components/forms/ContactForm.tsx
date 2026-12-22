@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
-import { checkContact, contactTopics } from "@/lib/rules";
+import { checkContact, contactDetails, contactTopics } from "@/lib/rules";
 import { submitForm } from "./submit";
 import { attachTurnstile } from "./turnstile";
 import { track } from "./track";
@@ -21,6 +21,16 @@ export default function ContactForm({ children, className, style, source = "cont
     const t = new URLSearchParams(window.location.search).get("topic");
     const map: Record<string, string> = { community: "help", events: "speaking", partnership: "brand" };
     const v = t ? map[t] ?? t : null;
+    // ?need=, ?industry= and ?service= (from Labs cards) fill in what the visitor already chose
+    const q = new URLSearchParams(window.location.search);
+    const need = q.get("need")?.slice(0, 120);
+    const box = ref.current?.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
+    if (need && box && !box.value) box.value = `I need: ${need}. `;
+    for (const k of ["industry", "service"]) {
+      const el = ref.current?.querySelector<HTMLSelectElement>(`select[name="d_${k}"]`);
+      const val = q.get(k);
+      if (el && val && [...el.options].some((o) => o.value === val)) el.value = val;
+    }
     if (v && (contactTopics as readonly string[]).includes(v)) {
       const el = ref.current?.querySelector<HTMLInputElement>(`input[name="topic"][value="${v}"]`);
       if (el) el.checked = true;
@@ -32,7 +42,7 @@ export default function ContactForm({ children, className, style, source = "cont
     if (state.kind === "sending") return;
     const fd = new FormData(e.currentTarget);
     const data: Record<string, string> = {};
-    for (const k of ["topic", "name", "email", "org", "link", "message", "fax"]) data[k] = String(fd.get(k) || "");
+    for (const k of ["topic", "name", "email", "org", "link", "message", "fax", ...Object.keys(contactDetails)]) data[k] = String(fd.get(k) || "");
     data.source = source;
     const err = checkContact({ name: data.name, email: data.email, message: data.message });
     if (err) {

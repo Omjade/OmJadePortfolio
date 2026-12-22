@@ -2,7 +2,7 @@ import Reveal from "./Reveal";
 
 export default function Library() {
   return (
-    <section id="library" className="wrap" style={{ paddingTop: "96px", paddingBottom: "104px" }}>
+    <section id="library" className="wrap" style={{ paddingTop: "var(--sec)", paddingBottom: "var(--sec)" }}>
       {" "}
       <div className="reveal" style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "20px", paddingBottom: "28px" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>

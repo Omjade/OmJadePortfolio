@@ -10,11 +10,11 @@
 .kit h2 { margin: 0; font: 800 clamp(30px, 4.4vw, 48px)/1.04 var(--f-tight); letter-spacing: -.035em; text-align: center; }
 .kit section > p { margin: -12px auto 0; font-size: 17px; line-height: 1.6; color: #55575C; max-width: 640px; text-align: center; }
 .kit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 14px; }
-.kit-card { border: 1px solid #E6E6E3; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 10px; color: #0E0E0E; text-decoration: none; background: #FFF; transition: border-color .25s ease, transform .25s ease; }
+.kit-card { border: 1px solid #CBCBC4; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 10px; color: #0E0E0E; text-decoration: none; background: #FFF; transition: border-color .25s ease, transform .25s ease; }
 a.kit-card:hover { border-color: #0E0E0E; transform: translateY(-3px); }
 .kit-card b { font: 800 20px/1.2 var(--f-tight); letter-spacing: -.02em; }
 .kit-card span { font-size: 15px; line-height: 1.55; color: #3A3B3F; }
-.kit-card small { font: 500 12px var(--f-mono); color: #55575C; }
+.kit-card small { font: 500 13.5px var(--f-sans); color: #55575C; }
 .kit-card svg { display: block; }
 .kit-prompt { background: #0E0E0E; color: #F4F4F1; border-color: #0E0E0E; }
 .kit-prompt span { color: #D9D9D4; }

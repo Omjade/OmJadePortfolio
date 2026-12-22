@@ -1,9 +1,10 @@
+import Link from "next/link";
 import { site } from "@/lib/site";
 import Div2 from "./Div2";
 
 export default function Wrap() {
   return (
-    <section className="wrap" style={{ paddingTop: "40px", paddingBottom: "104px", display: "flex", flexWrap: "wrap", gap: "64px", alignItems: "flex-start" }}>
+    <section className="wrap" style={{ paddingTop: "var(--sec-top)", paddingBottom: "var(--sec)", display: "flex", flexWrap: "wrap", gap: "64px", alignItems: "flex-start" }}>
       {" "}
       <Div2 />
       {" "}
@@ -12,16 +13,14 @@ export default function Wrap() {
         <div className="rise d1" style={{ background: "#0E0E0E", color: "#F4F4F1", borderRadius: "28px", padding: "30px", display: "flex", flexDirection: "column", gap: "6px" }}>
           {" "}
           <span className="mono" style={{ color: "#C8F542", paddingBottom: "8px" }}>
-            Prefer email?
+            For your business
           </span>
           {" "}
-          <a href={`mailto:${site.email}`} className="mail" style={{ borderBottom: "1px solid #2A2B2E" }}>
-            <span style={{ fontWeight: "600", fontSize: "20px" }}>{site.email}</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-          <span style={{ fontSize: "15px", lineHeight: "1.6", color: "#C9CAC4", paddingTop: "14px" }}>
-            One address for everything: brand partnerships, Jade AI Labs projects, orders or just a hello.
+          <span className="disp" style={{ fontSize: "26px", letterSpacing: "-.02em" }}>Need an AI system built?</span>
+          <span style={{ fontSize: "15px", lineHeight: "1.6", color: "#C9CAC4" }}>
+            Jade AI Labs has its own form. It asks the right questions, so the first reply is already useful.
           </span>
+          <Link href="/labs/contact" style={{ fontWeight: "700", color: "#C8F542", paddingTop: "8px" }}>Contact Jade AI Labs →</Link>
           {" "}
         </div>
         {" "}
@@ -42,6 +41,11 @@ export default function Wrap() {
           <a href="https://ig.me/m/omjade_2854" target="_blank" rel="noopener noreferrer" style={{ fontWeight: "700" }}>
             Message @omjade_2854 ↗
           </a>
+        </div>
+        <div className="rise d2" style={{ background: "#F2F2EE", borderRadius: "28px", padding: "30px", display: "flex", flexDirection: "column", gap: "12px" }}>
+          <span className="mono" style={{ color: "#0E0E0E" }}>Prefer email?</span>
+          <span className="disp" style={{ fontSize: "26px", letterSpacing: "-.02em" }}>Write to me directly</span>
+          <a href={`mailto:${site.email}`} style={{ fontWeight: "700", overflowWrap: "anywhere" }}>{site.email}</a>
           {" "}
         </div>
         {" "}

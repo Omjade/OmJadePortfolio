@@ -54,7 +54,7 @@ export async function handleForm<S extends z.ZodTypeAny>(
     return reply({ ok: true, message: res.message });
   } catch (e) {
     console.error(`[form:${name}] could not save`, e);
-    return reply({ ok: false, message: "Sorry, this didn't save. Please email omjade2854@gmail.com, or try again in a minute. Your text is still in the form." }, 503);
+    return reply({ ok: false, message: "Sorry, this didn't save. Please try again in a minute. Your text is still in the form." }, 503);
   }
 }
 

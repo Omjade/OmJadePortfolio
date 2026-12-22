@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Inter_Tight, JetBrains_Mono, Instrument_Serif } from "next/font/google";
+import { Instrument_Sans, Inter_Tight, JetBrains_Mono, Instrument_Serif } from "next/font/google";
 import { site } from "@/lib/site";
 import Analytics from "@/components/Analytics";
 import Visits from "@/components/Visits";
 import "./globals.css";
 
 // Variable fonts: one file per family covers every weight the designs use.
-const sans = Inter({ variable: "--f-sans", subsets: ["latin"], display: "swap" });
+const sans = Instrument_Sans({ variable: "--f-sans", subsets: ["latin"], display: "swap" });
 const tight = Inter_Tight({ variable: "--f-tight", subsets: ["latin"], display: "swap" });
 const mono = JetBrains_Mono({ variable: "--f-mono", subsets: ["latin"], display: "swap", preload: false });
 const serif = Instrument_Serif({ variable: "--f-serif", subsets: ["latin"], weight: "400", style: ["normal", "italic"], display: "swap", preload: false });

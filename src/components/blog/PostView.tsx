@@ -3,20 +3,27 @@ import Pic from "@/components/Pic";
 import PostCard from "./PostCard";
 import AgentLoop from "./AgentLoop";
 import TocSpy from "./TocSpy";
-import { CommunityMini, CommunityOffer, EmailOffer, LabsOffer, ProductCard } from "./Offers";
+import { CommunityMini, CommunityOffer, EmailOffer, LabsMini, LabsOffer, ProductCard } from "./Offers";
+import { ReelCard } from "@/components/Reels";
+import { reelFor } from "@/content/videos";
 import { categories, categoryUrl, hubs } from "@/content/taxonomy";
+import { agencyLinks } from "@/content/connect";
 import type { Post } from "@/content/blog";
 
 const fmt = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
-// Post page body (design 24), filled from content. Offer placement follows the blog playbook:
-// email after section 1, Jade AI Labs mid-post, community before the FAQ, product in the side column.
+// Post page body (design 24), filled from content. The first offer fits what the post is about:
+// business posts lead with Jade AI Labs, every other post with the community. Email comes mid-post,
+// the second offer before the FAQ, the product in the side column.
 export default function PostView({ post, relatedPosts }: { post: Post; relatedPosts: Post[] }) {
   const body = post.sections.filter((s) => s.title);
   const intro = post.sections.find((s) => !s.title);
-  const labsAfter = body.length >= 3 ? Math.floor(body.length / 2) : body.length - 1;
+  const mid = Math.max(1, Math.floor(body.length / 2));
   const cat = categories[post.category];
   const hub = hubs[post.hub];
+  const business = cat.goal === "labs";
+  const labs = <LabsOffer links={agencyLinks(post)} />;
+  const [first, second] = business ? [labs, <CommunityOffer key="c" />] : [<CommunityOffer key="c" />, labs];
   const toc = [...body.map((s) => ({ id: s.id, title: s.title })), { id: "faq", title: "FAQ" }, { id: "bottom-line", title: "The bottom line" }];
   return (
     <>
@@ -70,9 +77,9 @@ export default function PostView({ post, relatedPosts }: { post: Post; relatedPo
             <section key={s.id} className="prose-sec" aria-labelledby={s.id}>
               <h2 id={s.id}>{s.title}</h2>
               <div className="prose" dangerouslySetInnerHTML={{ __html: s.html }} />
-              {i === 0 && <EmailOffer slug={post.slug} list={post.emailList} title={post.emailOffer} text={post.emailOfferText} />}
-              {i === labsAfter && i !== 0 && <LabsOffer />}
-              {i === body.length - 1 && <CommunityOffer />}
+              {i === 0 && first}
+              {i === mid && <EmailOffer slug={post.slug} list={post.emailList} title={post.emailOffer} text={post.emailOfferText} />}
+              {i === body.length - 1 && i > mid && second}
             </section>
           ))}
           <h2 id="faq">FAQ</h2>
@@ -109,12 +116,14 @@ export default function PostView({ post, relatedPosts }: { post: Post; relatedPo
             </div>
           </div>
           <div className="m-only">
+            <ReelCard id={reelFor(cat.path).id} note="Watch" />
             <ProductCard small={false} />
           </div>
         </article>
         <aside className="rail r2" aria-label="From Om Jade">
+          {business ? <LabsMini /> : <CommunityMini />}
           <ProductCard />
-          <CommunityMini />
+          <ReelCard id={reelFor(cat.path).id} note="Watch" />
         </aside>
       </div>
       {relatedPosts.length > 0 && (

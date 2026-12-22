@@ -1,7 +1,6 @@
 import { live } from "@/lib/sections";
-import { offers } from "@/lib/site";
 import Link from "next/link";
-
+import { ChatArt, CoversArt, LessonArt, PackArt, PanelTop, ReadArt } from "./PanelArt";
 
 export default function Acc() {
   return (
@@ -9,13 +8,11 @@ export default function Acc() {
       {" "}
       <Link href={live.labs ? "/labs" : "/contact?topic=ai-project"} className="pn on" style={{ background: "#0E0E0E", color: "#F4F4F1" }}>
         {" "}
-        <div className="bg" data-picture-slot="" style={{ background: "#1C1D20" }} />
+        <ChatArt />
         {" "}
-        <span data-clip-ok className="mono" style={{ color: "#C8F542" }}>
-          01 · Jade AI Labs
-        </span>
+        <PanelTop n="01" label="Jade AI Labs" icon="build" color="#C8F542" />
         {" "}
-        <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+        <div className="pt">
           <span className="verb" style={{ color: "#F4F4F1" }}>
             Build
           </span>
@@ -37,13 +34,11 @@ export default function Acc() {
       {" "}
       <a href="#channels" className="pn" style={{ background: "#C8F542" }}>
         {" "}
-        <div className="bg" data-picture-slot="" style={{ background: "#B5E03A" }} />
+        <CoversArt src={["/videos/reels/free-ai-certificates.jpg", "/videos/reels/github-repos-for-agents.jpg"]} />
         {" "}
-        <span data-clip-ok className="mono" style={{ color: "#0E0E0E" }}>
-          02 · Content
-        </span>
+        <PanelTop n="02" label="Content" icon="create" color="#0E0E0E" />
         {" "}
-        <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+        <div className="pt">
           <span className="verb">
             Create
           </span>
@@ -65,13 +60,11 @@ export default function Acc() {
       {" "}
       <Link href={live.community ? "/community" : "#newsletter"} className="pn" style={{ background: "#F2F2EE" }}>
         {" "}
-        <div className="bg" data-picture-slot="" style={{ background: "#E6E6E0" }} />
+        <LessonArt />
         {" "}
-        <span data-clip-ok className="mono" style={{ color: "#0E0E0E" }}>
-          03 · Modern AI Society
-        </span>
+        <PanelTop n="03" label="Modern AI Society" icon="teach" color="#0E0E0E" />
         {" "}
-        <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+        <div className="pt">
           <span className="verb">
             Teach
           </span>
@@ -102,15 +95,13 @@ export default function Acc() {
         {" "}
       </Link>
       {" "}
-      <a href={live.store ? "/store" : offers.products[0].url} target={live.store ? undefined : "_blank"} rel={live.store ? undefined : "noopener"} className="pn" style={{ background: "#1C1D20", color: "#F4F4F1" }}>
+      <Link href="/store" className="pn" style={{ background: "#1C1D20", color: "#F4F4F1" }}>
         {" "}
-        <div className="bg" data-picture-slot="" style={{ background: "#26272B" }} />
+        <PackArt src={["/images/claude-pack-cover-wide.jpg", "/images/claude-pack-styles.jpg"]} />
         {" "}
-        <span data-clip-ok className="mono" style={{ color: "#C8F542" }}>
-          04 · The Store
-        </span>
+        <PanelTop n="04" label="The Store" icon="share" color="#C8F542" />
         {" "}
-        <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+        <div className="pt">
           <span className="verb" style={{ color: "#F4F4F1" }}>
             Share
           </span>
@@ -128,17 +119,15 @@ export default function Acc() {
           </div>
         </div>
         {" "}
-      </a>
+      </Link>
       {" "}
       <Link href={live.blog ? "/blog" : "#newsletter"} className="pn" style={{ background: "#FFFFFF", border: "1.5px solid #0E0E0E" }}>
         {" "}
-        <div className="bg" data-picture-slot="" style={{ background: "#F7F7F4" }} />
+        <ReadArt src="/images/post-astra-vs-claude.jpg" />
         {" "}
-        <span data-clip-ok className="mono" style={{ color: "#0E0E0E" }}>
-          05 · {live.news ? "Blog & AI News" : "Blog"}
-        </span>
+        <PanelTop n="05" label={live.news ? "Blog & AI News" : "Blog"} icon="explain" color="#0E0E0E" />
         {" "}
-        <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+        <div className="pt">
           <span className="verb">
             Explain
           </span>

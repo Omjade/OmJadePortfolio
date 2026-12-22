@@ -1,12 +1,21 @@
 /* Global base only. Each page brings its own design CSS, scoped under .pg-<page>. */
 /* page frame for every page, header and footer: how wide content gets, and the space at each side */
-:root { --page: 1680px; --gut: clamp(20px, 3.4vw, 56px); }
+:root {
+  --page: 1760px; --gut: clamp(20px, 3.4vw, 56px);
+  /* the space above and below every section, on every page: change it here only */
+  --sec: clamp(48px, 5vw, 76px); --sec-top: clamp(24px, 3vw, 44px);
+  --vh: 100vh; --lab: var(--f-sans);
+}
+/* The whole site is drawn at 90% on laptops and desktops (what 90% browser zoom showed). */
+@media (min-width: 1101px) { html { zoom: .9; } :root { --vh: calc(100vh / .9); } }
+/* sections that follow one of the same colour: one gap between them, not two */
+.sec-join { padding-top: 0 !important; }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
 body { margin: 0; background: #FFFFFF; color: #0E0E0E; font-family: var(--f-sans); -webkit-font-smoothing: antialiased; }
 img, svg, video { max-width: 100%; }
 img { height: auto; }
-:focus-visible { outline: 2px solid #0E0E0E; outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 2px solid #0E0E0E; outline-offset: 3px; }
 .skip-link { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 999px; background: #0E0E0E; color: #FFFFFF; font-weight: 600; text-decoration: none; }
 .skip-link:focus { top: 12px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -15,10 +24,16 @@ img { height: auto; }
   .typer span:first-child, .pg-labs .ll, .pg-labs .cm { opacity: 1 !important; }
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+/* Scroll reveals finish as soon as a block is on screen, so nothing looks half faded or stuck. */
+@supports (animation-timeline: view()) {
+  main .reveal { animation-range: entry 0px entry 180px !important; }
+}
+/* Pictures and films never stretch. */
+main img, main video { object-fit: cover; }
 /* Sections below the first are skipped by the browser until they come near the screen:
    less work on phones, and their looping animations pause. */
 @supports (content-visibility: auto) {
-  main :not(article) > section ~ section { content-visibility: auto; contain-intrinsic-size: auto 760px; }
+  main :not(article) > section ~ section { content-visibility: auto; contain-intrinsic-size: auto 760px; overflow-clip-margin: 40px; }
 }
 
 /* ---- One type scale for the whole site (the designs ranged from 56 to 108 px). ----
@@ -31,3 +46,15 @@ img { height: auto; }
 /* no single stray words at the end of a paragraph or heading */
 p, li, dd { text-wrap: pretty; }
 h1, h2, h3 { text-wrap: balance; }
+
+/* ---- One email box for the whole site: a pill with the button inside. The ring follows the pill, never the field. ---- */
+:root:root .mailbox, :root:root .brief-form { display: flex; align-items: center; flex-wrap: nowrap; flex-direction: row; gap: 6px; width: 100%; max-width: 600px; padding: 5px; border: 1.5px solid #0E0E0E; border-radius: 999px; background: #FFFFFF; transition: box-shadow .2s ease; }
+:root:root .mailbox:focus-within, :root:root .brief-form:focus-within { box-shadow: 0 0 0 4px rgba(200, 245, 66, .75); }
+:root:root .mailbox input, :root:root .brief-form input { flex: 1 1 0; min-width: 0; width: auto; height: 48px; min-height: 0; padding: 0 8px 0 18px; border: 0; border-radius: 999px; outline: none; background: transparent; color: #0E0E0E; font: 16px var(--f-sans); }
+:root:root .mailbox .btn, :root:root .brief-form .btn { flex: none; width: auto; margin: 0; }
+:root:root .mailbox input:-webkit-autofill, :root:root .brief-form input:-webkit-autofill { -webkit-box-shadow: 0 0 0 40px #FFFFFF inset; }
+@media (max-width: 480px) {
+  :root:root .mailbox:has(.btn), :root:root .brief-form:has(.btn) { flex-direction: column; align-items: stretch; border-radius: 28px; padding: 6px; }
+  :root:root .mailbox input, :root:root .brief-form input { flex: none; width: 100%; padding: 0 16px; text-align: left; }
+  :root:root .mailbox .btn, :root:root .brief-form .btn { width: 100%; justify-content: center; }
+}

@@ -7,7 +7,7 @@ export default function Hero() {
         {" "}
         <span className="eyebrow rise">
           <span className="pulse" />
-          AI agency for agents, automation and custom builds
+          AI automation agency for custom builds
         </span>
         {" "}
         <h1 className="disp hero-h rise d1" style={{ color: "#0B1A15" }}>

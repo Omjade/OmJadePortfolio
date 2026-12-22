@@ -15,11 +15,7 @@ export default function Wrap5() {
           </span>
         </h2>
         <p>
-          Same membership either way. Most paid AI communities charge $39 to $129 a month
-          <sup>
-            *
-          </sup>
-          ; founding members pay $6, for life.
+          Same membership either way. Pick how you want to pay; everything inside is included.
         </p>
       </div>
       {" "}
@@ -30,24 +26,12 @@ export default function Wrap5() {
           Founding offer
         </span>
         <p className="ld-p">
-          {"Founding members pay "}
-          <b>
-            $6 a month for life
-          </b>
-          {". When founding seats close, new members pay "}
-          <b>
-            $9
-          </b>
-          .
+          Your founding price is locked for life. When the founding seats close, new members pay more.
         </p>
         <span className="ld-t">
           Limited time
         </span>
       </div>
-      {" "}
-      <p className="src" style={{ marginTop: "14px" }}>
-        * Median paid Skool community from Skoolfiles; large paid AI community tiers from AI Funnel Insider, 2026.
-      </p>
     </div>
   );
 }

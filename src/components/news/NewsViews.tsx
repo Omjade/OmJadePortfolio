@@ -1,8 +1,11 @@
 import Link from "next/link";
 import Pic from "@/components/Pic";
-import DeskArt from "./DeskArt";
+import DeskArt, { tileStyle } from "./DeskArt";
+import TwoWays from "@/components/TwoWays";
+import TocSpy from "@/components/blog/TocSpy";
+import { CommunityMini, EmailOffer, LabsMini, ProductCard } from "@/components/blog/Offers";
 import SubscribeForm from "@/components/forms/SubscribeForm";
-import { briefFor, days, desks, storiesInDesk, type DeskKey, type Story } from "@/content/news";
+import { briefFor, days, latestModels, desks, storiesInDesk, type DeskKey, type Story } from "@/content/news";
 import { getPost } from "@/content/blog";
 import { live } from "@/lib/sections";
 
@@ -25,7 +28,7 @@ function Sources({ s, related = true }: { s: Story; related?: boolean }) {
 export function StoryCard({ s, big }: { s: Story; big?: boolean }) {
   return (
     <article className={`ns${big ? " big" : ""}`}>
-      <div className="ns-v"><DeskArt s={s} /><span className="ns-d">{desks[s.desk].tag}</span></div>
+      <div className="ns-v" style={tileStyle(s)}><DeskArt s={s} /><span className="ns-d">{desks[s.desk].tag}</span></div>
       <h3><Link href={storyHref(s)}>{s.headline}</Link></h3>
       <p>{s.whyItMatters}</p>
       <Sources s={s} />
@@ -73,6 +76,32 @@ const HowWeWrite = () => (
   </section>
 );
 
+const day = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+
+// Newest models at a glance, each with a checked story behind it.
+export function LatestModels() {
+  const list = latestModels();
+  if (list.length < 3) return null;
+  return (
+    <section className="desk mdl" id="models">
+      <div className="wrap">
+        <div className="desk-h"><div><h2>Latest AI models</h2><p>What came out, what it is good at and how to get it. Every name opens the full story.</p></div></div>
+        <table>
+          <thead><tr><th>Model</th><th>Good at</th><th>Where to use it</th><th>Released</th></tr></thead>
+          <tbody>
+            {list.map((m) => (
+              <tr key={m.name}>
+                <th scope="row"><Link href={storyHref(m.story)}>{m.name}</Link><small>{m.maker}</small></th>
+                <td data-l="Good at">{m.best}</td><td data-l="Where">{m.access}</td><td data-l="Released"><time dateTime={m.date.toISOString().slice(0, 10)}>{day(m.date)}</time></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
 // /news: masthead, today's top story and brief, then each desk.
 export function NewsHub() {
   const allDays = days();
@@ -89,7 +118,6 @@ export function NewsHub() {
           <span className="mono">Vol. 1 · Issue {String(issue).padStart(3, "0")}</span>
           {top && <span className="mono">{dayFmt(top.published)}</span>}
           {top && <span className="mono">Updated {timeFmt(latestUpdate)} UTC</span>}
-          <span className="live-n"><i />Live desk</span>
         </div>
         <h1 className="mast-h">AI <span className="hl">News</span></h1>
         <div className="mast-bot">
@@ -110,8 +138,8 @@ export function NewsHub() {
           <div className="wrap nb">
             <div className="nb-main">
               <article className="top-s">
-                <div className="ts-img">
-                  {top.image ? <Pic src={top.image.src} alt={top.image.alt} preload sizes="(max-width: 900px) 100vw, 760px" /> : <><div className="ts-grid" /><span className="ts-logo"><DeskArt s={top} size={104} /></span></>}
+                <div className="ts-img" style={top.image ? undefined : tileStyle(top)}>
+                  {top.image ? <Pic src={top.image.src} alt={top.image.alt} preload sizes="(max-width: 900px) 100vw, 760px" /> : <><span className="ts-logo"><DeskArt s={top} size={104} /></span></>}
                   <span className="ts-tag">Top story · {desks[top.desk].tag}</span>
                   {top.image && <span className="ts-cap">{top.image.credit}</span>}
                 </div>
@@ -143,6 +171,8 @@ export function NewsHub() {
           </div>
         </section>
       )}
+      <LatestModels />
+      <section className="wrap tw-sec"><TwoWays from="news" /></section>
       {(Object.keys(desks) as DeskKey[]).map((d) => {
         const list = storiesInDesk(d).filter((s) => s !== top).slice(0, 3);
         if (!list.length) return null;
@@ -151,30 +181,14 @@ export function NewsHub() {
             <div className="wrap">
               <div className="desk-h">
                 <div>
-                  <span className="mono">Desk</span>
-                  <h2>{desks[d].name}</h2>
+                                    <h2>{desks[d].name}</h2>
                   <p>{desks[d].intro}</p>
                 </div>
                 <div className="desk-r">
                   <Link href={`/news/${d}`} className="t-go">All {desks[d].name} news <span className="ar" aria-hidden="true">→</span></Link>
                 </div>
               </div>
-              {d === "big-tech" ? (
-                <div className="bt">
-                  {list.map((s) => (
-                    <Link key={s.slug} href={storyHref(s)} className="bt-c">
-                      <span className="bt-l" />
-                      <div>
-                        <b>{s.company ?? desks[d].tag}</b>
-                        <p>{s.headline}</p>
-                        <small>{s.published.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })} · {s.sources[0].title}</small>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              ) : (
-                <div className="dg3">{list.map((s, i) => <StoryCard key={s.slug} s={s} big={i === 0} />)}</div>
-              )}
+              <div className="dg3">{list.map((s, i) => <StoryCard key={s.slug} s={s} big={i === 0} />)}</div>
             </div>
           </section>
         );
@@ -198,50 +212,96 @@ export function StoryList({ kicker, title, intro, stories, crumb }: { kicker: st
       <section className="desk">
         <div className="wrap"><div className="dg3">{stories.map((s, i) => <StoryCard key={s.slug} s={s} big={i === 0} />)}</div></div>
       </section>
+      <section className="wrap tw-sec"><TwoWays from="news-list" /></section>
       <BriefSignup />
     </>
   );
 }
 
-// One story.
+// One story, in the same three-column layout as a blog post.
 export function StoryView({ s, more }: { s: Story; more: Story[] }) {
+  const post = s.related ? getPost(s.related) : undefined;
+  const toc = [
+    { id: "what-happened", title: "What happened" },
+    { id: "why-it-matters", title: "Why it matters" },
+    ...(s.html ? [{ id: "details", title: "The details" }] : []),
+    ...(s.tryThis ? [{ id: "try-this", title: "Try this" }] : []),
+    { id: "sources", title: "Sources" },
+  ];
+  const minutes = Math.max(1, Math.round(`${s.summary} ${s.whatHappened} ${s.whyItMatters} ${s.html}`.split(/\s+/).length / 230));
   return (
     <>
-      <article className="wrap story">
-        <nav className="mono crumbs" aria-label="Breadcrumb">
-          <Link href="/">Home</Link> / <Link href="/news">AI News</Link> / <Link href={`/news/${s.desk}`}>{desks[s.desk].name}</Link>
-        </nav>
-        <span className="ns-d">{desks[s.desk].tag}{s.sample ? " · Sample" : s.status === "draft" ? " · Draft" : ""}</span>
-        <h1>{s.headline}</h1>
-        <p className="ts-d">{s.summary}</p>
-        <p className="ns-m">
-          By <Link href="/about" rel="author">Om Jade</Link> · <time dateTime={s.published.toISOString()}>{dayFmt(s.published)}, {timeFmt(s.published)} UTC</time>
-          {s.updated && <> · Updated <time dateTime={s.updated.toISOString()}>{timeFmt(s.updated)} UTC</time></>}
-        </p>
-        {s.image && (
-          <figure className="story-fig">
-            <Pic src={s.image.src} alt={s.image.alt} preload sizes="(max-width: 900px) 100vw, 820px" />
-            <figcaption>{s.image.credit}</figcaption>
-          </figure>
-        )}
-        <div className="w3">
-          <div><span className="mono">What happened</span><p>{s.whatHappened}</p></div>
-          <div><span className="mono">Why it matters</span><p>{s.whyItMatters}</p></div>
-          {s.tryThis && <div><span className="mono">Try this</span><p>{s.tryThis}</p></div>}
+      <div className="pg-post">
+        <div className="pw wrap">
+          <aside className="rail" aria-label="On this page">
+            <nav className="toc">
+              <span className="mono">On this page</span>
+              {toc.map((t, i) => <a key={t.id} href={`#${t.id}`} className={i === 0 ? "on" : undefined}>{t.title}</a>)}
+              <div className="prog"><i /></div>
+            </nav>
+            <TocSpy />
+          </aside>
+          <article className="art">
+            <nav className="bc mono" aria-label="Breadcrumb">
+              <Link href="/">Home</Link>{" / "}<Link href="/news">AI News</Link>{" / "}<Link href={`/news/${s.desk}`}>{desks[s.desk].name}</Link>
+            </nav>
+            <span className="pc-c"><i style={{ background: "#C8F542" }} />{desks[s.desk].name}{s.sample ? " · Sample" : s.status === "draft" ? " · Draft, not public yet" : ""}</span>
+            <h1 className="ph1">{s.headline}</h1>
+            <p className="dek">{s.summary}</p>
+            <div className="byline">
+              <Pic src="/images/om-jade-portrait.jpg" alt="Om Jade" sizes="48px" />
+              <div>
+                <b><Link href="/about" rel="author">Om Jade</Link></b>
+                <small>
+                  <time dateTime={s.published.toISOString()}>{dayFmt(s.published)}, {timeFmt(s.published)} UTC</time>
+                  {s.updated && <> · Updated <time dateTime={s.updated.toISOString()}>{day(s.updated)}, {timeFmt(s.updated)} UTC</time></>} · {minutes} min read
+                </small>
+              </div>
+            </div>
+            {s.image ? (
+              <figure className="st-fig"><Pic src={s.image.src} alt={s.image.alt} preload sizes="(max-width: 900px) 100vw, 820px" /><figcaption>{s.image.credit}</figcaption></figure>
+            ) : (
+              <div className="st-art" style={tileStyle(s)} aria-hidden="true"><DeskArt s={s} size={96} /></div>
+            )}
+            <h2 id="what-happened">What happened</h2>
+            <p>{s.whatHappened}</p>
+            <h2 id="why-it-matters">Why it matters</h2>
+            <p>{s.whyItMatters}</p>
+            <TwoWays from="news-story" />
+            {s.html && <><h2 id="details">The details</h2><div className="prose" dangerouslySetInnerHTML={{ __html: s.html }} /></>}
+            {s.tryThis && <><h2 id="try-this">Try this</h2><p className="st-try">{s.tryThis}</p></>}
+            <EmailOffer slug={s.slug} list={live.dailyBrief ? "daily-brief" : "weekly"} title="Get checked AI news by email" text="The stories that matter, in plain words. Unsubscribe in one click." />
+            <div className="sources" id="sources">
+              <span className="mono">Checked against</span>
+              <ol>{s.sources.map((x) => <li key={x.url}><a href={x.url} target="_blank" rel="noopener">{x.title}</a></li>)}</ol>
+              {post && <p style={{ margin: 0 }}>New to this topic? Read <Link href={post.url}>{post.title}</Link>.</p>}
+            </div>
+            <div className="author">
+              <Pic src="/images/om-jade-portrait.jpg" alt="Om Jade" sizes="72px" />
+              <div>
+                <span className="mono">About the author</span>
+                <b>Om Jade</b>
+                <p>Agentic AI Engineer who builds AI agents and automations, and explains AI in plain words.</p>
+                <Link href="/about" className="t-go">More about Om <span className="ar" aria-hidden="true">→</span></Link>
+              </div>
+            </div>
+            <div className="m-only"><ProductCard small={false} /></div>
+          </article>
+          <aside className="rail r2" aria-label="From Om Jade">
+            <CommunityMini />
+            <LabsMini />
+            <ProductCard />
+          </aside>
         </div>
-        {s.html && <div className="story-body" dangerouslySetInnerHTML={{ __html: s.html }} />}
-        <div className="src-l"><span>Verified with:</span></div>
-        <Sources s={s} />
-      </article>
+      </div>
       {more.length > 0 && (
         <section className="desk">
           <div className="wrap">
             <div className="desk-h"><div><span className="mono">More from the desk</span><h2>{desks[s.desk].name}</h2></div></div>
-            <div className="dg3">{more.map((m) => <StoryCard key={m.slug} s={m} />)}</div>
+            <div className="dg3 even">{more.map((m) => <StoryCard key={m.slug} s={m} />)}</div>
           </div>
         </section>
       )}
-      <BriefSignup />
     </>
   );
 }

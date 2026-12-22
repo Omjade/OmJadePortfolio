@@ -23,7 +23,7 @@ export default function Store() {
         )}
       />
       <SiteHeader current="/store" />
-      <main id="main"><Page view="home" /></main>
+      <main id="main"><Page /></main>
       <SiteFooter />
     </>
   );

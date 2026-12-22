@@ -15,14 +15,14 @@ export default function ProductList() {
         <div className="prod-list">
           {offers.products.map((p) => (
             <Link key={p.slug} href={`/store/${p.slug}`} className="c-prod">
-              <Pic src={p.cover} alt={`${p.name} cover`} loading="lazy" sizes="(max-width: 700px) 90vw, 200px" />
+              <Pic src={p.cover} alt={`${p.name} cover`} loading="lazy" sizes="(max-width: 700px) 90vw, 460px" />
               <div className="cp-b">
-                <span className="c-tag dk">Claude skills</span>
+                <span className="c-tag dk">{p.kind}</span>
                 <b>{p.name}</b>
                 <p>{p.short}</p>
                 <span className="cp-p">
                   <b>${p.price}</b>
-                  <span className="btn lime">See the pack <span className="ar" aria-hidden="true">→</span></span>
+                  <span className="btn lime">See details <span className="ar" aria-hidden="true">→</span></span>
                 </span>
               </div>
             </Link>

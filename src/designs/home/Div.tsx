@@ -6,15 +6,26 @@ import Section from "./Section";
 import SubscribeForm from "@/components/forms/SubscribeForm";
 import { live } from "@/lib/sections";
 
+const ways = [
+  { t: "I'm a brand", d: "Sponsored videos, reviews and launches", href: "/contact?topic=brand" },
+  { t: "I run a business", d: "An agent, automation or website built by Jade AI Labs", href: live.labs ? "/labs/contact" : "/contact?topic=ai-project" },
+  { t: "I host events", d: "Talks, workshops, podcasts and panels", href: "/contact?topic=speaking" },
+  { t: "Just saying hi", d: "Feedback, questions or a topic you want covered", href: "/contact" },
+];
+export const faq = [
+  { q: "Who is Om Jade?", a: "Om Jade is an Agentic AI Engineer and AI creator who works across generative AI, machine learning and data science. He founded Jade AI Labs, hosts the Modern AI Society community, and explains AI on Instagram, YouTube, LinkedIn, X and Facebook." },
+  { q: "I'm new to AI. Where should I start?", a: "Grab the free AI starter kit and the weekly email. When you're ready to build with others, Modern AI Society is the next step." },
+  { q: "Can Jade AI Labs build something for my business?", a: "Yes. Jade AI Labs builds AI agents, automations and websites for businesses of any size. The first call is free." },
+  { q: "Do you work with brands?", a: "Yes, with AI and tech products I'd genuinely use. Every partnership is clearly labelled." },
+];
+
 export default function Div() {
   return (
     <div style={{ fontFamily: "var(--f-sans)", color: "#0E0E0E" }}>
       {" "}
       {" "}
-      <section className="wrap" style={{ paddingTop: "36px", paddingBottom: "104px", display: "flex", flexWrap: "wrap", gap: "56px", alignItems: "center" }}>
-        {" "}
-        <div style={{ flex: "1 1 620px", minWidth: "0", display: "flex", flexDirection: "column", gap: "26px" }}>
-          {" "}
+      <section className="wrap hero">
+        <div className="hero-t">
           <span className="mono rise d1" style={{ color: "#0E0E0E" }}>
             Real AI, built and explained
           </span>
@@ -60,22 +71,22 @@ export default function Div() {
               </span>
             </div>
             {" "}
-            <div className="scan" aria-hidden="true" />
-            {" "}
+                        {" "}
           </div>
-          {" "}
-          <p className="rise d3" style={{ margin: "0", fontSize: "19px", lineHeight: "1.6", color: "#3A3B3F", maxWidth: "560px" }}>
+        </div>
+        <div className="hero-b">
+          <p className="rise d3" style={{ margin: "0", fontSize: "19px", lineHeight: "1.6", color: "#3A3B3F" }}>
             I work across generative AI, machine learning and data science, building agents and automations that do real work. Then I break down what's happening in AI so anyone can use it.
           </p>
           {" "}
-          <SubscribeForm list="weekly" source="home-hero" className="rise d4" style={{ display: "flex", flexDirection: "column", gap: "10px", maxWidth: "560px" }}>
+          <SubscribeForm list="weekly" source="home-hero" className="rise d4" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
             {" "}
-            <div style={{ display: "flex", flexWrap: "wrap", border: "1.5px solid #0E0E0E", borderRadius: "30px", padding: "5px", gap: "6px", background: "#FFFFFF" }}>
+            <div className="mailbox">
               <label htmlFor="hero-email" className="sr">
                 Email address
               </label>
-              <input id="hero-email" name="email" type="email" required autoComplete="email" placeholder="you@email.com" style={{ flex: "1 1 200px", minWidth: "0", minHeight: "46px", border: "0", padding: "0 16px", font: "16px var(--f-sans)", background: "transparent" }} />
-              <button type="submit" className="btn" style={{ background: "#0E0E0E", color: "#FFFFFF", minHeight: "46px" }}>
+              <input id="hero-email" name="email" type="email" required autoComplete="email" placeholder="you@email.com" />
+              <button type="submit" className="btn" style={{ background: "#0E0E0E", color: "#FFFFFF" }}>
                 {"Get the free AI starter kit "}
                 <span className="ar" aria-hidden="true">
                   →
@@ -91,13 +102,13 @@ export default function Div() {
           {" "}
         </div>
         {" "}
-        <div className="hero-pic rise d3" style={{ flex: "1 1 400px", minWidth: "0", position: "relative", height: "620px" }}>
+        <div className="hero-pic rise d3" >
           {" "}
           <div style={{ position: "absolute", left: "12%", right: "0", top: "40px", bottom: "0", borderRadius: "999px 999px 36px 36px", background: "#C8F542" }} aria-hidden="true" />
           {" "}
           <div className="arch" style={{ position: "absolute", left: "4%", right: "8%", top: "0", bottom: "24px", borderRadius: "999px 999px 36px 36px", overflow: "hidden" }}>
             <div data-picture-slot="" className="slot" style={{ width: "100%", height: "100%", background: "#1C1D20", color: "#A3A6AD", overflow: "hidden", padding: "0" }}>
-              <Pic src="/images/om-jade-portrait.jpg" alt="Om Jade" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 22%", display: "block" }} preload />
+              <Pic src="/images/om-jade-portrait.jpg" alt="Om Jade" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 30%", display: "block" }} preload sizes="(max-width: 900px) 92vw, 620px" />
             </div>
           </div>
           {" "}
@@ -137,7 +148,7 @@ export default function Div() {
       {(live.blog || live.news) && <Section />}
       {" "}
       {live.free && (
-      <section id="free" style={{ background: "#0E0E0E", color: "#F4F4F1", padding: "112px 0", overflow: "hidden" }}>
+      <section id="free" style={{ background: "#0E0E0E", color: "#F4F4F1", padding: "var(--sec) 0", overflow: "hidden" }}>
         {" "}
         <div className="wrap" style={{ display: "flex", flexWrap: "wrap", gap: "64px", alignItems: "center" }}>
           {" "}
@@ -217,11 +228,11 @@ export default function Div() {
       </section>
       )}
       {" "}
-      <section id="newsletter" style={{ background: "#C8F542", padding: "104px 0" }}>
+      <section id="newsletter" style={{ background: "#C8F542", padding: "var(--sec) 0" }}>
         {" "}
         <div className="wrap" style={{ display: "flex", flexWrap: "wrap", gap: "64px", alignItems: "center" }}>
           {" "}
-          <div className="reveal" style={{ flex: "1 1 560px", minWidth: "0", display: "flex", flexDirection: "column", gap: "22px" }}>
+          <div className="reveal" style={{ flex: "1.4 1 520px", minWidth: "0", display: "flex", flexDirection: "column", gap: "22px" }}>
             {" "}
             <span className="mono" style={{ color: "#0E0E0E" }}>
               {live.free ? "05" : "04"} · The Om Jade Weekly
@@ -237,22 +248,24 @@ export default function Div() {
               What happened, what's worth trying, and one small thing you can build. Written by a person, for people who are busy.
             </p>
             {" "}
-            <SubscribeForm list="weekly" source="home-newsletter" style={{ display: "flex", flexWrap: "wrap", gap: "10px", maxWidth: "560px" }}>
+            <SubscribeForm list="weekly" source="home-newsletter" style={{ display: "flex", flexDirection: "column", gap: "10px", maxWidth: "600px" }}>
+              <div className="mailbox">
               <label htmlFor="nl-email" className="sr">
                 Email address
               </label>
-              <input id="nl-email" name="email" type="email" required autoComplete="email" placeholder="you@email.com" style={{ flex: "1 1 240px", minWidth: "0", minHeight: "56px", border: "1.5px solid #0E0E0E", borderRadius: "999px", padding: "0 20px", font: "16px var(--f-sans)", background: "#FFFFFF", boxSizing: "border-box" }} />
-              <button type="submit" className="btn" style={{ background: "#0E0E0E", color: "#FFFFFF", minHeight: "56px" }}>
+              <input id="nl-email" name="email" type="email" required autoComplete="email" placeholder="you@email.com" />
+              <button type="submit" className="btn" style={{ background: "#0E0E0E", color: "#FFFFFF" }}>
                 {"Send me the next one "}
                 <span className="ar" aria-hidden="true">
                   →
                 </span>
               </button>
+              </div>
             </SubscribeForm>
             {" "}
           </div>
           {" "}
-          <div className="reveal" style={{ flex: "0 1 380px", minWidth: "0" }}>
+          <div className="reveal" style={{ flex: "1 1 380px", minWidth: "0" }}>
             {" "}
             <div className="rcpt">
               {" "}
@@ -324,151 +337,47 @@ export default function Div() {
         {" "}
       </section>
       {" "}
-      <section className="wrap" style={{ paddingTop: "112px", paddingBottom: "72px", display: "flex", flexWrap: "wrap", gap: "48px 72px" }}>
-        {" "}
-        <div className="reveal" style={{ flex: "1 1 420px", minWidth: "0", display: "flex", flexDirection: "column", gap: "22px" }}>
-          {" "}
-          <span className="mono">
-            {live.free ? "06" : "05"} · Get in touch
-          </span>
-          {" "}
-          <h2 className="disp big-h" style={{ fontSize: "72px", lineHeight: ".95" }}>
-            Got an idea?
-            <br />
-            Let's talk.
-          </h2>
-          {" "}
-          <p style={{ margin: "0", fontSize: "17px", lineHeight: "1.6", color: "#3A3B3F", maxWidth: "420px" }}>
-            I read every message myself and reply within two working days.
-          </p>
-          {" "}
-          <Link href="/contact" className="mail" style={{ alignSelf: "flex-start" }}>
-            omjade2854@gmail.com
-          </Link>
-          {" "}
+      <section style={{ padding: "var(--sec) 0" }}>
+        <div className="wrap">
+          <div className="talk">
+            <div className="talk-l">
+              <span className="mono" style={{ color: "#C8F542" }}>{live.free ? "06" : "05"} · Get in touch</span>
+              <h2 className="disp">Got an idea?<br />Let's talk.</h2>
+              <p>I read every message myself and reply within two working days.</p>
+              <Link href="/contact" className="btn talk-b">Write to me <span className="ar" aria-hidden="true">→</span></Link>
+            </div>
+            <div className="talk-r">
+              {ways.map((w) => (
+                <Link key={w.t} href={w.href} className="way">
+                  <span className="way-a" aria-hidden="true">→</span>
+                  <b>{w.t}</b>
+                  <span>{w.d}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
-        {" "}
-        <div className="reveal" style={{ flex: "1 1 520px", minWidth: "0" }}>
-          {" "}
-          <Link href="/contact?topic=brand" className="route">
-            <span className="disp" style={{ fontSize: "26px", letterSpacing: "-.02em" }}>
-              I'm a brand
-            </span>
-            <span className="rd" style={{ fontSize: "15px", color: "#55575C" }}>
-              Sponsored videos, reviews and launches
-            </span>
-            <span className="ra" aria-hidden="true">
-              →
-            </span>
-          </Link>
-          {" "}
-          <Link href={live.labs ? "/labs" : "/contact?topic=ai-project"} className="route">
-            <span className="disp" style={{ fontSize: "26px", letterSpacing: "-.02em" }}>
-              I run a business
-            </span>
-            <span className="rd" style={{ fontSize: "15px", color: "#55575C" }}>
-              An agent or automation built by Jade AI Labs
-            </span>
-            <span className="ra" aria-hidden="true">
-              →
-            </span>
-          </Link>
-          {" "}
-          <Link href="/contact?topic=speaking" className="route">
-            <span className="disp" style={{ fontSize: "26px", letterSpacing: "-.02em" }}>
-              I host events
-            </span>
-            <span className="rd" style={{ fontSize: "15px", color: "#55575C" }}>
-              Talks, workshops, podcasts and panels
-            </span>
-            <span className="ra" aria-hidden="true">
-              →
-            </span>
-          </Link>
-          {" "}
-          <Link href="/contact" className="route" style={{ borderBottom: "1px solid #0E0E0E" }}>
-            <span className="disp" style={{ fontSize: "26px", letterSpacing: "-.02em" }}>
-              Just saying hi
-            </span>
-            <span className="rd" style={{ fontSize: "15px", color: "#55575C" }}>
-              Feedback, questions or a topic you want covered
-            </span>
-            <span className="ra" aria-hidden="true">
-              →
-            </span>
-          </Link>
-          {" "}
-        </div>
-        {" "}
       </section>
-      {" "}
-      <section className="wrap" style={{ paddingTop: "40px", paddingBottom: "104px", display: "flex", flexWrap: "wrap", gap: "48px" }}>
-        {" "}
-        <div className="reveal" style={{ flex: "1 1 300px", display: "flex", flexDirection: "column", gap: "14px" }}>
-          <span className="mono">
-            Quick answers
-          </span>
-          <h2 className="disp big-h" style={{ fontSize: "52px", lineHeight: "1" }}>
-            Good to know
-          </h2>
+      <section style={{ background: "#F7F7F4", padding: "var(--sec) 0" }}>
+        <div className="wrap know">
+          <div className="know-h">
+            <h2 className="disp">Good to know</h2>
+            <p>Four quick answers. Anything else, just ask.</p>
+          </div>
+          <div className="know-g">
+            {[0, 1].map((col) => (
+              <div key={col} className="know-c">
+                {faq.filter((_, i) => i % 2 === col).map((f, i) => (
+                  <details key={f.q} className="kq" open={i === 0}>
+                    <summary>{f.q}<i aria-hidden="true" /></summary>
+                    <p>{f.a}</p>
+                  </details>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
-        {" "}
-        <div className="reveal" style={{ flex: "2 1 600px", minWidth: "0" }}>
-          {" "}
-          <details className="qa" open>
-            <summary>
-              Who is Om Jade?
-              <b aria-hidden="true">
-                +
-              </b>
-            </summary>
-            <p>
-              Om Jade is an Agentic AI Engineer and AI creator who works across generative AI, machine learning and data science. He founded Jade AI Labs, hosts the Modern AI Society community, and explains AI on Instagram, YouTube, LinkedIn, X and Facebook.
-            </p>
-          </details>
-          {" "}
-          <details className="qa">
-            <summary>
-              I'm new to AI. Where should I start?
-              <b aria-hidden="true">
-                +
-              </b>
-            </summary>
-            <p>
-              Grab the free AI starter kit and the weekly email. When you're ready to build with others, Modern AI Society is the next step.
-            </p>
-          </details>
-          {" "}
-          <details className="qa">
-            <summary>
-              Can Jade AI Labs build something for my business?
-              <b aria-hidden="true">
-                +
-              </b>
-            </summary>
-            <p>
-              Yes. Jade AI Labs builds AI agents, automations and websites for businesses of any size. The first call is free.
-            </p>
-          </details>
-          {" "}
-          <details className="qa" style={{ borderBottom: "1px solid #0E0E0E" }}>
-            <summary>
-              Do you work with brands?
-              <b aria-hidden="true">
-                +
-              </b>
-            </summary>
-            <p>
-              Yes, with AI and tech products I'd genuinely use. Every partnership is clearly labelled.
-            </p>
-          </details>
-          {" "}
-        </div>
-        {" "}
       </section>
-      {" "}
-
-      {" "}
     </div>
   );
 }

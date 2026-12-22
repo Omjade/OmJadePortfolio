@@ -23,6 +23,7 @@ export const subscribeSchema = z.object({
 });
 export type SubscribeInput = z.infer<typeof subscribeSchema>;
 
+const detail = z.string().trim().max(120).optional();
 export const contactSchema = z.object({
   name: z.string().trim().min(1, MSG.name).max(LIMITS.name),
   email,
@@ -30,6 +31,7 @@ export const contactSchema = z.object({
   message: z.string().trim().min(LIMITS.messageMin, MSG.message).max(LIMITS.message),
   org: z.string().trim().max(LIMITS.org).optional(),
   link: z.string().trim().max(LIMITS.link).optional(),
+  d_phone: detail, d_country: detail, d_industry: detail, d_service: detail, d_budget: detail, d_timeline: detail,
   ...meta,
 });
 export type ContactInput = z.infer<typeof contactSchema>;

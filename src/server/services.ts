@@ -4,7 +4,7 @@ import "server-only";
 const has = (...keys: string[]) => keys.every((k) => !!process.env[k] && process.env[k] !== "{}");
 export const services = () => [
   { name: "Database (Neon)", ok: has("DATABASE_URL"), need: true, does: "Keeps every signup, message, sale and visit" },
-  { name: "Google sign-in", ok: has("GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"), need: true, does: "Lets only you open this dashboard" },
+  { name: "Admin sign-in", ok: has("ADMIN_PASSWORD_HASH", "ADMIN_TOTP_SECRET"), need: true, does: "Lets only you open this dashboard" },
   { name: "Session secret", ok: (process.env.SESSION_SECRET?.length ?? 0) >= 32, need: true, does: "Signs your sign-in so it can't be faked" },
   { name: "Email list (Kit)", ok: has("KIT_API_KEY", "KIT_TAGS", "KIT_WEBHOOK_SECRET"), need: true, does: "Sends the weekly email and keeps unsubscribes in step" },
   { name: "Notifications (Resend)", ok: has("RESEND_API_KEY", "MAIL_FROM"), need: true, does: "Emails you new messages and sends confirmations" },

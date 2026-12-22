@@ -1,8 +1,9 @@
 import Page from "@/designs/community/Page";
+import { communityFaq } from "@/content/faqs";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbs, graph, organization, pageMeta, personId } from "@/lib/seo";
+import { breadcrumbs, faqLd, graph, organization, pageMeta, personId } from "@/lib/seo";
 import { absolute, offers, site } from "@/lib/site";
 
 export const metadata = pageMeta({
@@ -22,10 +23,11 @@ export default function Community() {
           organization,
           { "@type": "Organization", "@id": `${site.productionUrl}/community#organization`, name: c.name, url: absolute("/community"), logo: absolute("/logos/modern-ai-society-icon-mas.png"), sameAs: [site.social.skool], founder: { "@id": personId }, areaServed: "Worldwide" },
           { "@type": "Product", name: `${c.name} membership`, description: "Online AI community and learning tracks on Skool.", image: absolute("/og/community.png"), brand: { "@type": "Brand", name: c.name }, offers: [offer("Monthly founding membership", c.monthly, "MON"), offer("Yearly founding membership", c.yearly, "ANN")] },
+          faqLd(communityFaq),
           breadcrumbs([{ name: "Modern AI Society", path: "/community" }]),
         )}
       />
-      <SiteHeader current="/community" cta={{ label: `Join for $${c.monthly}/month`, href: "/community#join" }} />
+      <SiteHeader current="/community" cta={{ label: "Join the community", href: "/community#join" }} />
       <main id="main"><Page /></main>
       <SiteFooter />
     </>

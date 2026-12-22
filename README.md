@@ -13,7 +13,7 @@ npm run dev        # http://localhost:3300
 ```
 
 No accounts are needed locally. Data goes to an embedded database in `.data/`, and emails are marked "skipped".
-For the dashboard, put `ADMIN_DEV_LOGIN=1` in `.env.local`, then open http://localhost:3300/admin.
+For the dashboard, run `npm run admin:setup` once (password and phone code), restart, then open http://localhost:3300/admin.
 
 | Dashboard page | What it shows |
 | --- | --- |
@@ -22,7 +22,7 @@ For the dashboard, put `ADMIN_DEV_LOGIN=1` in `.env.local`, then open http://loc
 | SEO | Every post and Labs page with its title, keywords, description, questions and views |
 | Setup | Which services are connected, who can sign in and the sign-in log |
 
-On the live site only the Google account in `ADMIN_EMAIL` can sign in.
+Only Om's password together with the code from Om's phone opens it. Lost the phone or the password? Run the setup again and replace the two values in Vercel.
 
 ## How it fits together
 
@@ -48,7 +48,10 @@ Every entry is saved first and delivered after, with retries. The browser and th
 | --- | --- |
 | Blog post | `content/blog/<title-in-the-address>.md`, live at `/blog/<niche>/<title>` |
 | News story | `content/news/<address>.md`, with at least two sources |
-| Labs pages | `src/content/labs.ts` |
+| Labs pages | `src/content/labs.ts`, industries in `labs-industries.ts`, countries in `labs-countries.ts`, first projects per country in `labs-starts.ts` |
+| Links between blog posts and agency pages | `src/content/connect.ts` |
+| Community and product questions | `src/content/faqs.ts` |
+| Photo sources | `docs/photo-sources.md` |
 | Prices, links, products | `src/lib/site.ts` |
 | Home videos | `src/content/videos.ts` |
 

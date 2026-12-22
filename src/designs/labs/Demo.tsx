@@ -1,107 +1,94 @@
-import Laptop from "./Laptop";
+import "./demo.css";
+
+// Hero demo: a front-desk inbox on a laptop, with the same chat on the customer's phone.
+// Everything shown is an example. On phones only the phone and one notification are shown.
+const I = ({ id, n, s = 18 }: { id: string; n: string; s?: number }) => (
+  <svg role="img" aria-label={n} width={s} height={s}><use href={`/sprites/labs.svg#${id}`} /></svg>
+);
+const WhatsApp = ({ s }: { s?: number }) => <I id="i231e3434" n="WhatsApp" s={s} />;
+const Gmail = ({ s = 18 }: { s?: number }) => (
+  <svg role="img" aria-label="Gmail" width={s} height={s} viewBox="0 0 24 24"><path fill="#EA4335" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" /></svg>
+);
+const Phone = ({ s = 18 }: { s?: number }) => (
+  <svg role="img" aria-label="Phone call" width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="#1E7A58" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z" /></svg>
+);
+
+const chat = [
+  { me: false, t: "Hi! Do you have anything free this Saturday?", at: "10:02" },
+  { me: true, t: "Hi Maya! Yes, 9:30 or 11:00 with Dr. Rao. Which suits you?", at: "10:02" },
+  { me: false, t: "11 please. It's my first visit", at: "10:03" },
+  { me: true, t: "Booked for Saturday at 11:00. I've sent a short form to fill in before you come.", at: "10:03" },
+];
+const at = (i: number) => ({ animationDelay: `${0.4 + i * 1.3}s` });
+
+const inbox = [
+  { who: "Maya Fernandes", what: "Booked for Saturday at 11:00", when: "10:03", icon: <WhatsApp s={14} />, on: true, c: "#F3C9B5" },
+  { who: "Missed call", what: "Called back, wants a cleaning", when: "09:51", icon: <Phone s={14} />, c: "#CFE6DA" },
+  { who: "Daniel Okafor", what: "Asked about payment plans", when: "09:37", icon: <Gmail s={13} />, c: "#D5D9F2" },
+  { who: "Sana Mirza", what: "Moved Tuesday to Thursday", when: "09:12", icon: <WhatsApp s={14} />, c: "#F1E2A9" },
+  { who: "Leo Martins", what: "Needs a person: billing", when: "08:48", icon: <I id="i1fae49bd" n="Instagram" s={14} />, c: "#E7CFE8", flag: true },
+];
+const done = [
+  { t: "Checked the calendar", d: "2 free slots on Saturday", icon: <I id="i8f8dc67e" n="Google Calendar" /> },
+  { t: "Booked the visit", d: "Sat 11:00, new patient, 45 min", icon: <I id="i8f8dc67e" n="Google Calendar" /> },
+  { t: "Added the contact", d: "Maya Fernandes", icon: <I id="ie633be09" n="HubSpot" /> },
+  { t: "Sent the form", d: "Reminder set for Friday, 6 pm", icon: <WhatsApp /> },
+];
+const initials = (n: string) => n.split(" ").map((x) => x[0]).slice(0, 2).join("");
 
 export default function Demo() {
   return (
-    <div id="demo" className="desk wrap rise d3">
-      {" "}
-      <div className="toasts" aria-hidden="true">
-        <div className="toast" style={{ animationDelay: "0s" }}>
-          <span className="lg" style={{ width: "34px", height: "34px" }}>
-            <svg role="img" aria-label="WhatsApp" width="18" height="18" viewBox="0 0 24 24">
-              <path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
-            </svg>
-          </span>
-          <div>
-            <b>
-              Appointment booked
-            </b>
-            <span>
-              Sat 11:00 · reminder set
-            </span>
+    <div id="demo" className="dm wrap rise d3">
+      <div className="dm-lap" role="img" aria-label="Example: an AI front desk answers a WhatsApp message, checks the calendar, books the visit and updates the contact list">
+        <div className="dm-scr" aria-hidden="true">
+          <div className="dm-bar"><i /><i /><i /><span>Bright Smile Dental · Front desk</span></div>
+          <div className="dm-app">
+            <div className="dm-in">
+              <div className="dm-h"><b>Inbox</b><em>12 handled today</em></div>
+              {inbox.map((x) => (
+                <div key={x.who} className={`dm-row${x.on ? " on" : ""}`}>
+                  <span className="dm-av" style={{ background: x.c }}>{x.who === "Missed call" ? <Phone s={15} /> : initials(x.who)}</span>
+                  <span className="dm-tx"><b>{x.who}</b><small>{x.what}</small></span>
+                  <span className="dm-mt"><small>{x.when}</small>{x.flag ? <u>You</u> : x.icon}</span>
+                </div>
+              ))}
+            </div>
+            <div className="dm-ch">
+              <div className="dm-h"><b>Maya Fernandes</b><em><WhatsApp s={13} /> WhatsApp</em></div>
+              <div className="dm-msgs">
+                {chat.map((m, i) => <p key={m.t} className={m.me ? "me an" : "an"} style={at(i)}>{m.t}<small>{m.at}</small></p>)}
+              </div>
+              <div className="dm-type"><span>Assistant is replying for you</span><b>Take over</b></div>
+            </div>
+            <div className="dm-dn">
+              <div className="dm-h"><b>Done for you</b></div>
+              {done.map((x, i) => (
+                <div key={x.t} className="dm-st an" style={at(i + 1.6)}>
+                  <span className="dm-ic">{x.icon}</span>
+                  <span className="dm-tx"><b>{x.t}</b><small>{x.d}</small></span>
+                  <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#1E7A58" /><path d="M4.6 8.2l2.3 2.3 4.5-4.8" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                </div>
+              ))}
+              <div className="dm-day an" style={at(4.4)}><small>Saturday</small><span>09:30 <i>Open</i></span><span className="bk">11:00 <i>Maya F.</i></span><span>12:15 <i>Leo M.</i></span></div>
+            </div>
           </div>
-          <em>
-            now
-          </em>
         </div>
-        <div className="toast" style={{ animationDelay: "3s" }}>
-          <span className="lg" style={{ width: "34px", height: "34px" }}>
-            <svg role="img" aria-label="Gmail" width="18" height="18" viewBox="0 0 24 24">
-              <path fill="#EA4335" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" />
-            </svg>
-          </span>
-          <div>
-            <b>
-              Invoice filed
-            </b>
-            <span>
-              #1042 matched to order
-            </span>
+        <div className="dm-base" aria-hidden="true" />
+      </div>
+      <div className="dm-ph" role="img" aria-label="Example: the same chat on the customer's phone">
+        <div className="dm-glass" aria-hidden="true">
+          <div className="dm-isl"><b>10:03</b><i /><span>5G</span></div>
+          <div className="dm-to"><span className="dm-av" style={{ background: "#1E7A58", color: "#fff" }}>BS</span><span className="dm-tx"><b>Bright Smile Dental</b><small>Business account</small></span></div>
+          <div className="dm-msgs wa">
+            {chat.map((m, i) => <p key={m.t} className={m.me ? "an" : "me an"} style={at(i)}>{m.t}<small>{m.at}</small></p>)}
           </div>
-          <em>
-            now
-          </em>
-        </div>
-        <div className="toast" style={{ animationDelay: "6s" }}>
-          <span className="lg" style={{ width: "34px", height: "34px" }}>
-            <svg role="img" aria-label="HubSpot" width="18" height="18" viewBox="0 0 24 24">
-              <path fill="#FF7A59" d="M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z" />
-            </svg>
-          </span>
-          <div>
-            <b>
-              Lead replied in 38s
-            </b>
-            <span>
-              Scored hot · call booked
-            </span>
-          </div>
-          <em>
-            now
-          </em>
+          <div className="dm-inp">Message</div>
         </div>
       </div>
-      {" "}
-      <Laptop />
-      {" "}
-      <div className="phone" aria-label="Example WhatsApp booking chat">
-        <div className="notch" />
-        {" "}
-        <div className="ph-top">
-          <span className="lg" style={{ width: "30px", height: "30px" }}>
-            <svg role="img" aria-label="WhatsApp" width="16" height="16" viewBox="0 0 24 24">
-              <path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
-            </svg>
-          </span>
-          <div>
-            <b>
-              Bright Smile Dental
-            </b>
-            <span>
-              AI assistant · online
-            </span>
-          </div>
-        </div>
-        {" "}
-        <div className="chat" style={{ padding: "14px" }}>
-          <span className="cm u" style={{ animationDelay: ".2s" }}>
-            Hi! Anything free Saturday?
-          </span>
-          <span className="cm a" style={{ animationDelay: "1.4s" }}>
-            Yes: 9:30 or 11:00. Which works?
-          </span>
-          <span className="cm u" style={{ animationDelay: "2.8s" }}>
-            11 please
-          </span>
-          <span className="cm a" style={{ animationDelay: "4.0s" }}>
-            Booked ✓ See you Saturday.
-          </span>
-          <span className="typing" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </span>
-        </div>
-        {" "}
+      <div className="dm-note an" style={at(3.6)} aria-hidden="true">
+        <span className="dm-ic"><I id="i8f8dc67e" n="Google Calendar" s={22} /></span>
+        <span className="dm-tx"><b>New booking</b><small>Maya F., Saturday at 11:00</small></span>
+        <small>now</small>
       </div>
     </div>
   );

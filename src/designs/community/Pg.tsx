@@ -1,4 +1,4 @@
-import { offers } from "@/lib/site";
+import { communityFaq } from "@/content/faqs";
 import Pic from "@/components/Pic";
 import Hx2 from "./Hx2";
 import Logos from "./Logos";
@@ -96,56 +96,12 @@ export default function Pg() {
             </h2>
           </div>
           <div>
-            <details open>
-              <summary>
-                Do I need to know how to code?
-              </summary>
-              <p>
-                No. Most tracks need no code at all. The Build with AI and Automation and Agents tracks start from zero and use no-code tools first.
-              </p>
-            </details>
-            <details>
-              <summary>
-                What happens right after I join?
-              </summary>
-              <p>
-                You open the Start Here lesson, pick your track and read today's AI brief. Your first quick win is in the first lesson.
-              </p>
-            </details>
-            <details>
-              <summary>
-                Can I cancel?
-              </summary>
-              <p>
-                Yes, any time from your Skool settings. If you cancel, you lose the founding price; rejoining later uses the price at that time.
-              </p>
-            </details>
-            {offers.community.trial && (
-<details>
-              <summary>
-                Is there a free trial?
-              </summary>
-              <p>
-                During launch weeks there is a 7-day free trial. The free 7-day course and the free daily brief are always open on the website.
-              </p>
-            </details>
-)}
-            <details>
-              <summary>
-                Is it only for India?
-              </summary>
-              <p>
-                No. Modern AI Society is global and in English, with one price for every country.
-              </p>
-            </details>
-            <details>
-              <summary>
-                Is this the same as Jade AI Labs?
-              </summary>
-              <p>
-                No. Modern AI Society teaches you to do it yourself. Jade AI Labs is Om's agency that builds AI systems for businesses.
-              </p>
-            </details>
+            {communityFaq.map((f, i) => (
+              <details key={f.q} open={i === 0}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>
@@ -163,13 +119,13 @@ export default function Pg() {
             {" "}
             <div style={{ display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start" }}>
               <a href="#join" className="btn dark">
-                {"Join for $6/month "}
+                {"Choose your plan "}
                 <span className="ar" aria-hidden="true">
                   →
                 </span>
               </a>
               <span style={{ fontSize: "14px" }}>
-                or $60 a year · limited time
+                Monthly or yearly. Cancel any time.
               </span>
             </div>
             {" "}

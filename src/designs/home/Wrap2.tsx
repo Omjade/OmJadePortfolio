@@ -3,7 +3,9 @@ import Thumb from "@/components/blog/Thumb";
 import { thumbOf } from "@/components/blog/PostCard";
 import { allPosts, type Post } from "@/content/blog";
 import { categories } from "@/content/taxonomy";
-import { videos, videoUrl } from "@/content/videos";
+import { allStories, desks } from "@/content/news";
+import { live } from "@/lib/sections";
+import { featuredProduct } from "@/lib/site";
 
 const Kick = ({ children }: { children: React.ReactNode }) => <span className="kick" style={{ color: "#55575C" }}>{children}</span>;
 const meta = { fontSize: "13px", color: "#55575C" };
@@ -20,12 +22,13 @@ function Story({ post, thumb, dek, first }: { post: Post; thumb?: boolean; dek?:
   );
 }
 
-// "The Latest" front page (design 02), filled from the published posts, the newest video and the store.
+// "The Latest" front page (design 02), filled from the published posts, the newest story and the store.
 export default function Wrap2() {
   const posts = allPosts().filter((p) => p.status === "published");
   const lead = posts.find((p) => p.featured) ?? posts[0];
   if (!lead) return null;
   const [second, third, ...more] = posts.filter((p) => p !== lead);
+  const news = live.news ? allStories().slice(0, 4) : [];
   const newest = posts[0].published.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   return (
     <div className="wrap" style={{ display: "flex", flexDirection: "column" }}>
@@ -62,19 +65,25 @@ export default function Wrap2() {
         <div className="col" style={{ display: "flex", flexDirection: "column" }}>
           <span className="kick" style={{ paddingBottom: "12px" }}>Also new</span>
           {more.slice(0, 3).map((p) => <Story key={p.slug} post={p} />)}
-          <a href={videoUrl(videos[0].id)} className="story" target="_blank" rel="noopener">
-            <Kick>Video</Kick>
-            <span className="np-h" style={{ fontSize: "19px" }}>{videos[0].title}</span>
-          </a>
-          <Link href="/store/claude-video-editing-skills" className="story">
+          <Link href={`/store/${featuredProduct.slug}`} className="story">
             <Kick>In the store</Kick>
-            <span className="np-h" style={{ fontSize: "19px" }}>Claude Video Editing Skills Pack</span>
+            <span className="np-h" style={{ fontSize: "19px" }}>{featuredProduct.name}</span>
           </Link>
           <Link href="/blog" className="story" style={{ borderBottom: "1px solid #0E0E0E" }}>
             <span className="np-h" style={{ fontSize: "17px" }}>Read every post →</span>
           </Link>
         </div>
       </div>
+      {news.length > 2 && (
+        <div className="ai-n reveal">
+          <div className="ai-n-h"><h3 className="np-h">New in AI</h3><Link href="/news">All AI news →</Link></div>
+          <ul>
+            {news.map((s) => (
+              <li key={s.slug}><Link href={`/news/${s.desk}/${s.slug}`}><Kick>{desks[s.desk].tag} · {s.published.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}</Kick><b>{s.headline}</b></Link></li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }

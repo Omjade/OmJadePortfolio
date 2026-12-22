@@ -4,6 +4,7 @@ import { sql } from "drizzle-orm";
 import { getDb, schema } from "./db/client";
 import { enqueue } from "./outbox";
 import { consentText, type ContactInput, type SubscribeInput } from "@/lib/forms";
+import { contactDetails, type DetailKey } from "@/lib/rules";
 import { site } from "@/lib/site";
 
 const { people, subscriptions, messages, events, consents, sales, bookings, members } = schema;
@@ -57,7 +58,10 @@ export async function captureSignup(input: SubscribeInput) {
 
 // Saves a contact message first, then queues an alert to Om and a confirmation to the sender.
 // The same message sent twice within 10 minutes is stored once.
-export async function captureContact(input: ContactInput) {
+export async function captureContact(raw: ContactInput) {
+  // The Labs forms ask a few extra questions. They are kept with the message, one per line.
+  const details = (Object.keys(contactDetails) as DetailKey[]).filter((k) => raw[k]).map((k) => `${contactDetails[k]}: ${raw[k]}`);
+  const input = details.length ? { ...raw, message: `${raw.message}\n\n${details.join("\n")}` } : raw;
   const db = await getDb();
   const window = Math.floor(Date.now() / 600_000);
   const dedupeKey = createHash("sha256").update(`${input.email}|${input.topic}|${input.message}|${window}`).digest("hex");

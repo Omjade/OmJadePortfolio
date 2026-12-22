@@ -1,7 +1,7 @@
 import BrandIcon from "@/components/BrandIcon";
 import SubscribeForm from "@/components/forms/SubscribeForm";
 import { live } from "@/lib/sections";
-import { offers } from "@/lib/site";
+import { featuredProduct } from "@/lib/site";
 import Link from "next/link";
 import Pic from "@/components/Pic";
 
@@ -64,9 +64,9 @@ export default function Div() {
         </Link>
 )}
         {" "}
-        <a href={live.store ? "/store/claude-video-editing-skills" : offers.products[0].url} className="link">
+        <a href={`/store/${featuredProduct.slug}`} className="link">
           <span>
-            New: Claude Video Editing Skills Pack ($29)
+            New: {featuredProduct.name} (${featuredProduct.price})
           </span>
           <span aria-hidden="true">
             →

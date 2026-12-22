@@ -8,6 +8,12 @@ summary: "Anthropic released two new AI models, Claude Opus 5.6 and Claude Sonne
 whatHappened: "Opus 5.6 is aimed at complex coding, healthcare and legal work. Sonnet 5.6 is now the default model for free Claude users."
 whyItMatters: "If you use Claude for free, you now get a newer model without doing anything. It should be better at routine jobs like checking spreadsheets and inboxes."
 tryThis: "Give Claude a spreadsheet you know well and ask it to find three mistakes. Check its answers before you trust it."
+model:
+  name: "Claude Opus 5.6 and Sonnet 5.6"
+  maker: Anthropic
+  date: 2026-12-21
+  best: "Coding, reports and office work"
+  access: "Claude app and API, Sonnet free"
 sources:
   - title: "Anthropic"
     url: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6

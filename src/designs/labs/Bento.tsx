@@ -179,9 +179,32 @@ export default function Bento() {
         </div>
       </Link>
       {" "}
+      <Link href="/labs/ai-websites" className="bx" style={{ gridColumn: "span 3" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+          <span className="mono lime">06 · AI Websites</span>
+          <h3>A website that answers and books</h3>
+        </div>
+        <div className="wb" aria-hidden="true">
+          <div className="wb-p"><i /><i /><i /></div>
+          <div className="wb-c"><span>Do you open on Sunday?</span><span className="a">Yes, 10 to 4. Shall I book you in?</span></div>
+        </div>
+      </Link>
+      {" "}
+      <Link href="/labs/voice-agents" className="bx" style={{ gridColumn: "span 3" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+          <span className="mono lime">07 · AI Voice Agents</span>
+          <h3>Every call answered, day and night</h3>
+        </div>
+        <div className="vc" aria-hidden="true">
+          <span className="vc-b">On a call</span>
+          <span className="vc-w">{[14, 26, 38, 22, 44, 30, 18, 36, 46, 28, 16, 34, 42, 24, 38, 20, 30, 44, 26, 14, 32, 22].map((h, i) => <i key={i} style={{ height: h, animationDelay: `${-i * 0.09}s` }} />)}</span>
+          <span>01:42</span>
+        </div>
+      </Link>
+      {" "}
       <Link href="/labs/custom-ai-solutions" className="bx any" style={{ gridColumn: "span 6" }}>
         <div className="any-t">
-          <span className="mono lime">06 · Custom AI Solutions</span>
+          <span className="mono lime">08 · Custom AI Solutions</span>
           <h3>Something else in mind? We build around your use case.</h3>
           <p>Bring any request. One team plans, designs, builds, launches and supports it, end to end.</p>
           <span className="more">Custom projects →</span>

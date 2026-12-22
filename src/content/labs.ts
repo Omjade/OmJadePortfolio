@@ -1,4 +1,6 @@
 import { moreCountries } from "./labs-countries";
+import { moreIndustries } from "./labs-industries";
+import { moreStarts } from "./labs-starts";
 
 // Jade AI Labs content: services, industries, countries and cost guides.
 // AI agents and Healthcare copy comes from the designs; the rest follows the same templates.
@@ -231,6 +233,41 @@ export const services: Service[] = [
     chat: { title: "Document assistant · demo", lines: ["What does our refund policy say about clause 4?", "Clause 4 allows refunds within 30 days.", "Where is that written?", "Policy PDF, page 4. Here is the link."] },
   },
   {
+    slug: "ai-websites", name: "AI Websites", keyword: "AI website development",
+    seoTitle: "AI Website Development and Design | Jade AI Labs",
+    description: "AI website development by Jade AI Labs: fast, search-ready websites with a built-in assistant that answers visitors, books calls and sends leads to your CRM.",
+    h1: ["Websites that answer, book and ", "sell for you."],
+    intro: "An AI website is a fast, well-designed site with an assistant built in. It answers visitors from your own content, books calls, collects leads and passes them to your tools. We design it, write it, build it and set it up to be found on Google and in AI answers.",
+    rightFor: "businesses whose website looks fine but brings few enquiries.",
+    pains: [
+      { pain: "People visit, then leave without asking.", out: "An assistant ", em: "answers on the spot." },
+      { pain: "Our site is slow and hard to change.", out: "You get a fast site you can ", em: "edit yourself." },
+      { pain: "Enquiries sit in an inbox for days.", out: "Each lead goes to your CRM ", em: "within seconds." },
+    ],
+    kindsTitle: "Six kinds of website we build.",
+    kinds: [
+      { t: "Business websites", d: "Clear pages for services, places and prices, with an assistant that knows them." },
+      { t: "Landing pages", d: "One offer, one action, ready for your ads and tested on phones." },
+      { t: "Online stores", d: "Shopify or custom, with product search and answers that understand plain questions." },
+      { t: "Booking sites", d: "Live availability, deposits and reminders connected to your calendar." },
+      { t: "Client portals", d: "Logins, documents and status in one private place." },
+      { t: "Redesigns", d: "New design and structure, with old addresses redirected so rankings are protected." },
+    ],
+    stack: "Next.js · React · Shopify · WordPress · Webflow · Claude · OpenAI · Cal.com · Stripe · HubSpot · Vercel · Google Search Console",
+    faqTitle: "AI websites, answered",
+    faq: [
+      { q: "What is an AI-powered website?", a: "It is a normal website with useful AI inside: an assistant that answers from your content, smarter search, or forms that sort and route each enquiry. The design and the writing are still done with care by people." },
+      { q: "Is the website written by AI?", a: "We use AI for research and drafts, then edit by hand. Facts, prices and claims come from you. Pages that are only machine-written rarely rank or persuade." },
+      { q: "Can you add an AI assistant to our current website?", a: "Yes. In most cases we add it to WordPress, Shopify, Webflow or a custom site without a redesign." },
+      { q: "Will the site rank on Google?", a: "Nobody can promise a position. We build what helps: fast pages, clear structure, useful content, structured data and correct redirects. Then we watch Search Console and improve." },
+      { q: "How long does a website take?", a: "A landing page usually takes one to two weeks. A full business site usually takes three to six, depending on content and connections." },
+      { q: "Do we own the website?", a: "Yes. The domain, code, content and accounts are in your name." },
+    ],
+    cta: "What should your website do for you?", ctaText: "Send us your current address. We'll review it with you and list the changes worth making first.",
+    related: ["ai-content", "ai-agents", "ai-development"],
+    chat: { title: "Website assistant · example", lines: ["Do you work with small clinics?", "Yes. Would you like to see how booking works?", "Sure, tomorrow?", "Tomorrow at 10 or 3. I'll send the invite."] },
+  },
+  {
     slug: "ai-content", name: "AI Content Systems", keyword: "AI content automation",
     seoTitle: "AI Content Automation Services | Jade AI Labs",
     description: "AI content automation for brands and creators: turn one video or article into many posts, speed up editing and keep every piece in your voice, with approval.",
@@ -267,6 +304,9 @@ export const services: Service[] = [
 ];
 
 export type Industry = Base & {
+  id?: string; // short name used inside the code; the address is ai-for-<id>
+  group: string; // heading on the industries page
+  niches?: Card[]; // smaller fields inside this industry
   who: string; // "clinics."
   intro: string;
   rightFor: string;
@@ -288,9 +328,9 @@ export type Industry = Base & {
   ctaText: string;
 };
 
-export const industries: Industry[] = [
+const baseIndustries: Industry[] = [
   {
-    slug: "healthcare", name: "Healthcare and clinics", keyword: "AI for clinics",
+    slug: "healthcare", group: "Health", name: "Healthcare and clinics", keyword: "AI for clinics",
     seoTitle: "AI for Clinics: Receptionist and Booking | Jade AI Labs",
     description: "AI for clinics: receptionists that answer every call, WhatsApp booking, reminders and follow-ups for dental, physio, skin and general practices. Start free.",
     who: "clinics.",
@@ -329,7 +369,7 @@ export const industries: Industry[] = [
     ctaText: "Send us a week of call logs. We'll show you the gaps and what an AI receptionist would catch.",
   },
   {
-    slug: "real-estate", name: "Real estate", keyword: "AI for real estate agents",
+    slug: "real-estate", group: "Property and building", name: "Real estate", keyword: "AI for real estate agents",
     seoTitle: "AI for Real Estate Agents and Teams | Jade AI Labs",
     description: "AI for real estate agents: reply to property enquiries in seconds, qualify buyers, book viewings and keep every lead warm. See use cases, tools and FAQs.",
     who: "real estate.",
@@ -367,7 +407,7 @@ export const industries: Industry[] = [
     ctaText: "We'll walk through your enquiry process and show you where leads go cold.",
   },
   {
-    slug: "ecommerce", name: "E-commerce and D2C", keyword: "AI for ecommerce",
+    slug: "ecommerce", group: "Retail and trade", name: "E-commerce and D2C", keyword: "AI for ecommerce",
     seoTitle: "AI for Ecommerce: Support and Orders | Jade AI Labs",
     description: "AI for ecommerce brands: answer order questions, handle returns, recover carts and update stock across your tools. Works with Shopify and more. Start free.",
     who: "e-commerce.",
@@ -405,7 +445,7 @@ export const industries: Industry[] = [
     ctaText: "Share a sample of your tickets. We'll show you what could be answered automatically.",
   },
   {
-    slug: "saas", name: "SaaS and tech", keyword: "AI for SaaS companies",
+    slug: "saas", group: "Technology", name: "SaaS and tech", keyword: "AI for SaaS companies",
     seoTitle: "AI for SaaS Companies: Support Agents | Jade AI Labs",
     description: "AI for SaaS companies: support agents that answer from your docs, smoother onboarding, faster bug triage and churn alerts. See use cases, tools and FAQs.",
     who: "SaaS.",
@@ -442,12 +482,16 @@ export const industries: Industry[] = [
     ctaLabel: "Free support audit", cta: "How many tickets are already answered in your docs?",
     ctaText: "Share a sample of tickets. We'll show you what an agent could resolve.",
   },
+  ...moreIndustries,
 ];
+// The address says what people search for: /labs/ai-for-insurance, not /labs/insurance.
+export const industries: Industry[] = baseIndustries.map((x) => ({ ...x, id: x.slug, slug: `ai-for-${x.slug}` }));
 
-export type Country = Base & { place: string; cities: string[]; intro: string; facts: Card[]; starts: Card[]; faq: QA[]; note: string };
+export type Start = Card & { to?: string }; // to: the industry page
+export type Country = Base & { place: string; cities: string[]; intro: string; facts: Card[]; starts: Start[]; faq: QA[]; note: string };
 const country = (c: Omit<Country, "keyword">): Country => ({ ...c, keyword: `AI automation agency ${c.place}` });
 
-export const countries: Country[] = [
+const baseCountries: Country[] = [
   country({
     slug: "ai-automation-agency-usa", cities: ["New York", "San Francisco", "Los Angeles", "Austin", "Dallas", "Houston", "Miami", "Chicago", "Boston", "Seattle", "Atlanta", "Denver"], name: "United States", place: "in the USA",
     seoTitle: "AI Automation Agency in the USA | Jade AI Labs",
@@ -559,12 +603,12 @@ export const countries: Country[] = [
     note: "This page is general information, not legal advice.",
   }),
   country({
-    slug: "ai-automation-agency-india", cities: ["Nashik", "Mumbai", "Pune", "Bengaluru", "Delhi NCR", "Hyderabad", "Chennai", "Ahmedabad", "Kolkata", "Jaipur", "Surat", "Kochi", "Indore", "Chandigarh"], name: "India", place: "in India",
+    slug: "ai-automation-agency-india", cities: ["Mumbai", "Pune", "Bengaluru", "Delhi NCR", "Hyderabad", "Chennai", "Ahmedabad", "Kolkata", "Jaipur", "Surat", "Kochi", "Indore", "Chandigarh"], name: "India", place: "in India",
     seoTitle: "AI Automation Agency in India | Jade AI Labs",
-    description: "AI automation agency in India, based in Nashik: WhatsApp agents, voice agents and workflow automation in English, Hindi and more. Start with a free audit.",
-    intro: "Jade AI Labs is based in Nashik, Maharashtra, and works with businesses across India. We build WhatsApp agents, voice agents and automations that fit the tools Indian teams already use.",
+    description: "AI automation agency in India for growing businesses: WhatsApp agents, voice agents and workflow automation in English, Hindi and more. Free first audit.",
+    intro: "Jade AI Labs is an Indian studio that works with businesses across India. We build WhatsApp agents, voice agents and automations that fit the tools Indian teams already use.",
     facts: [
-      { t: "Local team", d: "Om Jade is based in Nashik, so we share your working hours and can plan in-person meetings in Maharashtra." },
+      { t: "Same working day", d: "We are in India too, so calls, demos and fixes happen in your own working hours." },
       { t: "WhatsApp first", d: "Enquiries, bookings and order updates run on the official WhatsApp Business platform." },
       { t: "Languages", d: "English and Hindi are a good start. We test Marathi and other languages for your customers before launch." },
       { t: "Privacy", d: "We plan for the Digital Personal Data Protection Act: clear consent, limited data and simple deletion." },
@@ -604,6 +648,7 @@ export const countries: Country[] = [
   }),
   ...moreCountries,
 ];
+export const countries: Country[] = baseCountries.map((c) => ({ ...c, starts: [...c.starts, ...(moreStarts[c.slug.replace("ai-automation-agency-", "")] ?? [])] }));
 
 export type Guide = Base & { h1: string; answer: string; updated: string; sections: { h: string; p?: string[]; list?: string[]; table?: { head: string[]; rows: string[][] } }[]; faq: QA[] };
 
@@ -649,7 +694,7 @@ export const guides: Guide[] = [
 ];
 
 export const getService = (s: string) => services.find((x) => x.slug === s);
-export const getIndustry = (s: string) => industries.find((x) => x.slug === s);
+export const getIndustry = (s: string) => industries.find((x) => x.slug === s || x.id === s);
 export const getCountry = (s: string) => countries.find((x) => x.slug === s);
 export const getGuide = (s: string) => guides.find((x) => x.slug === s);
 export const labsName = (slug: string) => (getService(slug) ?? getIndustry(slug) ?? getCountry(slug))?.name ?? slug;
