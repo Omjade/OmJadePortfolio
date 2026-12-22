@@ -29,8 +29,12 @@ Next.js 16 (App Router), React 19, TypeScript. Before changing framework code, r
 5. Never invent numbers, clients or reviews. No emoji and no em or en dashes in site copy. Prices in USD.
 6. Database changes only add things (`src/server/db/migrations.ts`); removals happen in a later release.
 7. One type scale and button height for every page live in `src/app/globals.css`. Text must pass WCAG AA contrast (`scripts/ui-audit.mjs`), and pages stay balanced left and right (`scripts/balance.mjs`).
-8. News needs two sources; blog posts and stories stay `draft` until Om approves them.
+8. News needs two sources; new blog posts and stories stay `draft` until Om approves them. Home "The Latest" and `/blog` fill themselves from published posts.
 9. When you add an environment key, form list or scheduled job, `tests/alignment.test.ts` checks that code, docs and settings still match.
+
+10. Post addresses are `/blog/<niche>/<title>` (niche = `path` in `src/content/taxonomy.ts`). Use `post.url` and `categoryUrl()`, never a hand-written address.
+11. Visits are counted without cookies, visitor IDs or stored IP addresses (`src/lib/visit.ts`, `src/app/api/hit/`). Keep it that way, and keep `/privacy` true.
+12. `/admin` opens only for the Google account in `ADMIN_EMAIL`. Every admin page and action checks the session itself. New form or job routes must use the guards in `src/server/guard.ts`; new outside scripts or embeds need a line in the CSP in `next.config.ts`.
 
 ## Commands
 
@@ -43,3 +47,21 @@ node scripts/shot.mjs http://localhost:3300/ out/home 390,820,1440 --full   # sc
 ```
 
 Local `/admin` sign-in: put `ADMIN_DEV_LOGIN=1` in `.env.local`. All keys are listed in `.env.example`.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

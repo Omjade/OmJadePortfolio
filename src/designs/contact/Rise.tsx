@@ -87,7 +87,7 @@ export default function Rise() {
         {" "}
       </fieldset>
       {" "}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "16px" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, max(240px, 40%)), 1fr))", gap: "16px" }}>
         {" "}
         <div className="field">
           <label htmlFor="c-name">

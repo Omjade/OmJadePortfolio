@@ -5,7 +5,7 @@ import { cache } from "react";
 import { z } from "zod";
 import { parse as parseYaml } from "yaml";
 import { Marked } from "marked";
-import { categories, hubs, type CategoryKey, type HubKey } from "./taxonomy";
+import { categories, categoryUrl, hubs, type CategoryKey, type HubKey } from "./taxonomy";
 
 // Blog posts live in content/blog/*.md (front matter + Markdown). Required fields are checked at
 // build time, so a post without a title, description or image alt text fails the build, not the visitor.
@@ -22,6 +22,8 @@ const front = z.object({
   hub: z.enum(Object.keys(hubs) as [HubKey, ...HubKey[]]),
   primaryKeyword: z.string().min(3),
   secondaryKeywords: z.array(z.string()).default([]),
+  geoKeywords: z.array(z.string()).min(1), // the same search with a country or language, for tracking and structured data
+  imageAlt: z.string().min(20).max(160), // describes the featured image, public/og/blog/<slug>.png (npm run og)
   dek: z.string().refine((s) => { const n = s.trim().split(/\s+/).length; return n >= 25 && n <= 70; }, "dek must answer in 25 to 70 words"),
   takeaways: z.array(z.string()).min(3).max(5),
   hero: z.object({ src: z.string(), alt: z.string().min(5), caption: z.string().optional() }).optional(),
@@ -42,10 +44,12 @@ const front = z.object({
 
 export type Post = z.infer<typeof front> & {
   slug: string;
+  url: string; // /blog/<niche>/<slug>
   sections: { id: string; title: string; html: string }[];
   readMinutes: number;
   words: number;
   updatedAt: Date;
+  image: string;
 };
 
 const slugify = (s: string) => s.toLowerCase().replace(/<[^>]+>/g, "").replace(/&[a-z]+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
@@ -69,7 +73,7 @@ function load(file: string): Post {
   }
   const words = body.split(/\s+/).filter(Boolean).length + parsed.data.dek.split(/\s+/).length;
   const slug = file.replace(/\.md$/, "");
-  return { ...parsed.data, slug, sections, words, readMinutes: Math.max(1, Math.round(words / 230)), updatedAt: parsed.data.updated ?? parsed.data.published };
+  return { ...parsed.data, slug, url: `${categoryUrl(parsed.data.category)}/${slug}`, sections, words, readMinutes: Math.max(1, Math.round(words / 230)), updatedAt: parsed.data.updated ?? parsed.data.published, image: parsed.data.hero?.src ?? `/og/blog/${slug}.png` };
 }
 
 export const allPosts = cache((): Post[] => {

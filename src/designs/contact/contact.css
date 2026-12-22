@@ -2,7 +2,7 @@
 
 .pg-contact{margin:0;background:#FFFFFF}
 .pg-contact a{color:#0E0E0E;text-decoration:none;transition:color .25s ease}.pg-contact a:hover{color:#55575C}
-.pg-contact .wrap{max-width:1240px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+.pg-contact .wrap{max-width:var(--page);margin:0 auto;padding:0 var(--gut);box-sizing:border-box}
 .pg-contact .mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#55575C}
 .pg-contact .disp{font-family:var(--f-tight);font-weight:800;letter-spacing:-.035em;margin:0}
 .pg-contact .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 28px;border-radius:999px;font-weight:600;font-size:16px;box-sizing:border-box;border:0;cursor:pointer;font-family:var(--f-sans);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease}

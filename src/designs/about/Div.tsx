@@ -27,11 +27,11 @@ export default function Div() {
             Hi, I'm Om Jade.
           </h1>
           {" "}
-          <p className="rise d2" style={{ margin: "0", fontSize: "22px", lineHeight: "1.5", fontWeight: "500", maxWidth: "600px" }}>
+          <p className="rise d2" style={{ margin: "0", fontSize: "22px", lineHeight: "1.5", fontWeight: "500", maxWidth: "760px" }}>
             I'm an Agentic AI Engineer and AI creator. I build AI agents and automations, and I explain artificial intelligence in plain words across Instagram, YouTube, LinkedIn, X and Facebook, with 20K+ views every month.
           </p>
           {" "}
-          <p className="rise d3" style={{ margin: "0", fontSize: "18px", lineHeight: "1.65", color: "#3A3B3F", maxWidth: "600px" }}>
+          <p className="rise d3" style={{ margin: "0", fontSize: "18px", lineHeight: "1.65", color: "#3A3B3F", maxWidth: "760px" }}>
             Most people don't need another AI hype video. They need someone who has actually built the thing to tell them what works, what doesn't, and how to start today. That's the job I've given myself.
           </p>
           {" "}
@@ -46,7 +46,7 @@ export default function Div() {
           {" "}
         </div>
         {" "}
-        <div className="rise d2" style={{ flex: "1 1 400px", minWidth: "0", position: "relative" }}>
+        <div className="rise d2 ab-pic">
           {" "}
           <div style={{ borderRadius: "32px", overflow: "hidden", aspectRatio: "4 / 5" }}>
             <div data-picture-slot="" className="slot" style={{ width: "100%", height: "100%", background: "#F2F2EE", color: "#55575C", overflow: "hidden", padding: "0" }}>
@@ -54,11 +54,11 @@ export default function Div() {
             </div>
           </div>
           {" "}
-          <span style={{ position: "absolute", left: "-18px", top: "36px", background: "#C8F542", fontFamily: "var(--f-tight)", fontWeight: "800", fontSize: "15px", padding: "10px 16px", borderRadius: "999px" }}>
+          <span style={{ position: "absolute", left: "-14px", top: "28px", background: "#C8F542", fontFamily: "var(--f-tight)", fontWeight: "800", fontSize: "15px", padding: "10px 16px", borderRadius: "999px" }}>
             Agentic AI Engineer
           </span>
           {" "}
-          <span style={{ position: "absolute", right: "-14px", bottom: "48px", background: "#0E0E0E", color: "#F4F4F1", fontFamily: "var(--f-tight)", fontWeight: "800", fontSize: "15px", padding: "10px 16px", borderRadius: "999px" }}>
+          <span style={{ position: "absolute", right: "-14px", bottom: "36px", background: "#0E0E0E", color: "#F4F4F1", fontFamily: "var(--f-tight)", fontWeight: "800", fontSize: "15px", padding: "10px 16px", borderRadius: "999px" }}>
             AI & tech creator
           </span>
           {" "}

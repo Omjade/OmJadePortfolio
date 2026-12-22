@@ -5,14 +5,14 @@ type PageSeo = {
   title: string;
   description: string;
   path: string;
-  image?: string;
+  imageAlt?: string; image?: string;
   noindex?: boolean;
   type?: "website" | "article" | "profile";
 };
 
 // Every page gets its own title, description, canonical address and share card.
-export function pageMeta({ title, description, path, image = "/og/default.png", noindex, type = "website" }: PageSeo): Metadata {
-  const images = [{ url: image, width: 1200, height: 630, alt: title }];
+export function pageMeta({ title, description, path, image = "/og/default.png", imageAlt, noindex, type = "website" }: PageSeo): Metadata {
+  const images = [{ url: image, width: 1200, height: 630, alt: imageAlt ?? title }];
   return {
     title: { absolute: title },
     description,

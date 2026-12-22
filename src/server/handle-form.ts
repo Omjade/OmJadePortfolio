@@ -3,7 +3,7 @@ import { after, NextResponse, type NextRequest } from "next/server";
 import type { z } from "zod";
 import { firstError, type FormResult } from "@/lib/forms";
 import { getDb } from "./db/client";
-import { humanCheck, ipHash, rateLimit } from "./guard";
+import { humanCheck, ipHash, rateLimit, sameSite, secretOk } from "./guard";
 import { processOutbox } from "./outbox";
 
 // Shared path for every form: read, check, guard, save, respond, then deliver.
@@ -18,10 +18,12 @@ export async function handleForm<S extends z.ZodTypeAny>(
   const reply = (r: FormResult, status = 200) => {
     if (isJson) return NextResponse.json(r, { status });
     const u = new URL("/thanks", req.url);
-    u.searchParams.set(r.ok ? "form" : "error", r.ok ? name : r.message);
+    u.searchParams.set(r.ok ? "form" : "error", r.ok ? name : String(status)); // a code, so a link can't put its own words on the page
     return NextResponse.redirect(u, 303);
   };
 
+  if (!sameSite(req)) return reply({ ok: false, message: "Please send this form from omjade.com." }, 403);
+  if (Number(req.headers.get("content-length") || 0) > 40_000) return reply({ ok: false, message: "That message is too long." }, 413);
   let raw: Record<string, unknown>;
   try {
     raw = isJson ? await req.json() : Object.fromEntries((await req.formData()).entries());
@@ -56,6 +58,7 @@ export async function handleForm<S extends z.ZodTypeAny>(
 export function requireCron(req: NextRequest): NextResponse | null {
   const secret = process.env.CRON_SECRET;
   if (!secret && process.env.NODE_ENV !== "production") return null;
-  if (req.headers.get("authorization") !== `Bearer ${secret}`) return NextResponse.json({ ok: false }, { status: 401 });
+  // No secret set in production means nobody gets in.
+  if (!secretOk(req.headers.get("authorization"), secret && `Bearer ${secret}`)) return NextResponse.json({ ok: false }, { status: 401 });
   return null;
 }

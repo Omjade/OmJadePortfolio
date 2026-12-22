@@ -11,7 +11,7 @@ export const labsOrg = {
   url: absolute("/labs"),
   logo: absolute("/logos/jade-ai-labs-wordmark.png"),
   image: absolute("/og/labs.png"),
-  description: "Jade AI Labs is a global AI agency offering AI agent development, AI automation, AI consulting, custom AI product development and AI content services.",
+  description: "Jade AI Labs is a global AI agency that builds custom AI solutions around each client's use case, end to end, including AI agents, automation, consulting, software development and AI content systems.",
   founder: { "@id": personId, "@type": "Person", name: "Om Jade", url: absolute("/about") },
   email: site.email,
   address: { "@type": "PostalAddress", addressLocality: site.location.city, addressRegion: "Maharashtra", addressCountry: site.location.country },

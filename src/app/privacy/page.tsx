@@ -17,6 +17,7 @@ export default function Privacy() {
           "What you write in the contact form, and the company and link if you add them.",
           "Which page and form you used, and campaign tags in the link you followed (for example utm_source), so we know which pages help.",
           "A record of what you agreed to and when (consent record).",
+          "Anonymous visit counts: the page, the site you came from, the country, the kind of device and clicks on outside links. We do not store your IP address or give you an ID, so a visit can't be linked to you. If your browser sends a Global Privacy Control signal, we count nothing.",
           "Bookings and purchases made through Cal.com, Gumroad or Skool, so all your requests are in one place.",
         ] }, "We do not collect payment card details. Payments happen on Gumroad or Skool."] },
         { h: "Why we use it", p: [{ list: [
@@ -27,11 +28,11 @@ export default function Privacy() {
         ] }, "We never sell your data or share it for other people's marketing."] },
         { h: "Who processes it for us", p: ["These services store or send data on our behalf:", { list: [
           "Vercel (website hosting)", "Neon (database)", "Kit (email list)", "Resend (form and notification emails)",
-          "Plausible (visit statistics without cookies or personal data)", "Cloudflare Turnstile (spam check)",
+          "Plausible (visit statistics without cookies or personal data, when switched on)", "Cloudflare Turnstile (spam check)",
           "Cal.com (bookings)", "Gumroad (digital product sales)", "Skool (community membership)",
         ] }, "Some of these are outside India, the EU or the UK. They are used under their standard data protection terms."] },
-        { h: "Cookies", p: ["The public site uses no tracking or advertising cookies, so there is no cookie banner. Visit statistics come from Plausible, which does not use cookies. The only cookie is a sign-in cookie for the site owner's private dashboard. Services you visit from the site, such as Gumroad or Skool, have their own policies."] },
-        { h: "How long we keep it", p: ["Email signups are kept until you unsubscribe or ask us to delete them. Messages are kept for up to two years so we can follow up, then deleted. Purchase records are kept as long as tax law requires."] },
+        { h: "Cookies", p: ["The public site uses no tracking or advertising cookies, so there is no cookie banner. Our visit statistics use no cookies and no visitor ID. The only cookie is a sign-in cookie for the site owner's private dashboard. Services you visit from the site, such as Gumroad or Skool, have their own policies."] },
+        { h: "How long we keep it", p: ["Email signups are kept until you unsubscribe or ask us to delete them. Messages are kept for up to two years so we can follow up, then deleted. Visit counts are deleted after 14 months. Purchase records are kept as long as tax law requires."] },
         { h: "Your choices and rights", p: [{ list: [
           "Unsubscribe from any email in one click using the link at the bottom of it.",
           `Ask for a copy of your data, a correction or deletion by emailing ${site.email}. We reply within 30 days.`,

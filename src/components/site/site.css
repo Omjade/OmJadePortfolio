@@ -1,5 +1,5 @@
 /* Shared header and footer for omjade.com pages (from design 01-home). */
-.oj-wrap { max-width: 1240px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; }
+.oj-wrap { max-width:var(--page);margin:0 auto;padding:0 var(--gut); box-sizing: border-box; }
 .oj-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 22px; border-radius: 999px; font: 600 15px var(--f-sans); border: 0; cursor: pointer; text-decoration: none; background: #0E0E0E; color: #FFFFFF; transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease; }
 .oj-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(14,14,14,.22); color: #FFFFFF; }
 .oj-btn .ar { display: inline-block; transition: transform .3s ease; }

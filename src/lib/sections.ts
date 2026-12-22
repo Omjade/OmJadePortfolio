@@ -2,7 +2,7 @@
 // Flip a flag when its phase passes the quality gates (plan section 9).
 export const live = {
   news: false, // phase 2
-  blog: false, // phase 2
+  blog: true,
   free: false, // phase 2
   community: true,
   store: true,

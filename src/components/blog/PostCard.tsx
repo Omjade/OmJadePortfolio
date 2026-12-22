@@ -3,7 +3,7 @@ import Thumb, { type ThumbKind } from "./Thumb";
 import { categories, type CategoryKey } from "@/content/taxonomy";
 import type { Post } from "@/content/blog";
 
-const thumbOf: Record<CategoryKey, ThumbKind> = {
+export const thumbOf: Record<CategoryKey, ThumbKind> = {
   "learn-ai": "learn",
   "ai-for-business": "biz",
   tools: "tools",
@@ -21,9 +21,9 @@ export const dotOf: Record<CategoryKey, string> = {
 };
 
 // One post card, as designed (design 23/24 .pc). Needs the page's design CSS (blog or post).
-export default function PostCard({ post, feat }: { post: Pick<Post, "slug" | "title" | "description" | "category" | "readMinutes">; feat?: boolean }) {
+export default function PostCard({ post, feat }: { post: Pick<Post, "url" | "title" | "description" | "category" | "readMinutes">; feat?: boolean }) {
   return (
-    <Link href={`/blog/${post.slug}`} className={`pc${feat ? " feat" : ""}`}>
+    <Link href={post.url} className={`pc${feat ? " feat" : ""}`}>
       <Thumb kind={thumbOf[post.category]} />
       <div className="pc-b">
         <span className="pc-c">

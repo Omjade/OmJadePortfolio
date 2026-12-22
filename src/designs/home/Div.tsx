@@ -224,7 +224,7 @@ export default function Div() {
           <div className="reveal" style={{ flex: "1 1 560px", minWidth: "0", display: "flex", flexDirection: "column", gap: "22px" }}>
             {" "}
             <span className="mono" style={{ color: "#0E0E0E" }}>
-              05 · The Om Jade Weekly
+              {live.free ? "05" : "04"} · The Om Jade Weekly
             </span>
             {" "}
             <h2 className="disp big-h" style={{ fontSize: "72px", lineHeight: ".96" }}>
@@ -329,7 +329,7 @@ export default function Div() {
         <div className="reveal" style={{ flex: "1 1 420px", minWidth: "0", display: "flex", flexDirection: "column", gap: "22px" }}>
           {" "}
           <span className="mono">
-            06 · Get in touch
+            {live.free ? "06" : "05"} · Get in touch
           </span>
           {" "}
           <h2 className="disp big-h" style={{ fontSize: "72px", lineHeight: ".95" }}>

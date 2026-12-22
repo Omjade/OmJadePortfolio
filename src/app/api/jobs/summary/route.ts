@@ -19,6 +19,7 @@ export async function GET(req: NextRequest) {
     UNION ALL SELECT 'bookings', count(*)::int FROM bookings WHERE created_at > now() - interval '1 day'
     UNION ALL SELECT 'sales', count(*)::int FROM sales WHERE created_at > now() - interval '1 day'
     UNION ALL SELECT 'unsubscribes', count(*)::int FROM events WHERE kind IN ('unsubscribe','bounce') AND created_at > now() - interval '1 day'
+    UNION ALL SELECT 'visits', count(*)::int FROM visits WHERE entry AND created_at > now() - interval '1 day'
     UNION ALL SELECT 'failed', count(*)::int FROM outbox WHERE status = 'failed'`);
   const rows = ((res as unknown as { rows?: { k: string; n: number }[] }).rows ?? (res as unknown as { k: string; n: number }[]));
   const n = Object.fromEntries(rows.map((r) => [r.k, Number(r.n)]));
@@ -26,6 +27,7 @@ export async function GET(req: NextRequest) {
   const text = [
     `Last 24 hours on omjade.com (${day})`,
     "",
+    `Visits: ${n.visits}`,
     `New signups: ${n.signups}`,
     `New messages: ${n.messages} (unanswered in total: ${n.unanswered})`,
     `Audit bookings: ${n.bookings}`,
@@ -33,8 +35,12 @@ export async function GET(req: NextRequest) {
     `Unsubscribes and bounces: ${n.unsubscribes}`,
     `Failed deliveries waiting for you: ${n.failed}`,
     "",
-    `Open the dashboard: ${site.productionUrl}/admin`,
+    `Open the dashboard: ${site.productionUrl}/admin/analysis`,
   ].join("\n");
+  // Keep only as long as the privacy page says.
+  await db.execute(sql`DELETE FROM messages WHERE created_at < now() - interval '2 years'`);
+  await db.execute(sql`DELETE FROM visits WHERE created_at < now() - interval '14 months'`);
+  await db.execute(sql`DELETE FROM rate_limits WHERE window_start < now() - interval '1 day'`);
   const id = await enqueue(db, "mail.summary", { subject: `omjade.com daily: ${n.signups} signups, ${n.messages} messages`, text }, `summary-${day}`);
   if (id) await processOutbox({ ids: [id] });
   return NextResponse.json({ ok: true, ...n });

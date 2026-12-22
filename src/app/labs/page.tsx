@@ -5,7 +5,7 @@ import { labsOrg } from "@/lib/labs-seo";
 
 export const metadata = pageMeta({
   title: "AI Automation Agency and AI Agent Builders | Jade AI Labs",
-  description: "Jade AI Labs is an AI automation agency that builds AI agents and automations to answer, book, file and follow up for you. Start with a free AI audit.",
+  description: "Jade AI Labs is an AI automation agency that builds agents, automations and custom AI solutions around your use case, end to end. Start with a free AI audit.",
   path: "/labs",
   image: "/og/labs.png",
 });

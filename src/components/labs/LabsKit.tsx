@@ -56,13 +56,18 @@ export function LabsFooter() {
         <div className="lk-cols">
           <div>
             <Logo />
-            <p>Jade AI Labs is a global AI agency offering AI agent development, AI automation, AI consulting, custom AI product development and AI content services.</p>
+            <p>Jade AI Labs is a global AI agency that builds custom AI solutions end to end: agents, automation, software and whatever else your use case needs.</p>
             <a href={`mailto:${site.email}`}>{site.email}</a>
           </div>
           {col("Services", services)}
           {col("Industries", industries)}
-          {col("Locations", countries)}
-          {col("Cost guides", guides, "/labs/guides")}
+          {col("Locations", countries.slice(0, 7))}
+          <div>
+            <span className="lk-k">More</span>
+            <Link href="/labs/locations">All {countries.length} countries</Link>
+            {guides.map((g) => <Link key={g.slug} href={`/labs/guides/${g.slug}`}>{g.name}</Link>)}
+            <Link href="/labs/book">Free audit</Link>
+          </div>
         </div>
         <Link href="/" className="lk-back">Built by Om Jade · Visit omjade.com <i aria-hidden="true">↗</i></Link>
         <div className="lk-big" aria-hidden="true" />
@@ -135,7 +140,7 @@ export function Cta({ label = "Free AI audit", title, text }: { label?: string; 
 }
 
 const steps = [
-  ["Week 0", "Audit", "Pick the one task to hand over and the rules it must follow."],
+  ["Week 0", "Audit", "We understand your use case, the goal and the rules it must follow."],
   ["Weeks 1 to 2", "Prototype", "A working version on your real examples."],
   ["Weeks 3 to 6", "Build", "Connected, tested on edge cases, hand-off rules in place."],
   ["Monthly", "Run", "Monitoring, fixes and new skills as you grow."],
@@ -144,7 +149,7 @@ export function Process() {
   return (
     <section style={{ borderTop: "1px solid #16271F", padding: "96px 0" }}>
       <div className="wrap" style={{ display: "flex", flexDirection: "column", gap: "56px" }}>
-        <Head kicker="Process and timeline" title="Live in about six weeks." />
+        <Head kicker="Process and timeline" title="One team, from use case to live system." />
         <div className="proc reveal">
           {steps.map(([when, t, d], i) => (
             <div className="ps" key={t}>
@@ -155,6 +160,25 @@ export function Process() {
             </div>
           ))}
         </div>
+        <p className="lt-note">Typical timing for a first project. Larger custom builds get their own schedule, in writing, with the quote.</p>
+      </div>
+    </section>
+  );
+}
+
+// Says on every Labs page that the service list is a starting point, not a limit.
+const asks = ["Internal tools", "Web apps and portals", "Document processing", "Data dashboards", "Smart search", "Customer products", "Reports", "Something new"];
+export function AnyUseCase({ title = "Your use case isn't on the list? We build that too." }: { title?: string }) {
+  return (
+    <section className="wrap reveal lt-any-w">
+      <div className="lt-any">
+        <div className="lt-h">
+          <span className="mono">Custom requests welcome</span>
+          <h2 className="disp big">{title}</h2>
+          <p>Our services are starting points, not limits. Tell us what you need, and one team plans, designs, builds, connects, launches and supports it, end to end.</p>
+          <Link href="/labs/custom-ai-solutions" className="btn b-line">How custom projects work <span className="ar" aria-hidden="true">→</span></Link>
+        </div>
+        <ul aria-label="Examples of custom requests">{asks.map((a) => <li key={a}>{a}</li>)}</ul>
       </div>
     </section>
   );

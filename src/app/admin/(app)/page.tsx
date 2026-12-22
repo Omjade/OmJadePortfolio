@@ -23,7 +23,7 @@ export default async function Overview() {
   const sources = rowsOf<{ source: string; n: number }>(await db.execute(sql`
     SELECT coalesce(source,'unknown') source, count(*)::int n FROM events WHERE kind='signup' AND created_at > now() - interval '30 days' GROUP BY 1 ORDER BY n DESC LIMIT 12`));
   const recent = rowsOf<{ kind: string; detail: string | null; source: string | null; page: string | null; created_at: string; email: string | null; person_id: string | null }>(await db.execute(sql`
-    SELECT e.kind, e.detail, e.source, e.page, e.created_at, p.email, p.id person_id FROM events e LEFT JOIN people p ON p.id = e.person_id ORDER BY e.created_at DESC LIMIT 20`));
+    SELECT e.kind, e.detail, e.source, e.page, e.created_at, p.email, p.id person_id FROM events e LEFT JOIN people p ON p.id = e.person_id WHERE e.kind <> 'admin' ORDER BY e.created_at DESC LIMIT 20`));
   const cards: [string, number, string, boolean?][] = [
     ["People", n.people, "one per email"],
     ["Signups", n.signups7, "last 7 days"],

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Inter_Tight, JetBrains_Mono, Instrument_Serif } from "next/font/google";
 import { site } from "@/lib/site";
 import Analytics from "@/components/Analytics";
+import Visits from "@/components/Visits";
 import "./globals.css";
 
 // Variable fonts: one file per family covers every weight the designs use.
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a className="skip-link" href="#main">Skip to content</a>
         {children}
         <Analytics />
+        <Visits />
       </body>
     </html>
   );

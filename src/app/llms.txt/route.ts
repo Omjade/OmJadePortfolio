@@ -21,7 +21,7 @@ export function GET() {
     ...(live.free ? [`- [Free AI library](${u("/free")}): free AI course and guides`] : []),
     ...(live.community ? [`- [Modern AI Society](${u("/community")}): AI community on Skool`] : []),
     ...(live.store ? [`- [Store](${u("/store")}): Claude skills and AI tools`] : []),
-    ...(live.labs ? [`- [Jade AI Labs](${u("/labs")}): AI automation agency`] : []),
+    ...(live.labs ? [`- [Jade AI Labs](${u("/labs")}): AI automation agency that builds custom AI solutions for any business use case, end to end`] : []),
     "",
     "## Profiles",
     ...Object.entries(site.social).map(([k, v]) => `- ${k}: ${v}`),

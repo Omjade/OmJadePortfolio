@@ -45,10 +45,14 @@ async function check(path) {
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try { JSON.parse(m[1]); } catch { problems.push(`${path}: invalid JSON-LD`); }
   }
-  if (/\[[A-Z][^\]]{2,40}\]/.test(html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").match(/<body[\s\S]*/)?.[0] || "")) {
-    const m = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ").match(/\[[A-Z][^\]]{2,40}\]/);
-    if (m) problems.push(`${path}: placeholder text ${m[0]}`);
-  }
+  // leftovers from the designs: [Placeholder] text and empty picture slots (prompts quoted in posts are fine)
+  const text = html.replace(/<(script|style|blockquote|pre)\b[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ");
+  const left = text.match(/\[(?=[^\]]*[a-z])[A-Z][^\]]{2,40}\]|\bundefined\b|\[object Object\]|lorem ipsum/); // lower-case [brackets] are blanks in prompts to copy
+  if (left) problems.push(`${path}: placeholder text ${left[0]}`);
+  const slot = html.match(/data-picture-slot=""[^>]*>([^<]{4,60})</);
+  if (slot) problems.push(`${path}: empty picture slot "${slot[1].trim()}"`);
+  if (/[\u2013\u2014]/.test(text)) problems.push(`${path}: em or en dash in the text`);
+  if (/<img(?![^>]*\salt=)[^>]*>/.test(html)) problems.push(`${path}: image without alt text`);
   for (const m of html.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
     let href = decode(m[1]);
     if (/^(mailto:|tel:|https?:\/\/(?!localhost))/.test(href)) continue;

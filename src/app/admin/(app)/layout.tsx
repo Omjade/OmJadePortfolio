@@ -13,10 +13,13 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <Link href="/admin" className="adm-logo">omjade<i>.</i> admin</Link>
         <nav className="adm-nav" aria-label="Admin">
           <Link href="/admin">Overview</Link>
+          <Link href="/admin/analysis">Analysis</Link>
+          <Link href="/admin/seo">SEO</Link>
           <Link href="/admin/people">People</Link>
           <Link href="/admin/messages">Messages</Link>
           <Link href="/admin/members">Members</Link>
           <Link href="/admin/deliveries">Deliveries</Link>
+          <Link href="/admin/setup">Setup</Link>
           <a href="/admin/export">Export</a>
         </nav>
         <form action="/api/auth/logout" method="post">

@@ -11,7 +11,7 @@ for (const p of paths) {
   const r = await page.evaluate(async () => {
     const x = await window.axe.run(document, { runOnly: ["color-contrast"] });
     const bad = new Map();
-    for (const n of x.violations.flatMap((v) => v.nodes)) { const d = n.any[0]?.data || {}; const e = document.querySelector(n.target[0]); const par = e?.closest("[class]"); const k = `${d.fgColor}/${d.bgColor} ${d.contrastRatio} ${e?.tagName.toLowerCase()}.${(e?.className?.baseVal ?? e?.className ?? "").toString().split(" ")[0]} in .${(e?.parentElement?.className ?? "").toString().split(" ")[0]}`; if (!bad.has(k)) bad.set(k, (e?.textContent || "").trim().slice(0, 26)); }
+    for (const n of x.violations.flatMap((v) => v.nodes)) { const d = n.any[0]?.data || {}; const e = document.querySelector(n.target[0]); const k = `${d.fgColor}/${d.bgColor} ${d.contrastRatio} ${e?.tagName.toLowerCase()}.${(e?.className?.baseVal ?? e?.className ?? "").toString().split(" ")[0]} in .${(e?.parentElement?.className ?? "").toString().split(" ")[0]}`; if (!bad.has(k)) bad.set(k, (e?.textContent || "").trim().slice(0, 26)); }
     const vis = (e) => e.getBoundingClientRect().width > 0 && !e.closest("[popover],.sr-only");
     const sz = (sel) => [...new Set([...document.querySelectorAll(sel)].filter(vis).map((e) => Math.round(parseFloat(getComputedStyle(e).fontSize))))].join(",");
     const btn = [...new Set([...document.querySelectorAll(".btn,.oj-btn,.lk-btn,button")].filter(vis).map((e) => Math.round(e.getBoundingClientRect().height)))].join(",");

@@ -5,7 +5,7 @@
 .pg-portfolio .pf{font-family:var(--f-sans);color:#0E0E0E;background:#FFFFFF;-webkit-font-smoothing:antialiased;position:relative}
 .pg-portfolio .mono{font-family:var(--f-mono)}
 .pg-portfolio .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.pg-portfolio .shell{max-width:1120px;margin:0 auto;padding:0 48px;box-sizing:border-box}
+.pg-portfolio .shell{max-width:var(--page);margin:0 auto;padding:0 var(--gut);box-sizing:border-box}
 /* top bar */
 .pg-portfolio .top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);border-bottom:1px solid #E6E6E3}
 .pg-portfolio .top-in{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:70px}

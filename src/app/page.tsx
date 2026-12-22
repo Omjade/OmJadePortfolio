@@ -8,7 +8,7 @@ import { absolute } from "@/lib/site";
 export const metadata = pageMeta({
   title: "Om Jade: AI & Tech Content Creator and AI Engineer",
   description:
-    "Om Jade is an AI & tech content creator and Agentic AI Engineer from India. He builds AI agents and explains AI in plain words. Free guides, news and more.",
+    "Om Jade is an AI & tech content creator and Agentic AI Engineer from India. He builds AI agents and explains AI in plain words. Free guides, tutorials and more.",
   path: "/",
   image: "/og/home.png",
 });

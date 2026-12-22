@@ -9,7 +9,7 @@
 .adm-main { max-width: 1200px; margin: 0 auto; padding: 32px 28px 80px; display: flex; flex-direction: column; gap: 28px; }
 .adm h1 { margin: 0; font: 800 36px/1.05 var(--f-tight); letter-spacing: -.03em; }
 .adm h2 { margin: 0 0 12px; font: 700 20px var(--f-tight); }
-.adm-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.adm-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .adm-card { background: #FFF; border: 1px solid #E6E6E3; border-radius: 18px; padding: 18px; }
 .adm-card b { display: block; font: 800 34px/1 var(--f-tight); letter-spacing: -.03em; }
 .adm-card span { font-size: 13px; color: #55575C; }
@@ -32,3 +32,40 @@
 .adm-login { min-height: 100vh; display: grid; place-items: center; background: #F7F7F4; padding: 24px; }
 .adm-login-box { width: 100%; max-width: 420px; background: #FFF; border: 1px solid #E6E6E3; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 18px; }
 @media (max-width: 700px) { .adm-main { padding: 24px 16px 64px; } .adm-top { padding: 14px 16px; } }
+/* analysis: one ink for every bar, values in text */
+.adm-main { max-width: 1400px; }
+.adm-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+.adm-seg { display: flex; gap: 4px; padding: 4px; border: 1px solid #C9CAC4; border-radius: 999px; background: #FFF; }
+.adm-seg a { padding: 7px 14px; border-radius: 999px; color: #0E0E0E; text-decoration: none; font-weight: 600; font-size: 14px; }
+.adm-seg a[aria-current] { background: #0E0E0E; color: #FFF; }
+.adm-card small { font-size: 13px; }
+.adm-up { color: #3F6212; } .adm-down { color: #B42318; }
+.adm-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 16px; }
+.adm-steps { list-style: none; margin: 0; padding: 0; }
+.adm-steps li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid #F0F0EC; align-items: start; }
+.adm-steps li:first-child { border-top: 0; padding-top: 0; }
+.adm-steps .adm-tag { justify-self: start; }
+.adm-steps p { margin: 2px 0 0; color: #55575C; }
+.adm-steps a, .adm-post a { color: #0E0E0E; }
+.adm-tag.wait { background: #F0F0EC; color: #55575C; }
+.adm-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.adm-bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 12px; }
+.adm-bars i { grid-column: 1 / -1; height: 8px; background: #F0F0EC; border-radius: 4px; }
+.adm-bars u { display: block; height: 100%; min-width: 2px; background: #5B8C00; border-radius: 0 4px 4px 0; }
+.adm-chart { position: relative; padding-top: 20px; }
+.adm-max { position: absolute; top: 0; left: 0; font-size: 12px; color: #55575C; }
+.adm-cols { display: flex; align-items: flex-end; gap: 2px; height: 190px; border-top: 1px dashed #E6E6E3; border-bottom: 1px solid #C9CAC4; }
+.adm-cols > div { flex: 1 1 0; min-width: 0; height: 100%; display: flex; align-items: flex-end; justify-content: center; position: relative; }
+.adm-cols i { width: 100%; max-width: 24px; background: #5B8C00; border-radius: 4px 4px 0 0; }
+.adm-cols > div:hover { background: #F7F7F4; }
+.adm-cols > div:hover::after { content: attr(data-tip); position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); background: #0E0E0E; color: #FFF; font-size: 12px; padding: 6px 10px; border-radius: 8px; white-space: nowrap; z-index: 2; }
+.adm-cols > div:nth-last-child(-n+4):hover::after { left: auto; right: 0; transform: none; }
+.adm-cols > div:nth-child(-n+4):hover::after { left: 0; transform: none; }
+.adm-x { display: flex; justify-content: space-between; font-size: 12px; color: #55575C; padding: 6px 0 12px; }
+.adm summary { cursor: pointer; font-weight: 600; }
+.adm-post summary { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; font-size: 16px; }
+.adm-post[open] summary { padding-bottom: 14px; }
+.adm-post th { width: 210px; white-space: normal; vertical-align: top; border-bottom: 1px solid #F0F0EC; }
+@media (max-width: 700px) { .adm-steps li { grid-template-columns: minmax(0, 1fr); gap: 6px; } .adm-post th { width: 110px; } }
+@media (hover: none) { .adm-cols > div:hover::after { white-space: normal; width: 120px; } }
+@media (max-width: 760px) { .adm-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

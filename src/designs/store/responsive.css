@@ -45,3 +45,10 @@
 .pg-store .prod-list .c-prod:only-child .cp-b b { font-size: 28px; }
 .pg-store .prod-list .c-prod:only-child .cp-b p { font-size: 17px; max-width: 520px; }
 @media (max-width: 760px) { .pg-store .prod-list .c-prod:only-child { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 16px; } }
+/* one product: its cover fills half the card */
+@media (min-width: 761px) {
+  .pg-store .prod-list .c-prod:only-child { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); }
+  .pg-store .prod-list .c-prod:only-child img { aspect-ratio: auto; height: clamp(280px, 26vw, 400px); object-position: 50% 20%; }
+}
+.pg-store .c-prod .c-tag { padding-left: 0; padding-right: 0; background: none; }
+.pg-store .sc1 { top: 57% !important; }

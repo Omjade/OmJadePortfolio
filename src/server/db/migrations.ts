@@ -105,4 +105,23 @@ export const migrations: { id: string; statements: string[] }[] = [
       `ALTER TABLE messages ADD COLUMN IF NOT EXISTS link text`,
     ],
   },
+  {
+    id: "0003_visits",
+    statements: [
+      `CREATE TABLE IF NOT EXISTS visits (
+        id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+        kind text NOT NULL DEFAULT 'view',
+        path text NOT NULL,
+        area text NOT NULL,
+        entry boolean NOT NULL DEFAULT false,
+        channel text,
+        referrer text,
+        campaign text,
+        country text,
+        device text,
+        target text,
+        created_at timestamptz NOT NULL DEFAULT now())`,
+      `CREATE INDEX IF NOT EXISTS visits_created ON visits (created_at)`,
+    ],
+  },
 ];

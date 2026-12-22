@@ -4,7 +4,7 @@ import PostCard from "./PostCard";
 import AgentLoop from "./AgentLoop";
 import TocSpy from "./TocSpy";
 import { CommunityMini, CommunityOffer, EmailOffer, LabsOffer, ProductCard } from "./Offers";
-import { categories, hubs } from "@/content/taxonomy";
+import { categories, categoryUrl, hubs } from "@/content/taxonomy";
 import type { Post } from "@/content/blog";
 
 const fmt = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
@@ -37,7 +37,7 @@ export default function PostView({ post, relatedPosts }: { post: Post; relatedPo
           <nav className="bc mono" aria-label="Breadcrumb">
             <Link href="/">Home</Link>{" / "}
             <Link href="/blog">Blog</Link>{" / "}
-            <Link href={`/blog/category/${post.category}`}>{cat.name}</Link>
+            <Link href={categoryUrl(post.category)}>{cat.name}</Link>
           </nav>
           <span className="pc-c">
             <i style={{ background: "#C8F542" }} />

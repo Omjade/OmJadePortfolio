@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Call from "@/designs/labs-service/Call";
 import { countries, guides, industries, labsName, type Country, type Industry, type Service } from "@/content/labs";
-import { Crumb, Cta, Faq, Head, LinkCards, Process } from "./LabsKit";
+import { AnyUseCase, Crumb, Cta, Faq, Head, LinkCards, Process } from "./LabsKit";
 import "@/designs/labs-service/labs-service.css";
 
 export function ServiceView({ s }: { s: Service }) {
@@ -60,6 +60,7 @@ export function ServiceView({ s }: { s: Service }) {
           </div>
         </div>
       </section>
+      {s.slug !== "custom-ai-solutions" && <AnyUseCase />}
       <Faq title={s.faqTitle} items={s.faq} />
       <section className="wrap reveal lt-row lt-mid" style={{ paddingTop: "24px", paddingBottom: "40px", alignItems: "center" }}>
         <span className="mono" style={{ paddingRight: "8px" }}>Related</span>
@@ -132,10 +133,11 @@ export function IndustryView({ x }: { x: Industry }) {
           </div>
         </div>
       </section>
+      <AnyUseCase title={`Need something else for ${x.who.replace(/\.$/, "")}? We build that too.`} />
       <Faq title={x.faqTitle} items={x.faq} />
       <section className="wrap reveal lt-row lt-mid" style={{ paddingTop: "24px", paddingBottom: "40px", alignItems: "center" }}>
         <span className="mono" style={{ paddingRight: "8px" }}>Services for you</span>
-        {["ai-agents", "voice-agents", "ai-automation"].map((r) => <Link key={r} href={`/labs/${r}`} className="btn b-line" style={{ minHeight: "44px" }}>{labsName(r)}</Link>)}
+        {["custom-ai-solutions", "ai-agents", "ai-automation"].map((r) => <Link key={r} href={`/labs/${r}`} className="btn b-line" style={{ minHeight: "44px" }}>{labsName(r)}</Link>)}
       </section>
       <Cta label={x.ctaLabel} title={x.cta} text={x.ctaText} />
     </>
@@ -174,11 +176,12 @@ export function CountryView({ c }: { c: Country }) {
         </p>
       </section>
       <Process />
+      <AnyUseCase title="Have a different use case? We build that too." />
       <Faq title={`Working with us ${c.place}`} items={c.faq} />
       <p className="wrap" style={{ textAlign: "center", fontSize: "13px", color: "#8DA098", margin: "0 auto" }}>{c.note}</p>
       <section className="wrap reveal lt-row lt-mid" style={{ paddingTop: "24px", paddingBottom: "40px", alignItems: "center" }}>
         <span className="mono" style={{ paddingRight: "8px" }}>Services</span>
-        {["ai-agents", "voice-agents", "ai-automation", "ai-consulting"].map((r) => <Link key={r} href={`/labs/${r}`} className="btn b-line" style={{ minHeight: "44px" }}>{labsName(r)}</Link>)}
+        {["custom-ai-solutions", "ai-agents", "ai-automation", "ai-consulting"].map((r) => <Link key={r} href={`/labs/${r}`} className="btn b-line" style={{ minHeight: "44px" }}>{labsName(r)}</Link>)}
       </section>
       <Cta title="What would you hand over first?" text="Tell us in 30 minutes. You leave with a written plan, whether you hire us or not." />
     </>
@@ -194,9 +197,10 @@ export function HubView({ name, title, intro, items }: { name: string; title: [s
         <p className="rise d2 lt-lead">{intro}</p>
       </section>
       <section className="wrap" style={{ paddingBottom: "72px" }}><LinkCards items={items} /></section>
+      <AnyUseCase />
       <Cta title="Not sure where to start?" text="Tell us what eats your team's time. We'll point you to the best first step." />
     </>
   );
 }
 
-export const locationItems = countries.map((c) => ({ href: `/labs/${c.slug}`, t: c.name, d: c.cities.length > 1 ? c.cities.slice(0, 6).join(", ") : c.intro.split(". ")[1] }));
+export const locationItems = countries.map((c) => ({ href: `/labs/${c.slug}`, t: c.name, d: c.cities.length > 1 ? c.cities.slice(0, 6).join(", ") : "Remote work across the whole city, with daily overlap." }));

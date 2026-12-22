@@ -7,7 +7,7 @@ export default function Hero() {
         {" "}
         <span className="eyebrow rise">
           <span className="pulse" />
-          AI agency for agents and automation
+          AI agency for agents, automation and custom builds
         </span>
         {" "}
         <h1 className="disp hero-h rise d1" style={{ color: "#0B1A15" }}>
@@ -20,7 +20,7 @@ export default function Hero() {
         </h1>
         {" "}
         <p className="rise d2" style={{ margin: "0", fontSize: "19px", lineHeight: "1.55", color: "#3E5249", maxWidth: "560px" }}>
-          We build the agents and automations that answer, book, file and follow up. You keep the code and the control.
+          We build agents, automations and custom AI systems around your use case, from first idea to live system. You keep the code and the control.
         </p>
         {" "}
         <div className="rise d3" style={{ display: "flex", gap: "12px", flexWrap: "wrap", justifyContent: "center" }}>

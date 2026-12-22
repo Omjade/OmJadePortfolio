@@ -8,11 +8,11 @@ export type { List, ContactTopic, FormResult } from "./rules";
 const email = z.string().trim().toLowerCase().max(LIMITS.email).regex(EMAIL_RE, MSG.email);
 const meta = {
   source: z.string().trim().max(80).regex(/^[a-z0-9-]+$/).default("unknown"), // form tag, e.g. home-hero
-  page: z.string().trim().max(300).default("/"),
+  page: z.string().trim().max(300).regex(/^\//).default("/").catch("/"),
   // hidden field: people never fill it, bots usually do
   fax: z.string().max(0, "spam").optional().or(z.literal("")),
   turnstile: z.string().max(4096).optional(),
-  utm: z.record(z.string(), z.string().max(200)).optional(),
+  utm: z.record(z.string().max(40), z.string().max(200)).refine((u) => Object.keys(u).length <= 8).optional().catch(undefined),
 };
 
 export const subscribeSchema = z.object({

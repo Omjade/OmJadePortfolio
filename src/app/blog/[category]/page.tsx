@@ -5,7 +5,7 @@ import JsonLd from "@/components/JsonLd";
 import PostList from "@/components/blog/PostList";
 import { postsInCategory } from "@/content/blog";
 import { blogOpen } from "@/content/gate";
-import { categories, type CategoryKey } from "@/content/taxonomy";
+import { categories, categoryByPath, categoryUrl, type CategoryKey } from "@/content/taxonomy";
 import { breadcrumbs, graph, pageMeta } from "@/lib/seo";
 import { absolute } from "@/lib/site";
 import "@/designs/blog/blog.css";
@@ -13,7 +13,7 @@ import "@/designs/blog/responsive.css";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return blogOpen() ? (Object.keys(categories) as CategoryKey[]).filter((k) => postsInCategory(k).length).map((k) => ({ category: k })) : [];
+  return blogOpen() ? (Object.keys(categories) as CategoryKey[]).filter((k) => postsInCategory(k).length).map((k) => ({ category: categories[k].path })) : [];
 }
 
 const info = (k: CategoryKey) => {
@@ -22,17 +22,17 @@ const info = (k: CategoryKey) => {
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ category: string }> }) {
-  const k = (await params).category as CategoryKey;
-  if (!(k in categories)) return {};
+  const k = categoryByPath((await params).category);
+  if (!k) return {};
   const { name, intro } = info(k);
   const title = `${name}: Guides and Tutorials | Om Jade Blog`.slice(0, 60);
-  const description = (intro.length >= 120 ? intro : `${intro} Clear, tested guides by AI engineer Om Jade.`).slice(0, 158);
-  return pageMeta({ title, description, path: `/blog/category/${k}` });
+  const description = (intro.length >= 120 ? intro : `${intro} Clear guides by AI engineer Om Jade.`).slice(0, 158);
+  return pageMeta({ title, description, path: categoryUrl(k) });
 }
 
 export default async function Page({ params }: { params: Promise<{ category: string }> }) {
-  const k = (await params).category as CategoryKey;
-  if (!blogOpen() || !(k in categories)) notFound();
+  const k = categoryByPath((await params).category);
+  if (!blogOpen() || !k) notFound();
   const posts = postsInCategory(k);
   if (!posts.length) notFound();
   const { name, intro } = info(k);
@@ -40,14 +40,14 @@ export default async function Page({ params }: { params: Promise<{ category: str
     <>
       <JsonLd
         data={graph(
-          { "@type": "CollectionPage", url: absolute(`/blog/category/${k}`), name },
-          { "@type": "ItemList", itemListElement: posts.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: absolute(`/blog/${p.slug}`), name: p.title })) },
-          breadcrumbs([{ name: "Blog", path: "/blog" }, { name, path: `/blog/category/${k}` }]),
+          { "@type": "CollectionPage", url: absolute(categoryUrl(k)), name },
+          { "@type": "ItemList", itemListElement: posts.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: absolute(p.url), name: p.title })) },
+          breadcrumbs([{ name: "Blog", path: "/blog" }, { name, path: categoryUrl(k) }]),
         )}
       />
       <SiteHeader current="/blog" />
       <main id="main" className="pg-blog">
-        <PostList kicker="Category" title={name} intro={intro} posts={posts} crumb={{ name, href: `/blog/category/${k}` }} />
+        <PostList kicker="Category" title={name} intro={intro} posts={posts} crumb={{ name, href: categoryUrl(k) }} />
       </main>
       <SiteFooter />
     </>

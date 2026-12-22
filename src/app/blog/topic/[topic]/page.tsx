@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ topic: st
   if (!(k in hubs)) return {};
   const { name, intro } = info(k);
   const title = `${name}: Guides and Tutorials | Om Jade Blog`.slice(0, 60);
-  const description = (intro.length >= 120 ? intro : `${intro} Clear, tested guides by AI engineer Om Jade.`).slice(0, 158);
+  const description = (intro.length >= 120 ? intro : `${intro} Clear guides by AI engineer Om Jade.`).slice(0, 158);
   return pageMeta({ title, description, path: `/blog/topic/${k}` });
 }
 
@@ -41,7 +41,7 @@ export default async function Page({ params }: { params: Promise<{ topic: string
       <JsonLd
         data={graph(
           { "@type": "CollectionPage", url: absolute(`/blog/topic/${k}`), name },
-          { "@type": "ItemList", itemListElement: posts.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: absolute(`/blog/${p.slug}`), name: p.title })) },
+          { "@type": "ItemList", itemListElement: posts.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: absolute(p.url), name: p.title })) },
           breadcrumbs([{ name: "Blog", path: "/blog" }, { name, path: `/blog/topic/${k}` }]),
         )}
       />

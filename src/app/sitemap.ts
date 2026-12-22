@@ -4,7 +4,7 @@ import { live } from "@/lib/sections";
 import { allPosts, postsInCategory, postsInHub } from "@/content/blog";
 import { countries, guides, industries, services } from "@/content/labs";
 import { offers } from "@/lib/site";
-import { categories, hubs, type CategoryKey, type HubKey } from "@/content/taxonomy";
+import { categories, categoryUrl, hubs, type CategoryKey, type HubKey } from "@/content/taxonomy";
 
 // Real update dates per page. Change the date when the page's content changes.
 const pages: { path: string; updated: string; priority: number; show?: boolean }[] = [
@@ -39,14 +39,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   if (live.blog) {
     const published = allPosts().filter((p) => p.status === "published");
     const newest = (list: typeof published) => list.reduce((d, p) => (p.updatedAt > d ? p.updatedAt : d), new Date(0));
-    for (const p of published) out.push({ url: `${base}/blog/${p.slug}`, lastModified: p.updatedAt, priority: 0.7 });
+    for (const p of published) out.push({ url: `${base}${p.url}`, lastModified: p.updatedAt, priority: 0.7 });
     for (const h of Object.keys(hubs) as HubKey[]) {
       const list = postsInHub(h).filter((p) => p.status === "published");
       if (list.length) out.push({ url: `${base}/blog/topic/${h}`, lastModified: newest(list), priority: 0.6 });
     }
     for (const c of Object.keys(categories) as CategoryKey[]) {
       const list = postsInCategory(c).filter((p) => p.status === "published");
-      if (list.length) out.push({ url: `${base}/blog/category/${c}`, lastModified: newest(list), priority: 0.5 });
+      if (list.length) out.push({ url: `${base}${categoryUrl(c)}`, lastModified: newest(list), priority: 0.5 });
     }
   }
   return out;

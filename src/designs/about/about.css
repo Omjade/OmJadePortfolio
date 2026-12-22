@@ -2,7 +2,7 @@
 
 .pg-about{margin:0;background:#FFFFFF}
 .pg-about a{color:#0E0E0E;text-decoration:none;transition:color .25s ease}.pg-about a:hover{color:#55575C}
-.pg-about .wrap{max-width:1240px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+.pg-about .wrap{max-width:var(--page);margin:0 auto;padding:0 var(--gut);box-sizing:border-box}
 .pg-about .mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#55575C}
 .pg-about .disp{font-family:var(--f-tight);font-weight:800;letter-spacing:-.035em;margin:0}
 .pg-about .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;box-sizing:border-box;border:0;cursor:pointer;font-family:var(--f-sans);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease}
@@ -25,3 +25,6 @@
 
 /* scroll reveals start fully hidden (never the main content); entrance animations start at 1% for LCP */
 @keyframes about-reveal{from{opacity:0;transform:translateY(28px)}}
+/* portrait: a calm size next to the intro, centred on phones */
+.pg-about .ab-pic{flex:0 1 clamp(300px,27vw,400px);min-width:0;position:relative;margin:0 auto}
+@media (max-width:900px){.pg-about .ab-pic{flex:0 1 320px}}

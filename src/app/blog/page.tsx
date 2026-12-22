@@ -25,7 +25,7 @@ export default function Blog() {
       <JsonLd
         data={graph(
           { "@type": "CollectionPage", "@id": absolute("/blog#page"), url: absolute("/blog"), name: "Om Jade Blog", isPartOf: { "@id": website["@id"] } },
-          { "@type": "ItemList", itemListElement: posts.slice(0, 20).map((p, i) => ({ "@type": "ListItem", position: i + 1, url: absolute(`/blog/${p.slug}`), name: p.title })) },
+          { "@type": "ItemList", itemListElement: posts.slice(0, 20).map((p, i) => ({ "@type": "ListItem", position: i + 1, url: absolute(p.url), name: p.title })) },
           breadcrumbs([{ name: "Blog", path: "/blog" }]),
         )}
       />

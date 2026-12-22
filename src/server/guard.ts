@@ -45,3 +45,10 @@ export function secretOk(given: string | null | undefined, secret: string | unde
   const a = Buffer.from(given), b = Buffer.from(secret);
   return a.length === b.length && timingSafeEqual(a, b);
 }
+
+// Forms and statistics only accept requests made from the site itself. Browsers always send Origin on a POST.
+export function sameSite(req: Request): boolean {
+  const origin = req.headers.get("origin");
+  if (!origin) return req.headers.get("sec-fetch-site") !== "cross-site";
+  try { return new URL(origin).host === (req.headers.get("x-forwarded-host") || req.headers.get("host")); } catch { return false; }
+}

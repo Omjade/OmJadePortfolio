@@ -2,7 +2,7 @@
 
 .pg-home{margin:0;background:#FFFFFF}
 .pg-home a{color:#0E0E0E;text-decoration:none;transition:color .25s ease}.pg-home a:hover{color:#55575C}
-.pg-home .wrap{max-width:1240px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+.pg-home .wrap{max-width:var(--page);margin:0 auto;padding:0 var(--gut);box-sizing:border-box}
 .pg-home .mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#55575C}
 .pg-home .disp{font-family:var(--f-tight);font-weight:800;letter-spacing:-.04em;margin:0}
 .pg-home .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

@@ -15,6 +15,15 @@ npm run dev        # http://localhost:3300
 No accounts are needed locally. Data goes to an embedded database in `.data/`, and emails are marked "skipped".
 For the dashboard, put `ADMIN_DEV_LOGIN=1` in `.env.local`, then open http://localhost:3300/admin.
 
+| Dashboard page | What it shows |
+| --- | --- |
+| Overview | Newest signups, messages and problems |
+| Analysis | Visits, brands side by side, sources, countries, pages and what to do next |
+| SEO | Every post and Labs page with its title, keywords, description, questions and views |
+| Setup | Which services are connected, who can sign in and the sign-in log |
+
+On the live site only the Google account in `ADMIN_EMAIL` can sign in.
+
 ## How it fits together
 
 ```text
@@ -37,11 +46,14 @@ Every entry is saved first and delivered after, with retries. The browser and th
 
 | What | Where |
 | --- | --- |
-| Blog post | `content/blog/<address>.md` |
+| Blog post | `content/blog/<title-in-the-address>.md`, live at `/blog/<niche>/<title>` |
 | News story | `content/news/<address>.md`, with at least two sources |
 | Labs pages | `src/content/labs.ts` |
 | Prices, links, products | `src/lib/site.ts` |
 | Home videos | `src/content/videos.ts` |
+
+Every post needs: title, seoTitle, description, category, primaryKeyword, secondaryKeywords, geoKeywords, dek (excerpt) and imageAlt.
+The build stops if one is missing. After adding a post, run `npm run og blog` to draw its featured image (site must be running).
 
 `status: draft` shows only on your computer. Change it to `published` to go live.
 Blog, News and Free appear on the live site when switched on in `src/lib/sections.ts`.

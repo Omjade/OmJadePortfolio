@@ -6,10 +6,17 @@ import "./thanks.css";
 
 export const metadata = pageMeta({ title: "Thanks | Om Jade", description: "Your form was received.", path: "/thanks", noindex: true });
 
+const errors: Record<string, string> = {
+  "403": "We couldn't confirm the form came from this site. Please go back, refresh the page and try again.",
+  "413": "That message is too long. Please shorten it and try again.",
+  "422": "Something in the form needs another look. Please check your email address and message.",
+  "429": "Too many tries from your connection. Please wait a few minutes.",
+};
+
 // Landing page for forms sent without JavaScript.
 export default async function Thanks({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const sp = await searchParams;
-  const error = sp.error;
+  const error = sp.error && (errors[sp.error] ?? "That didn't come through. Please go back and try again in a minute.");
   const isContact = sp.form === "contact";
   return (
     <>

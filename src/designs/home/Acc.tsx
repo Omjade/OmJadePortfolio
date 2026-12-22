@@ -11,7 +11,7 @@ export default function Acc() {
         {" "}
         <div className="bg" data-picture-slot="" style={{ background: "#1C1D20" }} />
         {" "}
-        <span className="mono" style={{ color: "#C8F542" }}>
+        <span data-clip-ok className="mono" style={{ color: "#C8F542" }}>
           01 · Jade AI Labs
         </span>
         {" "}
@@ -39,7 +39,7 @@ export default function Acc() {
         {" "}
         <div className="bg" data-picture-slot="" style={{ background: "#B5E03A" }} />
         {" "}
-        <span className="mono" style={{ color: "#0E0E0E" }}>
+        <span data-clip-ok className="mono" style={{ color: "#0E0E0E" }}>
           02 · Content
         </span>
         {" "}
@@ -67,7 +67,7 @@ export default function Acc() {
         {" "}
         <div className="bg" data-picture-slot="" style={{ background: "#E6E6E0" }} />
         {" "}
-        <span className="mono" style={{ color: "#0E0E0E" }}>
+        <span data-clip-ok className="mono" style={{ color: "#0E0E0E" }}>
           03 · Modern AI Society
         </span>
         {" "}
@@ -106,7 +106,7 @@ export default function Acc() {
         {" "}
         <div className="bg" data-picture-slot="" style={{ background: "#26272B" }} />
         {" "}
-        <span className="mono" style={{ color: "#C8F542" }}>
+        <span data-clip-ok className="mono" style={{ color: "#C8F542" }}>
           04 · The Store
         </span>
         {" "}
@@ -134,8 +134,8 @@ export default function Acc() {
         {" "}
         <div className="bg" data-picture-slot="" style={{ background: "#F7F7F4" }} />
         {" "}
-        <span className="mono" style={{ color: "#0E0E0E" }}>
-          05 · Blog & AI News
+        <span data-clip-ok className="mono" style={{ color: "#0E0E0E" }}>
+          05 · {live.news ? "Blog & AI News" : "Blog"}
         </span>
         {" "}
         <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
@@ -145,7 +145,7 @@ export default function Acc() {
           {" "}
           <div className="more">
             <p>
-              What changed in AI this week and what it means for your work, written in plain words with every source linked.
+              {live.news ? "What changed in AI this week and what it means for your work, written in plain words with every source linked." : "Guides, tutorials and tool comparisons that explain AI in plain words, with the sources linked."}
             </p>
             <span className="btn" style={{ background: "#0E0E0E", color: "#FFFFFF", alignSelf: "flex-start" }}>
               {live.blog ? "Start reading " : "Get the weekly email "}

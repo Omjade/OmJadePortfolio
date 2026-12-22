@@ -17,7 +17,7 @@ function Sources({ s, related = true }: { s: Story; related?: boolean }) {
       {s.sources.map((src) => (
         <a key={src.url} href={src.url} className="ex" target="_blank" rel="noopener">{src.title}</a>
       ))}
-      {related && post && <Link href={`/blog/${post.slug}`} className="in">Explainer: {post.title}</Link>}
+      {related && post && <Link href={post.url} className="in">Explainer: {post.title}</Link>}
     </div>
   );
 }

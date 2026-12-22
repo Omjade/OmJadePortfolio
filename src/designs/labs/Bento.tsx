@@ -179,6 +179,17 @@ export default function Bento() {
         </div>
       </Link>
       {" "}
+      <Link href="/labs/custom-ai-solutions" className="bx any" style={{ gridColumn: "span 6" }}>
+        <div className="any-t">
+          <span className="mono lime">06 · Custom AI Solutions</span>
+          <h3>Something else in mind? We build around your use case.</h3>
+          <p>Bring any request. One team plans, designs, builds, launches and supports it, end to end.</p>
+          <span className="more">Custom projects →</span>
+        </div>
+        <ol className="any-s" aria-hidden="true">
+          {["Use case", "Plan", "Design", "Build", "Launch", "Support"].map((x) => <li key={x}>{x}</li>)}
+        </ol>
+      </Link>
     </div>
   );
 }

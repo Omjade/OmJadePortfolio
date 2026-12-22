@@ -1,3 +1,5 @@
+import { moreCountries } from "./labs-countries";
+
 // Jade AI Labs content: services, industries, countries and cost guides.
 // AI agents and Healthcare copy comes from the designs; the rest follows the same templates.
 // No prices, client names or results here until Om supplies real ones.
@@ -22,6 +24,41 @@ export type Service = Base & {
 };
 
 export const services: Service[] = [
+  {
+    slug: "custom-ai-solutions", name: "Custom AI Solutions", keyword: "Custom AI solutions",
+    seoTitle: "Custom AI Solutions, Built End to End | Jade AI Labs",
+    description: "Custom AI solutions built around your use case, not a fixed menu. Jade AI Labs plans, designs, builds, connects, launches and supports the whole system.",
+    h1: ["Custom AI solutions, built around ", "your use case."],
+    intro: "A custom AI solution is a system designed for one business and the way it works. You bring the problem. We work out what is needed, then plan, design, build, connect, launch and support it end to end. If the job also needs an app, a dashboard or a database, we build that too.",
+    rightFor: "teams with a specific need that no ready-made tool or service list covers.",
+    pains: [
+      { pain: "Nothing on the market fits how we work.", out: "We build ", em: "around your process." },
+      { pain: "We'd need three suppliers to finish this.", out: "One team takes it ", em: "from idea to launch." },
+      { pain: "We know the problem, not the solution.", out: "We map it and ", em: "tell you what to build." },
+    ],
+    kindsTitle: "Everything it takes, end to end.",
+    kinds: [
+      { t: "Use case and plan", d: "We study the work, agree the goal and write down exactly what will be built." },
+      { t: "Design", d: "Screens, conversations and rules, shown to you before we build." },
+      { t: "AI and software", d: "Agents, models, web apps, dashboards and internal tools, as the job needs." },
+      { t: "Data and integrations", d: "Your documents, databases and existing tools connected in one flow." },
+      { t: "Launch and training", d: "Tested on your real cases, put live and explained to your team." },
+      { t: "Support", d: "Monitoring, fixes and new features as your needs change." },
+    ],
+    stack: "Claude · OpenAI · Gemini · open models · Python · TypeScript · Next.js · Postgres · n8n · LangGraph · any tool with an API",
+    faqTitle: "Custom solutions, answered",
+    faq: [
+      { q: "Can you build something that isn't on your services list?", a: "Yes. The list shows common starting points, not limits. Describe what you need, and we'll tell you if we can build it, how it would work and what it takes." },
+      { q: "What kind of request can we bring?", a: "Any business problem where software or AI could help: an internal tool, a customer product, a document process, a data dashboard, a smart search or something new. If it isn't a good fit, we say so." },
+      { q: "Do we need to know which technology to use?", a: "No. Tell us the problem and what a good result looks like. Choosing the tools is our job, and we explain the choice in plain words." },
+      { q: "Do you handle the whole project?", a: "Yes: planning, design, development, integrations, testing, launch, training and support. You can also bring us in for one part and keep the rest with your team." },
+      { q: "How is a custom project priced?", a: "By scope. The audit is free, and you get a fixed quote with the features, the steps and the timeline written down before any work starts." },
+      { q: "Who owns what you build?", a: "You do: the code, the prompts and the data." },
+    ],
+    cta: "What do you need built?", ctaText: "Describe it in your own words. We'll work out the use case with you and send a written plan.",
+    related: ["ai-development", "ai-agents", "ai-automation"],
+    chat: { title: "Custom request · example", lines: ["We need to check 200 supplier contracts.", "What are you looking for in each one?", "Renewal dates and price changes.", "I'll build a reader and a dashboard for that."] },
+  },
   {
     slug: "ai-agents", name: "AI Agents", keyword: "AI agent development company",
     seoTitle: "AI Agent Development Company | Jade AI Labs",
@@ -565,6 +602,7 @@ export const countries: Country[] = [
     ],
     note: "This page is general information, not legal advice.",
   }),
+  ...moreCountries,
 ];
 
 export type Guide = Base & { h1: string; answer: string; updated: string; sections: { h: string; p?: string[]; list?: string[]; table?: { head: string[]; rows: string[][] } }[]; faq: QA[] };

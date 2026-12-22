@@ -16,7 +16,7 @@ export default function Library() {
           </h2>
         </div>
         <p style={{ margin: "0", maxWidth: "300px", fontSize: "14px", lineHeight: "1.6", color: "#8DA098" }}>
-          Tested templates, fitted to your tools. Logos show example stacks.
+          Examples to start from, fitted to your tools. Need something different? We build it from scratch.
         </p>
       </div>
       {" "}

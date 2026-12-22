@@ -1,3 +1,4 @@
+import { site } from "@/lib/site";
 import Div2 from "./Div2";
 
 export default function Wrap() {
@@ -14,47 +15,13 @@ export default function Wrap() {
             Prefer email?
           </span>
           {" "}
-          <a href="mailto:omjade2854@gmail.com?subject=Hello%20Om" className="mail">
-            <span>
-              <span style={{ display: "block", fontSize: "13px", color: "#8A8C92" }}>
-                General
-              </span>
-              <span style={{ fontWeight: "600" }}>
-                omjade2854@gmail.com
-              </span>
-            </span>
-            <span aria-hidden="true">
-              ↗
-            </span>
+          <a href={`mailto:${site.email}`} className="mail" style={{ borderBottom: "1px solid #2A2B2E" }}>
+            <span style={{ fontWeight: "600", fontSize: "20px" }}>{site.email}</span>
+            <span aria-hidden="true">↗</span>
           </a>
-          {" "}
-          <a href="mailto:omjade2854@gmail.com?subject=Brand%20partnership" className="mail">
-            <span>
-              <span style={{ display: "block", fontSize: "13px", color: "#8A8C92" }}>
-                Brand partnerships
-              </span>
-              <span style={{ fontWeight: "600" }}>
-                omjade2854@gmail.com
-              </span>
-            </span>
-            <span aria-hidden="true">
-              ↗
-            </span>
-          </a>
-          {" "}
-          <a href="mailto:omjade2854@gmail.com?subject=Jade%20AI%20Labs%20project" className="mail" style={{ borderBottom: "1px solid #2A2B2E" }}>
-            <span>
-              <span style={{ display: "block", fontSize: "13px", color: "#8A8C92" }}>
-                Jade AI Labs projects
-              </span>
-              <span style={{ fontWeight: "600" }}>
-                omjade2854@gmail.com
-              </span>
-            </span>
-            <span aria-hidden="true">
-              ↗
-            </span>
-          </a>
+          <span style={{ fontSize: "15px", lineHeight: "1.6", color: "#C9CAC4", paddingTop: "14px" }}>
+            One address for everything: brand partnerships, Jade AI Labs projects, orders or just a hello.
+          </span>
           {" "}
         </div>
         {" "}

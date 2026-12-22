@@ -189,7 +189,18 @@ export default function Lab() {
               </b>
             </summary>
             <p>
-              An AI agency designs, builds and runs AI systems for other businesses. At Jade AI Labs that means AI agents, workflow automation, AI consulting, custom AI products and AI content systems, plus the support to keep them working.
+              An AI agency designs, builds and runs AI systems for other businesses. At Jade AI Labs that means AI agents, workflow automation, AI consulting, custom software and AI content systems, plus the support to keep them working.
+            </p>
+          </details>
+          <details className="qa">
+            <summary>
+              Can you build something that isn't listed here?
+              <b aria-hidden="true">
+                +
+              </b>
+            </summary>
+            <p>
+              Yes. What you see here are examples, not limits. Tell us your use case, and we plan, design, build, connect, launch and support what it needs, end to end. If AI is the wrong answer, we say so.
             </p>
           </details>
           <details className="qa">
@@ -230,7 +241,7 @@ export default function Lab() {
         {" "}
       </section>
       {" "}
-      <section id="book" className="wrap reveal" style={{ padding: "40px 40px 104px" }}>
+      <section id="book" className="wrap reveal" style={{ padding: "40px var(--gut) 104px" }}>
         <div className="cta">
           <div className="ring" aria-hidden="true" />
           {" "}
@@ -242,7 +253,7 @@ export default function Lab() {
               Tell us what eats your team's time.
             </h2>
             <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.6" }}>
-              In 30 minutes we find the one automation that pays back fastest. You leave with a written plan, whether you hire us or not.
+              Or bring a custom request. In 30 minutes we work out what to build first. You leave with a written plan, whether you hire us or not.
             </p>
           </div>
           {" "}

@@ -1,4 +1,4 @@
-import { pgTable, uuid, text, timestamp, integer, jsonb, uniqueIndex, index } from "drizzle-orm/pg-core";
+import { boolean, pgTable, uuid, text, timestamp, integer, jsonb, uniqueIndex, index } from "drizzle-orm/pg-core";
 
 // One person per email. Everything else hangs off a person.
 export const people = pgTable("people", {
@@ -91,6 +91,26 @@ export const events = pgTable(
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index("events_created").on(t.createdAt), index("events_person").on(t.personId)],
+);
+
+// Anonymous visit statistics: no person, visitor ID or IP address (src/lib/visit.ts).
+export const visits = pgTable(
+  "visits",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    kind: text("kind").notNull().default("view"), // view, click
+    path: text("path").notNull(),
+    area: text("area").notNull(), // main, blog, labs, community, store
+    entry: boolean("entry").notNull().default(false), // first page of a visit
+    channel: text("channel"),
+    referrer: text("referrer"),
+    campaign: text("campaign"),
+    country: text("country"),
+    device: text("device"),
+    target: text("target"), // outside site that was clicked
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("visits_created").on(t.createdAt)],
 );
 
 export const consents = pgTable("consents", {

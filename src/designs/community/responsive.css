@@ -28,7 +28,7 @@
 .pg-community .q p { color: #3F5210; }
 .pg-community .ladder .ld-t { background: #C9292F; }
 /* floating cards stay inside the screen below very wide windows */
-@media (max-width: 1400px) and (min-width: 641px) {
+@media (max-width: 1919px) and (min-width: 641px) {
   .pg-community .fl-card { left: 16px !important; right: auto !important; }
   .pg-community .fl-card ~ .fl-card { left: auto !important; right: 16px !important; }
 }

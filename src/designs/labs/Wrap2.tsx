@@ -10,12 +10,11 @@ export default function Wrap2() {
             What we build
           </span>
           <h2 className="disp big" style={{ fontSize: "56px", lineHeight: "1" }}>
-            Five services. All of them
+            Built for your use case,
             <br />
             <span className="lime">
-              shipped,
+              end to end.
             </span>
-            {" not just slide decks."}
           </h2>
         </div>
       </div>
