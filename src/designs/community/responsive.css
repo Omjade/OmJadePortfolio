@@ -1,0 +1,29 @@
+/* Community: tablet and phone layer (design 20 is desktop only). */
+@media (max-width: 1000px) {
+  .pg-community .hx2-top, .pg-community .sh, .pg-community .faq, .pg-community .fd, .pg-community .cta-band, .pg-community .cl { grid-template-columns: minmax(0, 1fr); }
+  .pg-community .hx2-top, .pg-community .sh { gap: 28px; }
+  .pg-community .tracks, .pg-community .how, .pg-community .gg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pg-community .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pg-community .plans .inc { grid-column: 1 / -1; }
+  .pg-community .app2 { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .pg-community .cta-band { padding: 48px; }
+}
+@media (max-width: 640px) {
+  .pg-community .wrap { padding-left: 20px; padding-right: 20px; }
+  .pg-community h1 { font-size: clamp(44px, 13vw, 60px) !important; line-height: .98 !important; }
+  .pg-community .sec h2, .pg-community h2 { font-size: clamp(30px, 8.6vw, 40px) !important; line-height: 1.05 !important; }
+  .pg-community .sec { padding-top: 64px; padding-bottom: 64px; }
+  .pg-community .tracks, .pg-community .how, .pg-community .gg, .pg-community .plans { grid-template-columns: minmax(0, 1fr); }
+  .pg-community .cta-band { padding: 32px 22px; border-radius: 28px; }
+  .pg-community .ladder { grid-template-columns: minmax(0, 1fr) !important; }
+  .pg-community .fl-card { max-width: calc(100% - 16px); left: auto !important; right: 8px !important; }
+  .pg-community .fl-card ~ .fl-card { right: auto !important; left: 8px !important; }
+  .pg-community .fd-s { flex-wrap: wrap; gap: 10px; }
+  .pg-community .fd-s div { flex: 1 1 40%; padding: 16px; }
+  .pg-community .fd-s b { font-size: 32px; }
+}
+.pg-community .cta-band .mono { display: block; margin-bottom: 14px; }
+/* contrast fixes (WCAG AA) */
+.pg-community .plan.best .pr s { color: #A3A6AD; }
+.pg-community .q p { color: #3F5210; }
+.pg-community .ladder .ld-t { background: #C9292F; }

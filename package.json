@@ -4,24 +4,42 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/check-env.ts && node scripts/migrate.ts && next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint src scripts",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "vitest run",
+    "check:site": "node scripts/check-site.mjs",
+    "check:e2e": "node scripts/e2e.mjs",
+    "images": "node scripts/image-sizes.mjs",
+    "og": "node scripts/og.mjs",
+    "db:migrate": "node scripts/migrate.ts"
   },
   "dependencies": {
-    "framer-motion": "^12.40.0",
+    "@electric-sql/pglite": "^0.6.4",
+    "@neondatabase/serverless": "^1.2.2",
+    "drizzle-orm": "^0.45.4",
+    "jose": "^6.3.1",
+    "marked": "^18.4.2",
     "next": "16.2.9",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "server-only": "^0.0.1",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
+    "@types/node": "^24.19.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.9",
-    "tailwindcss": "^4",
-    "typescript": "^5"
+    "parse5": "^8.1.1",
+    "playwright-core": "^1.66.1",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }

@@ -1,41 +1,36 @@
-import Loader from "@/components/Loader";
-import Cursor from "@/components/Cursor";
-import Navbar from "@/components/Navbar";
-import StatusRail from "@/components/StatusRail";
-import AnimatedBackground from "@/components/AnimatedBackground";
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Projects from "@/components/Projects";
-import Experience from "@/components/Experience";
-import Education from "@/components/Education";
-import BeyondSyllabus from "@/components/BeyondSyllabus";
-import Skills from "@/components/Skills";
-import Research from "@/components/Research";
-import Writing from "@/components/Writing";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
+import Page from "@/designs/home/Page";
+import SiteHeader from "@/components/site/SiteHeader";
+import SiteFooter from "@/components/site/SiteFooter";
+import JsonLd from "@/components/JsonLd";
+import { graph, organization, pageMeta, person, website } from "@/lib/seo";
+import { absolute } from "@/lib/site";
 
-export default function Home() {
+export const metadata = pageMeta({
+  title: "Om Jade: AI & Tech Content Creator and AI Engineer",
+  description:
+    "Om Jade is an AI & tech content creator and Agentic AI Engineer from India. He builds AI agents and explains AI in plain words. Free guides, news and more.",
+  path: "/",
+  image: "/og/home.png",
+});
+
+export default function Route() {
   return (
     <>
-      <Loader />
-      <Cursor />
-      <AnimatedBackground />
-      <Navbar />
-      <StatusRail />
-      <main className="relative z-10 lg:pl-[72px]">
-        <Hero />
-        <About />
-        <Projects />
-        <Experience />
-        <Education />
-        <Skills />
-        <BeyondSyllabus />
-        <Research />
-        <Writing />
-        <Contact />
+      <JsonLd
+        data={graph(person, organization, website, {
+          "@type": "WebPage",
+          "@id": absolute("/#page"),
+          url: absolute("/"),
+          name: "Om Jade: AI & Tech Content Creator and AI Engineer",
+          about: { "@id": person["@id"] },
+          isPartOf: { "@id": website["@id"] },
+        })}
+      />
+      <SiteHeader current="/" cta={{ label: "Get the weekly email", href: "#newsletter" }} />
+      <main id="main">
+        <Page />
       </main>
-      <Footer />
+      <SiteFooter />
     </>
   );
 }

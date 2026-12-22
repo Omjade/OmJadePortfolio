@@ -1,144 +1,38 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Inter } from "next/font/google";
+import { Inter, Inter_Tight, JetBrains_Mono, Instrument_Serif } from "next/font/google";
+import { site } from "@/lib/site";
+import Analytics from "@/components/Analytics";
 import "./globals.css";
 
-const ibmPlexMono = IBM_Plex_Mono({
-  variable: "--font-ibm-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-});
-
-const siteUrl = "https://omjade.vercel.app";
-const title = "Om Jade | Generative AI Engineer";
-const description =
-  "Om Jade is a Generative AI Engineer building production-grade LLM applications, agentic workflows, RAG systems, and intelligent automation. Skilled in Machine Learning, Data Science & Analytics, and Data Engineering.";
+// Variable fonts: one file per family covers every weight the designs use.
+const sans = Inter({ variable: "--f-sans", subsets: ["latin"], display: "swap" });
+const tight = Inter_Tight({ variable: "--f-tight", subsets: ["latin"], display: "swap" });
+const mono = JetBrains_Mono({ variable: "--f-mono", subsets: ["latin"], display: "swap", preload: false });
+const serif = Instrument_Serif({ variable: "--f-serif", subsets: ["latin"], weight: "400", style: ["normal", "italic"], display: "swap", preload: false });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title,
-  description,
-  applicationName: "Om Jade Portfolio",
-  authors: [{ name: "Om Vinayak Jade", url: siteUrl }],
-  creator: "Om Vinayak Jade",
-  keywords: [
-    "Om Jade",
-    "Om Vinayak Jade",
-    "Generative AI Engineer",
-    "AI Engineer",
-    "Machine Learning Engineer",
-    "Agentic AI",
-    "LLM",
-    "RAG",
-    "LangChain",
-    "LangGraph",
-    "Data Science",
-    "Data Engineering",
-    "MLOps",
-    "Nashik",
-    "Portfolio",
-  ],
-  alternates: { canonical: siteUrl },
-  openGraph: {
-    type: "website",
-    url: siteUrl,
-    siteName: "Om Jade — Portfolio",
-    title,
-    description,
-    images: [
-      {
-        url: "/om-jade.jpg",
-        width: 1200,
-        height: 1200,
-        alt: "Om Jade, Generative AI Engineer",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    creator: "@omjade2854",
-    images: ["/om-jade.jpg"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large" },
-  },
-  category: "technology",
+  metadataBase: new URL(site.url),
+  title: { default: "Om Jade: Agentic AI Engineer, AI Creator and Educator", template: "%s" },
+  applicationName: "Om Jade",
+  authors: [{ name: site.name, url: site.productionUrl }],
+  creator: site.name,
+  formatDetection: { telephone: false },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0a0c10",
+  themeColor: "#FFFFFF",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: "Om Vinayak Jade",
-    alternateName: "Om Jade",
-    url: siteUrl,
-    image: `${siteUrl}/om-jade.jpg`,
-    jobTitle: "Generative AI Engineer",
-    description,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Nashik",
-      addressCountry: "IN",
-    },
-    alumniOf: {
-      "@type": "CollegeOrUniversity",
-      name: "K.K. Wagh Institute of Engineering Education and Research, Nashik",
-    },
-    knowsAbout: [
-      "Generative AI",
-      "Agentic AI",
-      "Machine Learning",
-      "Data Science & Analytics",
-      "Data Engineering",
-      "LLM",
-      "RAG",
-      "MLOps",
-    ],
-    sameAs: [
-      "https://github.com/Omjade",
-      "https://www.linkedin.com/in/om-jade/",
-      "https://x.com/omjade2854",
-      "https://www.youtube.com/@OmJade2854",
-      "https://www.instagram.com/omjade_2854",
-    ],
-  };
-
-  const themeInit = `(function(){try{var t=localStorage.getItem('om-theme');if(t==='light'){document.documentElement.setAttribute('data-theme','light');}}catch(e){}})();`;
-
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${ibmPlexMono.variable} ${inter.variable} h-full antialiased`}
-    >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInit }} />
-      </head>
-      <body className="min-h-full flex flex-col">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+    <html lang="en" className={`${sans.variable} ${tight.variable} ${mono.variable} ${serif.variable}`}>
+      <body>
+        <a className="skip-link" href="#main">Skip to content</a>
         {children}
+        <Analytics />
       </body>
     </html>
   );

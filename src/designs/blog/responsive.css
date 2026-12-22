@@ -1,0 +1,32 @@
+/* Blog home, hub, category and search: list styles and the tablet/phone layer (design 23 is desktop only). */
+.pg-blog .search { text-decoration: none; color: #0E0E0E; }
+.pg-blog .search-form input { flex: 1; min-width: 0; border: 0; background: transparent; font: 600 18px var(--f-tight); color: #0E0E0E; min-height: 40px; }
+.pg-blog .search-form input:focus-visible { outline: none; }
+.pg-blog .search-form:focus-within { box-shadow: 8px 8px 0 #C8F542, 0 0 0 3px #0E0E0E; }
+.pg-blog .search-form button { border: 0; cursor: pointer; }
+.pg-blog .bh-list { grid-template-columns: minmax(0, 1fr); padding-bottom: 8px; }
+.pg-blog .bh-list .bh-l { max-width: 760px; }
+.pg-blog .crumbs, .pg-blog .crumbs a { color: #55575C; font-size: 12px; }
+.pg-blog .sec-list { padding-top: 40px; }
+.pg-blog .path li b a { color: inherit; }
+@media (max-width: 1000px) {
+  .pg-blog .bh { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 40px; }
+  .pg-blog .pgrid, .pg-blog .hubs { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .pg-blog .sh { grid-template-columns: minmax(0, 1fr) !important; margin-bottom: 36px !important; }
+  .pg-blog .st2 { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .pg-blog .ag-h { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 640px) {
+  .pg-blog .wrap { padding-left: 20px; padding-right: 20px; }
+  .pg-blog .bh h1 { font-size: clamp(40px, 11vw, 52px); }
+  .pg-blog .sec { padding: 72px 0; }
+  .pg-blog .sec h2 { font-size: clamp(30px, 8.5vw, 40px); }
+  .pg-blog .pgrid, .pg-blog .hubs { grid-template-columns: minmax(0, 1fr) !important; }
+  .pg-blog .catbar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding-left: 20px; padding-right: 20px; }
+  .pg-blog .catbar a { flex: none; }
+  .pg-blog .search.sm { box-shadow: 5px 5px 0 #C8F542; }
+  .pg-blog .typer { font-size: 15px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-blog .typer span:first-child { opacity: 1 !important; }
+}

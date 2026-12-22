@@ -1,0 +1,11 @@
+import Wrap2 from "./Wrap2";
+
+export default function Section() {
+  return (
+    <section style={{ background: "#F7F7F4", padding: "104px 0" }}>
+      {" "}
+      <Wrap2 />
+      {" "}
+    </section>
+  );
+}

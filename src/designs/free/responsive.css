@@ -1,0 +1,29 @@
+/* Free library: tablet and phone layer (design 21 is desktop only). */
+.pg-free .brief-form .bf-in { flex: 1; min-width: 0; min-height: 46px; border: 0; padding: 0 0 0 18px; font: 16px var(--f-sans); background: transparent; color: #0E0E0E; }
+.pg-free .brief-form .bf-in:focus-visible { outline: none; }
+.pg-free .brief-form:focus-within { box-shadow: 0 0 0 3px #C8F542; }
+.pg-free .pg-post { background: transparent; }
+
+@media (max-width: 1000px) {
+  .pg-free .fh { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-top: 48px; padding-bottom: 64px; }
+  .pg-free .sh { grid-template-columns: minmax(0, 1fr); margin-bottom: 36px; }
+  .pg-free .roads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pg-free .terms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pg-free .c7 { grid-template-columns: minmax(0, 1fr); }
+  .pg-free .c7-path { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pg-free .cta-band { grid-template-columns: minmax(0, 1fr); padding: 48px; border-radius: 32px; }
+  .pg-free .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 640px) {
+  .pg-free .wrap { padding-left: 20px; padding-right: 20px; }
+  .pg-free .fh h1 { font-size: clamp(40px, 11.5vw, 54px) !important; line-height: 1 !important; }
+  .pg-free .sec { padding-top: 64px; padding-bottom: 64px; }
+  .pg-free .sec h2 { font-size: clamp(30px, 8.5vw, 40px); }
+  .pg-free .roads, .pg-free .terms, .pg-free .pgrid { grid-template-columns: minmax(0, 1fr) !important; }
+  .pg-free .c7-path { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pg-free .cta-band { padding: 32px 22px; }
+  .pg-free .res-r { grid-template-columns: auto 1fr; }
+  .pg-free .res-r > :last-child { grid-column: 1 / -1; }
+  .pg-free .brief-form { flex-direction: column; border-radius: 22px; }
+  .pg-free .brief-form .btn { width: 100%; justify-content: center; }
+}

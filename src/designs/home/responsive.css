@@ -1,0 +1,16 @@
+/* Tablet and phone layer for the home design. Loaded after home.css. */
+.pg-home .hero-h { font-size: clamp(56px, 8.4vw, 108px) !important; }
+.pg-home .big-h { font-size: clamp(36px, 5.6vw, 72px) !important; }
+
+@media (max-width: 900px) {
+  .pg-home .pn { gap: 18px; }
+  .pg-home .pn .verb { margin-top: 6px; }
+}
+@media (max-width: 700px) {
+  .pg-home .hero-h { font-size: clamp(52px, 15vw, 64px) !important; }
+  .pg-home .big-h { font-size: clamp(34px, 9.4vw, 42px) !important; line-height: 1 !important; }
+  .pg-home .roles { font-size: clamp(24px, 7vw, 30px); }
+  .pg-home .pn .verb { font-size: 46px; }
+  /* the views sticker stays, kept inside the screen */
+  .pg-home .hero-pic .stk.views { display: flex !important; left: auto !important; right: 0; bottom: 0; max-width: calc(100% - 12px); }
+}

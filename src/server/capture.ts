@@ -1,0 +1,147 @@
+import "server-only";
+import { createHash } from "node:crypto";
+import { sql } from "drizzle-orm";
+import { getDb, schema } from "./db/client";
+import { enqueue } from "./outbox";
+import { consentText, type ContactInput, type SubscribeInput } from "@/lib/forms";
+import { site } from "@/lib/site";
+
+const { people, subscriptions, messages, events, consents, sales, bookings, members } = schema;
+
+const topicLabel: Record<string, string> = {
+  brand: "Brand partnership",
+  "ai-project": "AI project",
+  speaking: "Speaking or podcast",
+  collab: "Collaboration",
+  help: "Community or store help",
+  other: "Just saying hi",
+};
+
+const listWelcome: Record<string, string> = {
+  weekly: "You're in. Check your inbox for the free AI starter kit.",
+  "daily-brief": "You're in. The next daily brief lands in your inbox.",
+  "course-7-days": "You're in. Lesson 1 of AI in 7 Days is on its way.",
+  "store-drops": "Done. You'll get one email when something new is released.",
+  links: "You're in. Check your inbox for the free resources.",
+};
+
+// Saves a signup first, then queues delivery to Kit. Same email twice = same person, new interest added.
+export async function captureSignup(input: SubscribeInput) {
+  const db = await getDb();
+  const queued: string[] = [];
+  await db.transaction(async (tx) => {
+    const [person] = await tx
+      .insert(people)
+      .values({ email: input.email, name: input.name || null, firstSource: input.source, firstPage: input.page })
+      .onConflictDoUpdate({ target: people.email, set: { updatedAt: sql`now()`, name: sql`coalesce(${people.name}, excluded.name)` } })
+      .returning({ id: people.id });
+    await tx
+      .insert(subscriptions)
+      .values({ personId: person.id, list: input.list, status: "active", source: input.source, page: input.page })
+      .onConflictDoUpdate({ target: [subscriptions.personId, subscriptions.list], set: { status: "active", updatedAt: sql`now()` } });
+    await tx.insert(events).values({ personId: person.id, kind: "signup", detail: input.list, source: input.source, page: input.page, utm: input.utm ?? null });
+    await tx.insert(consents).values({ personId: person.id, kind: input.list, text: consentText[input.list], page: input.page });
+    const id = await enqueue(tx, "kit.subscribe", { email: input.email, name: input.name, list: input.list, source: input.source });
+    if (id) queued.push(id);
+  });
+  return { message: listWelcome[input.list] ?? "You're in.", queued };
+}
+
+// Saves a contact message first, then queues an alert to Om and a confirmation to the sender.
+// The same message sent twice within 10 minutes is stored once.
+export async function captureContact(input: ContactInput) {
+  const db = await getDb();
+  const window = Math.floor(Date.now() / 600_000);
+  const dedupeKey = createHash("sha256").update(`${input.email}|${input.topic}|${input.message}|${window}`).digest("hex");
+  const queued: string[] = [];
+  let duplicate = false;
+  await db.transaction(async (tx) => {
+    const [person] = await tx
+      .insert(people)
+      .values({ email: input.email, name: input.name, firstSource: input.source, firstPage: input.page })
+      .onConflictDoUpdate({ target: people.email, set: { updatedAt: sql`now()`, name: sql`coalesce(${people.name}, excluded.name)` } })
+      .returning({ id: people.id });
+    const inserted = await tx
+      .insert(messages)
+      .values({ personId: person.id, topic: input.topic, body: input.message, org: input.org || null, link: input.link || null, page: input.page, source: input.source, dedupeKey })
+      .onConflictDoNothing({ target: messages.dedupeKey })
+      .returning({ id: messages.id });
+    if (!inserted.length) {
+      duplicate = true;
+      return;
+    }
+    await tx.insert(events).values({ personId: person.id, kind: "contact", detail: input.topic, source: input.source, page: input.page, utm: input.utm ?? null });
+    await tx.insert(consents).values({ personId: person.id, kind: "contact", text: consentText.contact, page: input.page });
+    const label = topicLabel[input.topic] ?? input.topic;
+    const a = await enqueue(tx, "mail.notify", {
+      subject: `New message: ${label} from ${input.name}`,
+      text: `${input.name} <${input.email}>\nTopic: ${label}${input.org ? `\nCompany or channel: ${input.org}` : ""}${input.link ? `\nLink: ${input.link}` : ""}\nPage: ${input.page}\n\n${input.message}\n\nReply directly to this email. Mark it replied in ${site.productionUrl}/admin/messages.`,
+      replyTo: input.email,
+    }, `notify-${dedupeKey}`);
+    const b = await enqueue(tx, "mail.confirm", {
+      to: input.email,
+      subject: "Got your message",
+      text: `Hi ${input.name},\n\nThanks for writing. I read every message myself and reply within two working days.\n\nYour message:\n${input.message}\n\nOm Jade\n${site.productionUrl}`,
+    }, `confirm-${dedupeKey}`);
+    for (const id of [a, b]) if (id) queued.push(id);
+  });
+  return { message: "Thanks. Your message is in, and I'll reply within two working days.", queued, duplicate };
+}
+
+type Tx = Parameters<Parameters<Awaited<ReturnType<typeof getDb>>["transaction"]>[0]>[0];
+async function upsertPerson(tx: Tx, email: string, name: string | null, source: string) {
+  const [p] = await tx
+    .insert(people)
+    .values({ email, name, firstSource: source })
+    .onConflictDoUpdate({ target: people.email, set: { updatedAt: sql`now()`, name: sql`coalesce(${people.name}, excluded.name)` } })
+    .returning({ id: people.id });
+  return p.id;
+}
+
+// Gumroad sale or refund. The same sale sent twice is stored once.
+export async function captureSale(s: { id: string; email: string; name: string | null; product: string; cents: number; currency: string; status: string; raw: unknown }) {
+  const db = await getDb();
+  await db.transaction(async (tx) => {
+    const personId = await upsertPerson(tx, s.email, s.name, "gumroad");
+    const existing = await tx.select({ id: sales.id }).from(sales).where(sql`${sales.externalId} = ${s.id}`);
+    await tx
+      .insert(sales)
+      .values({ personId, externalId: s.id, product: s.product, amountCents: s.cents, currency: s.currency, status: s.status, raw: s.raw })
+      .onConflictDoUpdate({ target: sales.externalId, set: { status: s.status, raw: s.raw } });
+    if (!existing.length || s.status !== "paid") await tx.insert(events).values({ personId, kind: s.status === "paid" ? "sale" : s.status, detail: s.product, source: "gumroad" });
+  });
+}
+
+// Cal.com booking: created, moved or cancelled.
+export async function captureBooking(b: { id: string; email: string; name: string | null; type: string | null; startsAt: Date | null; status: string; raw: unknown }) {
+  const db = await getDb();
+  await db.transaction(async (tx) => {
+    const personId = await upsertPerson(tx, b.email, b.name, "labs-audit");
+    await tx
+      .insert(bookings)
+      .values({ personId, externalId: b.id, eventType: b.type, startsAt: b.startsAt, status: b.status, raw: b.raw })
+      .onConflictDoUpdate({ target: bookings.externalId, set: { status: b.status, startsAt: b.startsAt, raw: b.raw } });
+    await tx.insert(events).values({ personId, kind: "booking", detail: b.status, source: "calcom" });
+  });
+}
+
+// Skool member list, imported by Om from a CSV export.
+export async function importMembers(rows: { email: string; name: string | null; plan: string | null; joinedAt: Date | null }[]) {
+  const db = await getDb();
+  let added = 0;
+  for (const r of rows) {
+    await db.transaction(async (tx) => {
+      const personId = await upsertPerson(tx, r.email, r.name, "skool");
+      const [m] = await tx
+        .insert(members)
+        .values({ personId, plan: r.plan, joinedAt: r.joinedAt })
+        .onConflictDoUpdate({ target: members.personId, set: { plan: r.plan, status: "active", importedAt: sql`now()` } })
+        .returning({ isNew: sql<boolean>`(xmax = 0)` });
+      if (m?.isNew) {
+        added++;
+        await tx.insert(events).values({ personId, kind: "member", detail: r.plan, source: "skool" });
+      }
+    });
+  }
+  return added;
+}

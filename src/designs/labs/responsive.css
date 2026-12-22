@@ -1,0 +1,9 @@
+/* Labs home: extra phone fixes on top of the design's own media rules. */
+@media (max-width: 1000px) { .pg-labs .hero-h { font-size: clamp(44px, 9vw, 84px) !important; } }
+@media (max-width: 700px) {
+  .pg-labs .hero-h { font-size: clamp(40px, 12vw, 52px) !important; }
+  .pg-labs .pipe-wrap, .pg-labs .ind-grid, .pg-labs .trust { grid-template-columns: minmax(0, 1fr); }
+  .pg-labs .lib-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+  .pg-labs .lib-tabs label { flex: none; }
+  .pg-labs .field { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

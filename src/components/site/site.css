@@ -1,0 +1,66 @@
+/* Shared header and footer for omjade.com pages (from design 01-home). */
+.oj-wrap { max-width: 1240px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; }
+.oj-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 22px; border-radius: 999px; font: 600 15px var(--f-sans); border: 0; cursor: pointer; text-decoration: none; background: #0E0E0E; color: #FFFFFF; transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease; }
+.oj-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(14,14,14,.22); color: #FFFFFF; }
+.oj-btn .ar { display: inline-block; transition: transform .3s ease; }
+.oj-btn:hover .ar { transform: translateX(4px); }
+.oj-logo { display: flex; align-items: center; color: #0E0E0E; text-decoration: none; font: 800 26px/1 var(--f-tight); letter-spacing: -.05em; }
+.oj-logo i { color: #C8F542; font-style: normal; }
+
+.oj-header { position: relative; z-index: 40; animation: oj-rise .9s cubic-bezier(.2,.8,.2,1) both; }
+.oj-header .oj-wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 88px; }
+.oj-nav { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px; font-weight: 500; }
+.oj-nav a { color: #0E0E0E; text-decoration: none; transition: color .25s ease; position: relative; }
+.oj-nav a:hover, .oj-nav a[aria-current="page"] { color: #55575C; }
+.oj-nav a[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: #C8F542; border-radius: 2px; }
+.oj-menu-btn { display: none; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #0E0E0E; background: #FFFFFF; font: 600 15px var(--f-sans); color: #0E0E0E; cursor: pointer; }
+.oj-menu-btn span { display: grid; gap: 4px; }
+.oj-menu-btn span i { display: block; width: 16px; height: 2px; background: currentColor; border-radius: 2px; }
+
+.oj-menu { inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; padding: 24px 20px 32px; background: #FFFFFF; color: #0E0E0E; box-sizing: border-box; flex-direction: column; gap: 28px; }
+.oj-menu:popover-open { display: flex; animation: oj-menu-in .35s cubic-bezier(.2,.8,.2,1) both; }
+.oj-menu-top { display: flex; align-items: center; justify-content: space-between; min-height: 48px; }
+.oj-menu-close { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #0E0E0E; background: #FFFFFF; font: 600 15px var(--f-sans); cursor: pointer; color: #0E0E0E; }
+.oj-menu nav { display: flex; flex-direction: column; }
+.oj-menu nav a { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-top: 1px solid #E6E6E3; font: 800 30px/1.1 var(--f-tight); letter-spacing: -.03em; color: #0E0E0E; text-decoration: none; }
+.oj-menu nav a:last-child { border-bottom: 1px solid #E6E6E3; }
+.oj-menu nav a span { font: 500 20px var(--f-sans); color: #55575C; }
+.oj-menu .oj-btn { min-height: 52px; width: 100%; }
+
+.oj-footer { background: #0E0E0E; color: #F4F4F1; padding: 80px 0 36px; }
+.oj-footer .oj-wrap { display: flex; flex-direction: column; gap: 56px; }
+.oj-foot-cols { display: flex; flex-wrap: wrap; gap: 40px 64px; }
+.oj-foot-brand { flex: 1 1 300px; display: flex; flex-direction: column; gap: 18px; }
+.oj-foot-brand .oj-logo { color: #F4F4F1; }
+.oj-foot-brand p { margin: 0; font-size: 15px; line-height: 1.6; color: #A3A6AD; max-width: 320px; }
+.oj-social { display: flex; flex-wrap: wrap; gap: 10px; }
+.oj-sq { width: 44px; height: 44px; border-radius: 999px; display: flex; align-items: center; justify-content: center; border: 1px solid #3A3B3F; flex: none; transition: background-color .3s ease, transform .3s ease; }
+.oj-sq:hover { background: #C8F542; transform: translateY(-3px); }
+.oj-sq:hover svg { stroke: #0E0E0E; }
+.oj-fl { display: flex; flex-direction: column; gap: 12px; font-size: 15px; min-width: 140px; }
+.oj-fl .mono { font: 500 12px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: #8A8C92; }
+.oj-fl a { color: #C9CAC4; text-decoration: none; transition: color .25s ease; }
+.oj-fl a:hover { color: #C8F542; }
+.oj-wordmark { font: 800 clamp(72px, 15vw, 196px)/.8 var(--f-tight); letter-spacing: -.055em; color: #F4F4F1; margin: 0; }
+.oj-wordmark span { color: #C8F542; display: inline-block; animation: oj-hop 2.4s cubic-bezier(.3,0,.3,1) infinite; }
+.oj-foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 13px; color: #8A8C92; border-top: 1px solid #2A2B2E; padding-top: 24px; }
+.oj-foot-bottom nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.oj-foot-bottom a { color: #8A8C92; text-decoration: none; }
+.oj-foot-bottom a:hover { color: #C8F542; }
+
+@keyframes oj-rise { from { opacity:.01; transform: translateY(28px); } }
+@keyframes oj-hop { 0%, 70%, 100% { transform: translateY(0); } 80% { transform: translateY(-18px); } }
+@keyframes oj-menu-in { from { opacity: 0; transform: translateY(-12px); } }
+
+@media (max-width: 1100px) {
+  .oj-header .oj-nav, .oj-header .oj-cta { display: none; }
+  .oj-menu-btn { display: inline-flex; }
+  .oj-header .oj-wrap { min-height: 72px; }
+}
+@media (max-width: 700px) {
+  .oj-wrap { padding: 0 20px; }
+  .oj-footer { padding: 64px 0 32px; }
+  .oj-footer .oj-wrap { gap: 44px; }
+  .oj-foot-cols { gap: 32px 40px; }
+  .oj-fl { min-width: calc(50% - 20px); }
+}

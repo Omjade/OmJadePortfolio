@@ -1,0 +1,28 @@
+/* generated from 03-contact.html */
+
+.pg-contact{margin:0;background:#FFFFFF}
+.pg-contact a{color:#0E0E0E;text-decoration:none;transition:color .25s ease}.pg-contact a:hover{color:#55575C}
+.pg-contact .wrap{max-width:1240px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+.pg-contact .mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#55575C}
+.pg-contact .disp{font-family:var(--f-tight);font-weight:800;letter-spacing:-.035em;margin:0}
+.pg-contact .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 28px;border-radius:999px;font-weight:600;font-size:16px;box-sizing:border-box;border:0;cursor:pointer;font-family:var(--f-sans);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease}
+.pg-contact .btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(14,14,14,.22)}
+.pg-contact .topic{position:relative;display:block;cursor:pointer}
+.pg-contact .topic input{position:absolute;opacity:0;width:1px;height:1px}
+.pg-contact .topic span{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:18px;border:1.5px solid #E6E6E3;background:#FFFFFF;transition:border-color .25s ease,background-color .25s ease,transform .3s ease;min-height:44px;box-sizing:border-box}
+.pg-contact .topic:hover span{border-color:#0E0E0E;transform:translateY(-2px)}
+.pg-contact .topic input:checked + span{background:#C8F542;border-color:#0E0E0E}
+.pg-contact .topic input:focus-visible + span{outline:3px solid #0E0E0E;outline-offset:2px}
+.pg-contact .topic b{font-size:16px}.pg-contact .topic small{font-size:13px;line-height:1.45;color:#3A3B3F}
+.pg-contact .field{display:flex;flex-direction:column;gap:8px}
+.pg-contact .field label{font-size:14px;font-weight:600}
+.pg-contact .field input,.pg-contact .field textarea,.pg-contact .field select{font:16px var(--f-sans);border:1.5px solid #D9D9D4;border-radius:14px;padding:14px 16px;background:#FFFFFF;box-sizing:border-box;width:100%;transition:border-color .25s ease}
+.pg-contact .field input:focus,.pg-contact .field textarea:focus{border-color:#0E0E0E;outline:none}
+.pg-contact .mail{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;border-top:1px solid #2A2B2E;color:#F4F4F1}
+.pg-contact .mail:hover{color:#C8F542}
+.pg-contact details{border-top:1px solid #E6E6E3;padding:18px 0}.pg-contact details summary{cursor:pointer;font-weight:600;font-size:16px}.pg-contact details p{margin:10px 0 0;font-size:15px;line-height:1.6;color:#3A3B3F}
+.pg-contact .fl{display:flex;flex-direction:column;gap:12px;font-size:15px}.pg-contact .fl a{color:#C9CAC4}.pg-contact .fl a:hover{color:#C8F542}
+.pg-contact .rise{animation:contact-rise .9s cubic-bezier(.2,.8,.2,1) both}.pg-contact .d1{animation-delay:.1s}.pg-contact .d2{animation-delay:.22s}
+@keyframes contact-rise{from{opacity:.01;transform:translateY(28px)}}
+@media (max-width:700px){.pg-contact .wrap{padding:0 20px}.pg-contact .big-h{font-size:52px !important}}
+@media (prefers-reduced-motion: reduce){.pg-contact *,.pg-contact *::before,.pg-contact *::after{animation:none !important;transition:none !important}}
