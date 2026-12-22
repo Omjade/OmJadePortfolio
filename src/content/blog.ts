@@ -25,6 +25,7 @@ const front = z.object({
   dek: z.string().refine((s) => { const n = s.trim().split(/\s+/).length; return n >= 25 && n <= 70; }, "dek must answer in 25 to 70 words"),
   takeaways: z.array(z.string()).min(3).max(5),
   hero: z.object({ src: z.string(), alt: z.string().min(5), caption: z.string().optional() }).optional(),
+  diagram: z.enum(["agent-loop"]).optional(), // built-in animated figure
   goal: z.enum(["email", "labs", "community", "product"]).optional(),
   emailList: z.enum(["course-7-days", "daily-brief", "weekly"]).default("course-7-days"),
   emailOffer: z.string().default("Get the free AI in 7 Days course"),

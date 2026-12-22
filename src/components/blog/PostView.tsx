@@ -1,11 +1,11 @@
 import Link from "next/link";
 import Pic from "@/components/Pic";
 import PostCard from "./PostCard";
+import AgentLoop from "./AgentLoop";
 import TocSpy from "./TocSpy";
 import { CommunityMini, CommunityOffer, EmailOffer, LabsOffer, ProductCard } from "./Offers";
 import { categories, hubs } from "@/content/taxonomy";
 import type { Post } from "@/content/blog";
-import { live } from "@/lib/sections";
 
 const fmt = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
@@ -58,6 +58,7 @@ export default function PostView({ post, relatedPosts }: { post: Post; relatedPo
             <span className="mono">Key takeaways</span>
             <ul>{post.takeaways.map((t) => <li key={t}>{t}</li>)}</ul>
           </div>
+          {post.diagram === "agent-loop" && <AgentLoop />}
           {post.hero && (
             <figure className="fig">
               <Pic src={post.hero.src} alt={post.hero.alt} preload sizes="(max-width: 760px) 100vw, 720px" />
@@ -122,7 +123,7 @@ export default function PostView({ post, relatedPosts }: { post: Post; relatedPo
             <div className="sh">
               <span className="k">Keep reading</span>
               <h2>Related posts</h2>
-              <p>More from the {hub.name} hub{live.blog ? "" : ""}.</p>
+              <p>More from the {hub.name} hub.</p>
             </div>
             <div className="pgrid">
               {relatedPosts.map((p) => <PostCard key={p.slug} post={p} />)}

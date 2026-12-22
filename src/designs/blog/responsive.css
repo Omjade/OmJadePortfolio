@@ -30,3 +30,6 @@
 @media (prefers-reduced-motion: reduce) {
   .pg-blog .typer span:first-child { opacity: 1 !important; }
 }
+.pg-blog .hub:nth-child(1) .hub-n, .pg-blog .hub:nth-child(1) .mono { color: #A3A6AD; }
+.pg-blog .hub-n { color: #6B6E75; }
+.pg-blog .hubs:has(> .hub:only-child) { grid-template-columns: minmax(0, 1fr) !important; }

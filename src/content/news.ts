@@ -32,6 +32,7 @@ const front = z.object({
   whatHappened: z.string().min(20),
   whyItMatters: z.string().min(20),
   tryThis: z.string().optional(),
+  brand: z.enum(["claude", "openai", "youtube", "x", "facebook", "instagram"]).optional(), // logo on the card
   company: z.string().optional(), // for the Big Tech tracker
   sources: z.array(z.object({ title: z.string(), url: z.string().url() })).min(2, "every story needs two sources"),
   related: z.string().optional(), // blog slug for the explainer link

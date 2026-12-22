@@ -15,6 +15,8 @@ Next.js 16 (App Router), React 19, TypeScript. Before changing framework code, r
 | `src/lib/site.ts` | The one settings record: address, email, social links, prices |
 | `src/lib/sections.ts` | Which sections are live. Links to a section show only when it is live |
 | `src/lib/forms.ts` | Form rules, used in the browser and on the server |
+| `src/content/`, `content/` | Blog and news loaders, Labs pages, videos; posts and stories as Markdown |
+| `src/components/labs/` | Jade AI Labs header, footer and page templates |
 | `src/server/` | Database, capture (save first), delivery queue, Kit, Resend, guards |
 | `scripts/` | Converter, screenshots and layout check, site crawl, browser journeys, migrations |
 
@@ -26,15 +28,18 @@ Next.js 16 (App Router), React 19, TypeScript. Before changing framework code, r
 4. Every form entry is saved to the database first, then delivered through the outbox.
 5. Never invent numbers, clients or reviews. No emoji and no em or en dashes in site copy. Prices in USD.
 6. Database changes only add things (`src/server/db/migrations.ts`); removals happen in a later release.
+7. One type scale and button height for every page live in `src/app/globals.css`. Text must pass WCAG AA contrast (`scripts/ui-audit.mjs`), and pages stay balanced left and right (`scripts/balance.mjs`).
+8. News needs two sources; blog posts and stories stay `draft` until Om approves them.
+9. When you add an environment key, form list or scheduled job, `tests/alignment.test.ts` checks that code, docs and settings still match.
 
 ## Commands
 
 ```bash
-npm run dev            # local site; data goes to the embedded database in .data/
+npm run dev            # http://localhost:3300; data goes to the embedded database in .data/
 npm run typecheck && npm run lint && npm test
 npm run check:site     # crawl: status, titles, descriptions, canonicals, links (site must be running)
 npm run check:e2e      # browser journeys: signup, contact, phone menu, no-JavaScript form, admin lock
-node scripts/shot.mjs http://localhost:3000/ out/home 390,820,1440 --full   # screenshots + layout check
+node scripts/shot.mjs http://localhost:3300/ out/home 390,820,1440 --full   # screenshots + layout check
 ```
 
 Local `/admin` sign-in: put `ADMIN_DEV_LOGIN=1` in `.env.local`. All keys are listed in `.env.example`.

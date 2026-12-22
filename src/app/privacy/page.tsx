@@ -27,7 +27,7 @@ export default function Privacy() {
         ] }, "We never sell your data or share it for other people's marketing."] },
         { h: "Who processes it for us", p: ["These services store or send data on our behalf:", { list: [
           "Vercel (website hosting)", "Neon (database)", "Kit (email list)", "Resend (form and notification emails)",
-          "Plausible (visit statistics without cookies or personal data)", "Sentry (error reports)", "Cloudflare Turnstile (spam check)",
+          "Plausible (visit statistics without cookies or personal data)", "Cloudflare Turnstile (spam check)",
           "Cal.com (bookings)", "Gumroad (digital product sales)", "Skool (community membership)",
         ] }, "Some of these are outside India, the EU or the UK. They are used under their standard data protection terms."] },
         { h: "Cookies", p: ["The public site uses no tracking or advertising cookies, so there is no cookie banner. Visit statistics come from Plausible, which does not use cookies. The only cookie is a sign-in cookie for the site owner's private dashboard. Services you visit from the site, such as Gumroad or Skool, have their own policies."] },

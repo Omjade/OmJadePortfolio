@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# omjade.com
 
-## Getting Started
+The website of Om Jade: portfolio, community, store, Jade AI Labs, blog and AI news.
+Next.js 16, React 19, TypeScript, Postgres (Neon). Hosted on Vercel.
 
-First, run the development server:
+## Run it
+
+Needs Node 24 or newer.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3300
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+No accounts are needed locally. Data goes to an embedded database in `.data/`, and emails are marked "skipped".
+For the dashboard, put `ADMIN_DEV_LOGIN=1` in `.env.local`, then open http://localhost:3300/admin.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## How it fits together
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```text
+Form on a page -> /api/subscribe or /api/contact -> database -> outbox -> Kit (list) and Resend (email)
+Gumroad, Cal.com and Kit webhooks ---------------> database
+Skool members (CSV import) ----------------------> database -> /admin
+```
 
-## Learn More
+Every entry is saved first and delivered after, with retries. The browser and the server share the same rules (`src/lib/rules.ts`).
 
-To learn more about Next.js, take a look at the following resources:
+| Endpoint | Job |
+| --- | --- |
+| `/api/subscribe`, `/api/contact` | Check, save, queue emails |
+| `/api/webhooks/gumroad`, `/calcom`, `/kit` | Sales, bookings, unsubscribes |
+| `/api/jobs/outbox` | Retry deliveries, every 5 minutes |
+| `/api/jobs/summary`, `/api/jobs/prices` | Daily email to Om, daily price check |
+| `/api/health` | Uptime check |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Publish content
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| What | Where |
+| --- | --- |
+| Blog post | `content/blog/<address>.md` |
+| News story | `content/news/<address>.md`, with at least two sources |
+| Labs pages | `src/content/labs.ts` |
+| Prices, links, products | `src/lib/site.ts` |
+| Home videos | `src/content/videos.ts` |
 
-## Deploy on Vercel
+`status: draft` shows only on your computer. Change it to `published` to go live.
+Blog, News and Free appear on the live site when switched on in `src/lib/sections.ts`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Check before you push
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run typecheck && npm run lint && npm test && npx next build
+npm run check:site     # links, titles, descriptions (site must be running)
+npm run check:e2e      # signup, contact, menu, admin lock
+```
+
+All environment keys are explained in `.env.example`. Never commit real values.

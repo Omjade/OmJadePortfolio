@@ -1,8 +1,8 @@
 // Crawls the site from the homepage and checks every internal page:
 // status, title/description length, canonical, share image, one <h1>, valid JSON-LD,
 // duplicate titles/descriptions, broken internal links, and links to pages that are not live.
-// Usage: node scripts/check-site.mjs [baseUrl=http://localhost:3100]
-const base = (process.argv[2] || "http://localhost:3100").replace(/\/$/, "");
+// Usage: node scripts/check-site.mjs [baseUrl=http://localhost:3300]
+const base = (process.argv[2] || "http://localhost:3300").replace(/\/$/, "");
 const start = ["/", "/links", "/thanks", "/this-page-does-not-exist", "/robots.txt", "/sitemap.xml", "/llms.txt", "/manifest.webmanifest"];
 const seen = new Map(); // path -> result
 const queue = [...start];

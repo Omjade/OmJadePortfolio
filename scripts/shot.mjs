@@ -28,7 +28,7 @@ try {
     page.on("response", (r) => r.status() >= 400 && problems.push(`[${w}] ${r.status()} ${r.url()}`));
     await page.goto(url, { waitUntil: "networkidle", timeout: 45000 });
     // draw every section, also those the browser would skip off screen
-    await page.addStyleTag({ content: "*{content-visibility:visible!important}" });
+    await page.addStyleTag({ content: "section{content-visibility:visible!important}" });
     await page.waitForTimeout(700);
     // trigger scroll-driven reveals, then return to top
     await page.evaluate(async () => {

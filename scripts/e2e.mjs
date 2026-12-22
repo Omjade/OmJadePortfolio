@@ -1,7 +1,7 @@
-// Browser journeys on a running site. Usage: node scripts/e2e.mjs [baseUrl=http://localhost:3100]
+// Browser journeys on a running site. Usage: node scripts/e2e.mjs [baseUrl=http://localhost:3300]
 import { chromium } from "playwright-core";
 
-const base = (process.argv[2] || "http://localhost:3100").replace(/\/$/, "");
+const base = (process.argv[2] || "http://localhost:3300").replace(/\/$/, "");
 const results = [];
 const ok = (name, pass, detail = "") => results.push(`${pass ? "PASS" : "FAIL"} ${name}${detail ? `: ${detail}` : ""}`);
 const stamp = Date.now();

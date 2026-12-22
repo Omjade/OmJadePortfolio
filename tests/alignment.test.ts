@@ -1,0 +1,32 @@
+import { describe, expect, it } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import { contactTopics, lists } from "@/lib/rules";
+
+const read = (p: string) => fs.readFileSync(p, "utf8");
+const walk = (d: string): string[] => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : /\.(ts|tsx)$/.test(e.name) ? [path.join(d, e.name)] : []));
+const code = walk("src").map(read).join("\n");
+const all = (text: string, re: RegExp) => [...new Set([...text.matchAll(re)].map((m) => m[1]))];
+
+describe("frontend, backend and docs match", () => {
+  const documented = all(read(".env.example"), /^#? ?([A-Z][A-Z0-9_]+)=/gm);
+  it("documents every environment key the code reads", () => {
+    const platform = ["NODE_ENV", "VERCEL", "VERCEL_ENV", "VERCEL_PROJECT_PRODUCTION_URL"];
+    expect(all(code, /process\.env\.([A-Z0-9_]+)/g).filter((k) => !platform.includes(k) && !documented.includes(k))).toEqual([]);
+  });
+  it("documents every key the live build requires", () => {
+    expect(all(read("scripts/check-env.ts"), /"([A-Z][A-Z0-9_]{5,})"/g).filter((k) => !documented.includes(k))).toEqual([]);
+  });
+  it("only signs people up to lists the server knows, and each has a tag example", () => {
+    for (const l of all(code, /<SubscribeForm[^>]*list="([^"]+)"/g)) expect(lists).toContain(l);
+    for (const l of lists) expect(read(".env.example")).toContain(`"${l}"`);
+  });
+  it("only links to contact topics the server accepts", () => {
+    for (const t of all(code, /contact\?topic=([a-z-]+)/g)) expect(contactTopics).toContain(t);
+    expect(all(read("src/designs/contact/Rise.tsx"), /name="topic" defaultValue="([^"]+)"/g).sort()).toEqual([...contactTopics].sort());
+  });
+  it("has a route for every scheduled job and form", () => {
+    for (const c of JSON.parse(read("vercel.json")).crons) expect(fs.existsSync(`src/app${c.path}/route.ts`), c.path).toBe(true);
+    for (const a of all(code, /action="(\/api\/[a-z/]+)"/g)) expect(fs.existsSync(`src/app${a}/route.ts`), a).toBe(true);
+  });
+});

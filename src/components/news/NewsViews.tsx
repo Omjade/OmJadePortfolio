@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Pic from "@/components/Pic";
+import DeskArt from "./DeskArt";
 import SubscribeForm from "@/components/forms/SubscribeForm";
 import { briefFor, days, desks, storiesInDesk, type DeskKey, type Story } from "@/content/news";
 import { getPost } from "@/content/blog";
@@ -24,7 +25,7 @@ function Sources({ s, related = true }: { s: Story; related?: boolean }) {
 export function StoryCard({ s, big }: { s: Story; big?: boolean }) {
   return (
     <article className={`ns${big ? " big" : ""}`}>
-      <div className="ns-v"><span className="ns-d">{desks[s.desk].tag}</span></div>
+      <div className="ns-v"><DeskArt s={s} /><span className="ns-d">{desks[s.desk].tag}</span></div>
       <h3><Link href={storyHref(s)}>{s.headline}</Link></h3>
       <p>{s.whyItMatters}</p>
       <Sources s={s} />
@@ -110,7 +111,7 @@ export function NewsHub() {
             <div className="nb-main">
               <article className="top-s">
                 <div className="ts-img">
-                  {top.image ? <Pic src={top.image.src} alt={top.image.alt} preload sizes="(max-width: 900px) 100vw, 760px" /> : <div className="ts-grid" />}
+                  {top.image ? <Pic src={top.image.src} alt={top.image.alt} preload sizes="(max-width: 900px) 100vw, 760px" /> : <><div className="ts-grid" /><span className="ts-logo"><DeskArt s={top} size={104} /></span></>}
                   <span className="ts-tag">Top story · {desks[top.desk].tag}</span>
                   {top.image && <span className="ts-cap">{top.image.credit}</span>}
                 </div>
@@ -210,7 +211,7 @@ export function StoryView({ s, more }: { s: Story; more: Story[] }) {
         <nav className="mono crumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link> / <Link href="/news">AI News</Link> / <Link href={`/news/${s.desk}`}>{desks[s.desk].name}</Link>
         </nav>
-        <span className="ns-d">{desks[s.desk].tag}{s.sample ? " · Sample" : ""}</span>
+        <span className="ns-d">{desks[s.desk].tag}{s.sample ? " · Sample" : s.status === "draft" ? " · Draft" : ""}</span>
         <h1>{s.headline}</h1>
         <p className="ts-d">{s.summary}</p>
         <p className="ns-m">
