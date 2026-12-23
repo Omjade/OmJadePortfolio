@@ -91,3 +91,6 @@
 .pg-news .desk { padding-top: clamp(40px, 3.6vw, 64px); padding-bottom: clamp(40px, 3.6vw, 64px); }
 .pg-news .dg3:has(> .ns:nth-child(2):last-child) .ns-v { aspect-ratio: 5 / 2; }
 .pg-news .desk-h p { max-width: none; }
+
+@media (max-width: 1000px) { .pg-news .desk-r .t-go { padding-left: 0 !important; margin-left: 0 !important; } }
+@media (max-width: 700px) { .pg-news .dg3 .ns-v, .pg-news .dg3 > .ns:only-child .ns-v { width: 100%; height: auto !important; min-height: 0 !important; aspect-ratio: 16 / 9; box-sizing: border-box; } }

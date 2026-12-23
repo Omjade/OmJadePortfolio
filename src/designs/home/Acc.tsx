@@ -1,12 +1,30 @@
+"use client";
+
+import { useState, type MouseEvent } from "react";
 import { live } from "@/lib/sections";
 import Link from "next/link";
 import { ChatArt, CoversArt, LessonArt, PackArt, PanelTop, ReadArt } from "./PanelArt";
 
+// On phones and touch screens a tap opens a closed panel; a tap on the open one follows its link.
+// With a mouse the panels open on hover (home.css), and every click follows the link.
 export default function Acc() {
+  const [open, setOpen] = useState(0);
+  const panel = (i: number) => ({
+    className: `pn${open === i ? " on" : ""}`,
+    onClick: (e: MouseEvent<HTMLAnchorElement>) => {
+      if (open === i || !matchMedia("(max-width: 900px), (hover: none)").matches) return;
+      e.preventDefault();
+      setOpen(i);
+      const el = e.currentTarget;
+      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // the panel above has just closed, so bring this one back under the finger
+      setTimeout(() => { if (el.getBoundingClientRect().top < 12) window.scrollBy({ top: el.getBoundingClientRect().top - 16, behavior: calm ? "auto" : "smooth" }); }, calm ? 0 : 640);
+    },
+  });
   return (
     <div className="acc reveal">
       {" "}
-      <Link href={live.labs ? "/labs" : "/contact?topic=ai-project"} className="pn on" style={{ background: "#0E0E0E", color: "#F4F4F1" }}>
+      <Link href={live.labs ? "/labs" : "/contact?topic=ai-project"} {...panel(0)} style={{ background: "#0E0E0E", color: "#F4F4F1" }}>
         {" "}
         <ChatArt />
         {" "}
@@ -32,7 +50,7 @@ export default function Acc() {
         {" "}
       </Link>
       {" "}
-      <a href="#channels" className="pn" style={{ background: "#C8F542" }}>
+      <a href="#channels" {...panel(1)} style={{ background: "#C8F542" }}>
         {" "}
         <CoversArt src={["/videos/reels/free-ai-certificates.jpg", "/videos/reels/github-repos-for-agents.jpg"]} />
         {" "}
@@ -58,7 +76,7 @@ export default function Acc() {
         {" "}
       </a>
       {" "}
-      <Link href={live.community ? "/community" : "#newsletter"} className="pn" style={{ background: "#F2F2EE" }}>
+      <Link href={live.community ? "/community" : "#newsletter"} {...panel(2)} style={{ background: "#F2F2EE" }}>
         {" "}
         <LessonArt />
         {" "}
@@ -95,7 +113,7 @@ export default function Acc() {
         {" "}
       </Link>
       {" "}
-      <Link href="/store" className="pn" style={{ background: "#1C1D20", color: "#F4F4F1" }}>
+      <Link href="/store" {...panel(3)} style={{ background: "#1C1D20", color: "#F4F4F1" }}>
         {" "}
         <PackArt src={["/images/claude-pack-cover-wide.jpg", "/images/claude-pack-styles.jpg"]} />
         {" "}
@@ -121,7 +139,7 @@ export default function Acc() {
         {" "}
       </Link>
       {" "}
-      <Link href={live.blog ? "/blog" : "#newsletter"} className="pn" style={{ background: "#FFFFFF", border: "1.5px solid #0E0E0E" }}>
+      <Link href={live.blog ? "/blog" : "#newsletter"} {...panel(4)} style={{ background: "#FFFFFF", border: "1.5px solid #0E0E0E" }}>
         {" "}
         <ReadArt src="/images/post-astra-vs-claude.jpg" />
         {" "}

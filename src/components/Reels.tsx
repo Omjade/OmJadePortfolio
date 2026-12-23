@@ -6,7 +6,6 @@ import { reelCover, reelFilm, reels, type Reel } from "@/content/videos";
 import "./reels.css";
 
 const never = () => () => {};
-const time = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 const Play = ({ size = 18 }: { size?: number }) => <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>;
 
 // The player. Films play here, on our own page; nothing loads until someone presses play.
@@ -65,7 +64,7 @@ export default function Reels() {
   return (
     <>
       <div
-        ref={box} className="rs" role="group" aria-roledescription="carousel" aria-label="Reels by Om Jade"
+        ref={box} className={`rs${playing ? " play" : ""}`} role="group" aria-roledescription="carousel" aria-label="Reels by Om Jade"
         onKeyDown={(e) => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); }}
         onPointerDown={(e) => { start.current = e.clientX; swiped.current = false; }}
         onPointerUp={(e) => {
@@ -95,7 +94,7 @@ export default function Reels() {
         </div>
         <div className="rs-n">
           <button type="button" onClick={() => go(-1)} aria-label="Previous reel">←</button>
-          <p aria-live="polite"><b>{reels[at].title}</b><small>{at + 1} of {n} · {time(reels[at].seconds)}</small></p>
+          <p aria-live="polite"><b>{reels[at].title}</b></p>
           <button type="button" onClick={() => go(1)} aria-label="Next reel">→</button>
         </div>
       </div>
@@ -112,7 +111,7 @@ export function ReelCard({ id, note = "Watch the short version" }: { id: string;
     <>
       <button type="button" className="r1" onClick={() => setOn(true)}>
         <span className="rl-c"><Pic src={reelCover(r.id)} alt="" loading="lazy" sizes="90px" /><span className="rl-p"><Play size={15} /></span></span>
-        <span><small>{note} · {time(r.seconds)}</small><b>{r.title}</b></span>
+        <span><small>{note}</small><b>{r.title}</b></span>
       </button>
       {on && <Player list={[r]} at={0} onClose={() => setOn(false)} onGo={() => {}} />}
     </>

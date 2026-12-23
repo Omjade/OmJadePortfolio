@@ -58,3 +58,8 @@ h1, h2, h3 { text-wrap: balance; }
   :root:root .mailbox input, :root:root .brief-form input { flex: none; width: 100%; padding: 0 16px; text-align: left; }
   :root:root .mailbox .btn, :root:root .brief-form .btn { width: 100%; justify-content: center; }
 }
+
+/* phones and tablets: sections finish fading in after a short scroll, also very tall ones, so nothing is read half faded */
+@supports (animation-timeline: view()) { @media (max-width: 1000px) { :root:root .reveal { animation-range: entry 0px entry 200px; } } }
+/* the arrow inside a form button belongs to the button, not to the field */
+:root:root .brief-form .btn { justify-content: center; } :root:root .brief-form .btn .ar { flex: none; display: inline-block; padding: 0; color: inherit; font-size: inherit; }

@@ -1,14 +1,6 @@
-import BrandIcon, { type Brand } from "@/components/BrandIcon";
+import BrandIcon from "@/components/BrandIcon";
 import Reels from "@/components/Reels";
-import { site } from "@/lib/site";
-
-const links: [Brand, string, string, string][] = [
-  ["instagram", "Instagram", "@omjade_2854", site.social.instagram],
-  ["youtube", "YouTube", "@OmJade2854", site.social.youtube],
-  ["linkedin", "LinkedIn", "/in/om-jade", site.social.linkedin],
-  ["x", "X", "@omjade2854", site.social.x],
-  ["facebook", "Facebook", "Om Jade", site.social.facebook],
-];
+import { socials } from "@/content/socials";
 
 export default function Channels() {
   return (
@@ -20,7 +12,7 @@ export default function Channels() {
       </div>
       <Reels />
       <nav className="wrap ch-l" aria-label="Follow Om Jade">
-        {links.map(([brand, name, handle, href]) => (
+        {socials.map(({ brand, name, handle, href }) => (
           <a key={brand} href={href} target="_blank" rel="noopener noreferrer me">
             <BrandIcon name={brand} size={20} />
             <span><b>{name}</b><small>{handle}</small></span>

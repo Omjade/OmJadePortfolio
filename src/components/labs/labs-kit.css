@@ -167,3 +167,11 @@
 .lk-ask { margin-top: 4px; font-weight: 600; color: #EFEBE1 !important; }
 .lk-big { color: #EFEBE1; text-align: center; font-size: clamp(44px, 10vw, 152px); line-height: .9; white-space: nowrap; padding: 12px 0 8px; }
 .ind-all { align-self: center; }
+
+/* related buttons: always clear of the cards or text above, with their label on its own line on phones */
+.pg-labs-service .lt-col + .lt-mid, .pg-labs-service p.wrap + .lt-mid { padding-top: clamp(32px, 3vw, 48px) !important; }
+@media (max-width: 700px) {
+  .pg-labs-service .lt-mid { gap: 10px; } .pg-labs-service .lt-mid > .mono { flex-basis: 100%; text-align: center; padding: 0 0 4px !important; }
+  .pg-labs-service .kinds .kind { min-height: 0; padding: 24px 20px; }
+  .pg-labs-service .crumb { padding-top: 16px; padding-bottom: 4px; }
+}

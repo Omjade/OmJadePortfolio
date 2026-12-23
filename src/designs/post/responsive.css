@@ -89,6 +89,6 @@
 }
 
 .pg-post .m-only > * + * { margin-top: 14px; }
-.pg-post .prose-sec .c-email, .pg-post .prose-sec .o-com, .pg-post .prose-sec .o-labs { margin-top: 28px; }
+.pg-post .prose-sec .c-email, .pg-post .prose-sec .o-box { margin-top: 28px; }
 .pg-post .rail .o-mini { padding: 12px 14px; }
 @media (max-height: 760px) and (min-width: 1001px) { .pg-post .rail .r1 { display: none; } }

@@ -11,7 +11,13 @@ export type Brand = keyof typeof brands;
 export const brandOf = (source: string, page: string): Brand => (source.startsWith("labs") || /^\/labs(\/|$)/.test(page) ? "labs" : /^\/community(\/|$)/.test(page) ? "society" : "om");
 
 // A greeting that can't carry an advert: names that look like a link are left out.
-export const hello = (name?: string | null) => (name && !/[/@<>]|www|\w\.\w/i.test(name) ? `Hi ${name.trim()},` : "Hi,");
+const safeName = (name?: string | null) => (name && !/[/@<>]|www|\w\.\w{2,}/i.test(name) ? name.trim() : "");
+export const hello = (name?: string | null) => (safeName(name) ? `Hi ${safeName(name)},` : "Hi,");
+// The line shown on the page after a message is sent.
+export const firstLine = (name?: string | null) => (safeName(name) ? `Thanks, ${safeName(name)}.` : "Thanks.");
+// Opens Om's reply with the person's name in it and the right brand in the subject.
+export const replyLink = (email: string, name: string | null | undefined, brand: Brand) =>
+  `mailto:${email}?subject=${encodeURIComponent(brand === "labs" ? "Re: your request to Jade AI Labs" : "Re: your message")}&body=${encodeURIComponent(`${hello(name)}\r\n\r\n`)}`;
 
 export type MailView = { brand: Brand; title: string; tag?: string; intro?: string; why?: string; rows?: [string, string][]; message?: string; button?: { label: string; url: string }; link?: { label: string; url: string } };
 

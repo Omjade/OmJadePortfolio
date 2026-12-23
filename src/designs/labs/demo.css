@@ -61,12 +61,22 @@
 
 @media (min-width: 1181px) { .dm-lap { left: -74px; } }
 @media (max-width: 1180px) { .dm-ph, .dm-note { display: none; } }
-/* phones: the customer's phone is the demo, a small laptop would be unreadable */
+/* phones: the same picture, stacked. The laptop shows the inbox and the finished jobs in larger letters; the chat is on the phone in front of it. */
 @media (max-width: 760px) {
-  .dm-lap { display: none; }
-  .dm-ph { display: block; position: relative; right: auto; bottom: auto; width: min(100%, 290px); box-sizing: border-box; margin: 0 auto; border-radius: 46px; }
-  .dm-glass { height: 520px; border-radius: 38px; font-size: 14.5px; }
+  .dm-app { grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr); font-size: 2.95cqw; line-height: 1.32; }
+  .dm-app > .dm-ch, .dm-day, .dm-row:nth-of-type(n + 7), .dm-in .dm-h em, .dm-mt svg { display: none; }
+  .dm-scr { aspect-ratio: auto; padding: 1.8cqw 1.8cqw 2.2cqw; border-radius: 3.4cqw 3.4cqw 0 0; }
+  .dm-base { height: 2.8cqw; margin: 0 -2.5%; }
+  .dm-bar { height: 7cqw; } .dm-bar span { font-size: 2.8cqw; } .dm-bar i { width: 1.9cqw; height: 1.9cqw; }
+  .dm-app > div { padding: 2.4cqw 2cqw 11cqw; } .dm-h { padding: .4cqw .6cqw 1.6cqw; } .dm-h b { font-size: 3.5cqw; }
+  .dm-row { grid-template-columns: 6.6cqw minmax(0, 1fr) auto; gap: 1.6cqw; padding: 1.5cqw 1cqw; border-radius: 2cqw; }
+  .dm-lap .dm-av { width: 6.6cqw; height: 6.6cqw; font-size: 2.5cqw; } .dm-lap .dm-av svg { width: 3.4cqw; height: 3.4cqw; }
+  .dm-tx small, .dm-mt small { font-size: 2.55cqw; } .dm-mt u { font-size: 2.3cqw; padding: .2cqw 1.4cqw; }
+  .dm-dn { gap: 2.6cqw; } .dm-st { grid-template-columns: 6.4cqw minmax(0, 1fr) 3.6cqw; gap: 1.6cqw; } .dm-st > svg { width: 3.6cqw; height: 3.6cqw; }
+  .dm-lap .dm-ic { width: 6.4cqw; height: 6.4cqw; border-radius: 1.8cqw; }
+  .dm-ph { display: block; position: relative; right: auto; bottom: auto; width: min(76%, 280px); box-sizing: border-box; margin: -34px auto 0; border-radius: 46px; }
+  .dm-glass { height: 470px; border-radius: 38px; font-size: 14.5px; }
   .dm-msgs.wa small { font-size: 11px; }
-  .dm-note { display: grid; position: relative; left: auto; top: auto; width: min(100%, 330px); margin: -56px auto 0; z-index: 3; }
+  .dm-note { display: grid; position: relative; left: auto; top: auto; width: min(100%, 330px); margin: -56px auto 0; z-index: 3; background: #FFF; }
 }
 @media (prefers-reduced-motion: reduce) { .dm .an { animation: none; } }

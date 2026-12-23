@@ -24,3 +24,7 @@ a.kit-card:hover { border-color: #0E0E0E; transform: translateY(-3px); }
 .kit-days li b { font: 800 20px var(--f-tight); color: #0E0E0E; }
 .kit-steps { margin: 0 auto; max-width: 860px; padding: 32px 32px 32px 54px; background: #C8F542; border-radius: 28px; display: flex; flex-direction: column; gap: 14px; font-size: 17px; line-height: 1.6; box-sizing: border-box; }
 @media (max-width: 640px) { .kit { gap: 56px; } .kit-days li { grid-template-columns: minmax(0, 1fr); gap: 4px; } .kit-steps { padding: 26px 22px 26px 40px; } }
+.kit-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 900px) { .kit-duo { grid-template-columns: minmax(0, 1fr); } }
+.kit > .o-box { width: 100%; max-width: 1000px; margin: 0 auto; }
+@media (min-width: 1060px) { .kit-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

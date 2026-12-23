@@ -34,3 +34,8 @@
 @media (max-width:1400px){.pg-about .ab-hero{grid-template-columns:minmax(0,1fr) clamp(280px,30vw,400px)}.pg-about .ab-two{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.pg-about .ab-hero{grid-template-columns:minmax(0,1fr)}.pg-about .ab-pic{max-width:320px;justify-self:center;grid-row:2}.pg-about .ab-two{grid-row:3}}
 @media (max-width:560px){.pg-about .ab-two{grid-template-columns:minmax(0,1fr)}}
+
+/* find me: icon and handle */
+.pg-about .row .ab-soc{display:flex;flex-wrap:wrap;gap:8px}
+.pg-about .ab-soc a{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 16px 0 13px;box-sizing:border-box;border:1px solid #CBCBC4;border-radius:999px;background:#FFF;font-size:15px;font-weight:600;transition:background-color .25s ease,border-color .25s ease}
+.pg-about .ab-soc a:hover{background:#C8F542;border-color:#C8F542;color:#0E0E0E}.pg-about .ab-soc svg{flex:none}

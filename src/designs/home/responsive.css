@@ -17,7 +17,7 @@
 .pg-home .hero-h .hl { padding: 0 .1em .03em; line-height: 1; display: inline-block; }
 @media (max-width: 900px) {
   .pg-home .acc { height: auto; }
-  .pg-home .pn { flex: none !important; height: auto; min-height: 0; padding: 26px 24px 28px; justify-content: flex-start; gap: 14px; }
+  .pg-home .pn { flex: none !important; height: auto; min-height: 0; }
   .pg-home .pn .mono { flex: none; overflow: visible; }
   .pg-home .pn .more { overflow: visible; }
 }
@@ -173,11 +173,11 @@
 }
 .pg-home .rcpt { max-width: 420px; margin: 0 auto; }
 @media (max-width: 900px) {
-  .pg-home .hero-pic .stk:nth-of-type(1) { left: 0 !important; top: 30% !important; }
-  .pg-home .hero-pic .stk:nth-of-type(2) { right: 0 !important; top: 12% !important; }
-  .pg-home .hero-pic .stk:nth-of-type(3) { left: 0 !important; top: 66% !important; }
-  .pg-home .hero-pic .stk:nth-of-type(4) { right: 0 !important; top: 54% !important; }
-  .pg-home .hero-pic .stk.views { max-width: none; left: 50% !important; right: auto !important; translate: -50% 0; animation: none; bottom: -6px !important; }
+  .pg-home .hero-pic span.stk:nth-of-type(1) { left: 0 !important; top: 30% !important; }
+  .pg-home .hero-pic span.stk:nth-of-type(2) { right: 0 !important; top: 12% !important; }
+  .pg-home .hero-pic span.stk:nth-of-type(3) { left: 0 !important; top: 62% !important; }
+  .pg-home .hero-pic span.stk:nth-of-type(4) { right: 0 !important; top: 50% !important; }
+  .pg-home .hero-pic .stk.views { max-width: none; left: 50% !important; right: auto !important; top: auto !important; translate: -50% 0; animation: none; bottom: 8px !important; }
   .pg-home .hover { display: none; }
 }
 /* newest AI news under The Latest */
@@ -189,3 +189,21 @@
 @media (max-width: 900px) { .pg-home .ai-n ul { grid-template-columns: minmax(0, 1fr); } .pg-home .ai-n li { padding: 14px 0; border: 0; border-top: 1px solid #0E0E0E; } }
 /* narrow laptops: step names without numbers, so they always fit */
 @media (min-width: 901px) and (max-width: 1500px) { .pg-home .art-lesson li b { display: none; } .pg-home .art-lesson li { justify-content: center; padding: 12px 4px; font-size: 15px; } }
+
+/* phones and tablets: the five panels are a stack. A tap opens one and closes the last, the same move as on a laptop, only downwards. */
+@media (max-width: 900px) {
+  .pg-home .acc { gap: 10px; }
+  .pg-home .pn { padding: 20px 22px 22px; gap: 0; justify-content: flex-start; transition: none; }
+  .pg-home .pn-top { flex-direction: row; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .pg-home .pn-i { display: grid; width: 40px; height: 40px; border-radius: 13px; } .pg-home .pn-i svg { width: 21px; height: 21px; }
+  .pg-home .pn .verb { margin-top: 0; font-size: 34px !important; }
+  .pg-home .pt { gap: 0; }
+  .pg-home .pm { flex: none; max-height: 0; padding-top: 0 !important; padding-bottom: 0 !important; margin: 0; overflow: hidden; opacity: 0; transform: translateY(-10px); transition: max-height .6s cubic-bezier(.2,.8,.2,1), opacity .35s ease, transform .5s ease, margin .5s ease, padding .5s ease; }
+  .pg-home .pn .more, .pg-home .acc:hover .pn .more { max-height: 0; max-width: 560px; overflow: hidden; opacity: 0; transform: translateY(-8px); margin-top: 0; transition: max-height .6s cubic-bezier(.2,.8,.2,1), opacity .35s ease, transform .5s ease, margin .5s ease; }
+  .pg-home .pn.on .pm { max-height: 460px; opacity: 1; transform: none; margin: 12px 0 18px; }
+  .pg-home .pn.on .art-chat { padding-top: 20px !important; padding-bottom: 20px !important; }
+  .pg-home .pn.on .more, .pg-home .acc:hover .pn.on .more { max-height: 320px; opacity: 1; transform: none; margin-top: 12px; }
+}
+@media (min-width: 620px) and (max-width: 900px) { .pg-home .pm { max-width: 520px; align-self: center; } }
+/* an open panel keeps its full text colour under the pointer or after a tap */
+.pg-home .pn:hover { color: #0E0E0E; }

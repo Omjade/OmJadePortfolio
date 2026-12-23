@@ -15,23 +15,15 @@ export function EmailOffer({ slug, list, title, text }: { slug: string; list: Li
     <div className="c-email">
       <span className="c-tag">Free</span>
       <div className="c-e-t">
-        <span className="fi lime">
-          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-            <rect x="3" y="5" width="18" height="14" rx="2" />
-            <path d="m3 7 9 6 9-6" />
-          </svg>
-        </span>
-        <div>
-          <b>{title}</b>
-          <p>{text}</p>
-        </div>
+        <b>{title}</b>
+        <p>{text}</p>
       </div>
       <SubscribeForm list={list} source={`blog-${slug}`.slice(0, 80)} style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         <div className="brief-form">
           <label htmlFor={`email-${slug}`} className="sr-only">Email address</label>
           <input id={`email-${slug}`} name="email" type="email" required autoComplete="email" placeholder="you@email.com" className="bf-in" />
           <button type="submit" className="btn dark">
-            Send it <span className="ar" aria-hidden="true">→</span>
+            Send it to me <span className="ar" aria-hidden="true">→</span>
           </button>
         </div>
       </SubscribeForm>
@@ -39,22 +31,32 @@ export function EmailOffer({ slug, list, title, text }: { slug: string; list: Li
   );
 }
 
-// Dark green, for business readers: what happens, in three steps.
+// Dark green, for business readers: one question, one button, and what an agent does while they are away.
 export function LabsOffer({ from = "blog", links = [] }: { from?: string; links?: { href: string; label: string }[] }) {
   if (!live.labs) return null;
   return (
-    <div className="o-labs">
-      <span className="o-labs-l">jade ai labs<i>.</i></span>
-      <b className="o-labs-h">Want this running in your business?</b>
-      <ol>
-        <li><b>Free AI audit</b>30 minutes about your work</li>
-        <li><b>A written plan</b>What to build, and the price</li>
-        <li><b>A live system</b>Built, tested and handed over</li>
-      </ol>
-      <Link href={`/labs/book?${utm("labs", `${from}-labs`)}`} className="btn ag">
-        Book the free audit <span className="ar" aria-hidden="true">→</span>
-      </Link>
-      {links.length > 0 && <p className="o-labs-x">Read more: {links.map((l, i) => <span key={l.href}>{i > 0 && ", "}<Link href={l.href}>{l.label}</Link></span>)}</p>}
+    <div className="o-box">
+      <div className="o-labs">
+        <div className="o-in">
+          <div className="o-t">
+            <span className="o-labs-l">jade ai labs<i>.</i></span>
+            <b className="o-h">Who answers your customers after you close?</b>
+            <p>An AI agent can reply, book and follow up all night. Find out which job to hand over first.</p>
+            <Link href={`/labs/book?${utm("labs", `${from}-labs`)}`} className="o-btn">
+              Get my free AI audit <span aria-hidden="true">→</span>
+            </Link>
+            <small>30 minutes. The written plan is yours to keep.</small>
+          </div>
+          <div className="o-chat" aria-hidden="true">
+            <em>Example · 9:42 pm</em>
+            <span>Hi, are you open tomorrow?</span>
+            <span className="a">Yes, from 9. Shall I hold 10:30 for you?</span>
+            <span>Yes please!</span>
+            <strong><i>✓</i>Booked while you were away</strong>
+          </div>
+        </div>
+        {links.length > 0 && <p className="o-more">What we build: {links.slice(0, 3).map((l, i) => <span key={l.href}>{i > 0 && " · "}<Link href={l.href}>{l.label}</Link></span>)}</p>}
+      </div>
     </div>
   );
 }
@@ -70,23 +72,30 @@ function MasMark() {
   );
 }
 
-// Lime, for people who want to learn: who it is for and what is inside.
+// Lime, for people who want to learn: the difference between reading and building, and the price.
 export function CommunityOffer({ from = "blog" }: { from?: string }) {
   if (!live.community) return null;
   const c = offers.community;
   return (
-    <div className="o-com">
-      <div className="o-com-t">
-        <MasMark />
-        <span>Modern AI Society</span>
-      </div>
-      <b className="o-com-h">Learn to build this with us</b>
-      <p>Step-by-step builds, ready templates and people who answer when you get stuck.</p>
-      <div className="o-com-f">
-        <Link href={`/community?${utm("community", `${from}-community`)}`} className="btn dark">
-          See what&apos;s inside <span className="ar" aria-hidden="true">→</span>
-        </Link>
-        <span><b>${c.monthly}</b> a month, for life</span>
+    <div className="o-box">
+      <div className="o-com">
+        <div className="o-in">
+          <div className="o-t">
+            <span className="o-com-t"><MasMark />Modern AI Society</span>
+            <b className="o-h">Others read about AI. Members build with it.</b>
+            <p>Step-by-step builds, ready templates and people who answer when you get stuck.</p>
+            <Link href={`/community?${utm("community", `${from}-community`)}`} className="o-btn">
+              Start building with us <span aria-hidden="true">→</span>
+            </Link>
+            <small><s>${c.wasMonthly}</s> <b>${c.monthly}</b> a month. Join now and keep this price for life.</small>
+          </div>
+          <div className="o-lesson" aria-hidden="true">
+            <i><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z" /></svg></i>
+            <b>Build your first AI agent</b>
+            <span><u /></span>
+            <ol><li>Watch</li><li>Build</li><li>Share</li></ol>
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -95,14 +104,16 @@ export function CommunityOffer({ from = "blog" }: { from?: string }) {
 export function ProductCard({ small = true }: { small?: boolean }) {
   const p = featuredProduct;
   return (
-    <Link href={`/store/${p.slug}`} className={`o-prod${small ? " sm" : ""}`}>
-      <Pic src={p.cover} alt={`${p.name} cover`} loading="lazy" sizes={small ? "300px" : "(max-width: 700px) 90vw, 420px"} />
-      <span className="o-prod-b">
-        <b>{p.name}</b>
-        {!small && <span>{p.short}</span>}
-        <span className="o-prod-f"><b>${p.price}</b><span className="o-go">See the pack <span aria-hidden="true">→</span></span></span>
-      </span>
-    </Link>
+    <div className="o-box">
+      <Link href={`/store/${p.slug}`} className={`o-prod${small ? " sm" : ""}`}>
+        <Pic src={p.cover} alt={`${p.name} cover`} loading="lazy" sizes={small ? "300px" : "(max-width: 700px) 90vw, 520px"} />
+        <span className="o-prod-b">
+          <b>{p.name}</b>
+          {!small && <span>{p.short}</span>}
+          <span className="o-prod-f"><b>${p.price}</b><span className="o-go">Get the pack <span aria-hidden="true">→</span></span></span>
+        </span>
+      </Link>
+    </div>
   );
 }
 

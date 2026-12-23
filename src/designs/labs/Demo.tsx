@@ -1,7 +1,7 @@
 import "./demo.css";
 
 // Hero demo: a front-desk inbox on a laptop, with the same chat on the customer's phone.
-// Everything shown is an example. On phones only the phone and one notification are shown.
+// Everything shown is an example. On phones the laptop shows two of its three columns.
 const I = ({ id, n, s = 18 }: { id: string; n: string; s?: number }) => (
   <svg role="img" aria-label={n} width={s} height={s}><use href={`/sprites/labs.svg#${id}`} /></svg>
 );

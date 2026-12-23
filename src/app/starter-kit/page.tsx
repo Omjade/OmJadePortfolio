@@ -1,5 +1,6 @@
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
+import { CommunityOffer, LabsOffer, ProductCard } from "@/components/blog/Offers";
 import { pageMeta } from "@/lib/seo";
 import "./kit.css";
 
@@ -60,6 +61,7 @@ export default function StarterKit() {
           <p>Each has a free way to begin. You don&apos;t need a paid plan in week one.</p>
           <div className="kit-grid">{tools.map((c) => <a key={c.t} className="kit-card" href={c.u} target="_blank" rel="noopener"><svg aria-hidden="true" width="30" height="30"><use href={`/sprites/tools.svg#${c.i}`} /></svg><b>{c.t}</b><span>{c.d}</span></a>)}</div>
         </section>
+        <ProductCard small={false} />
         <section id="prompts">
           <h2>Six prompts to copy</h2>
           <p>Replace the [brackets] with your own words. More detail gives a better answer.</p>
@@ -83,6 +85,11 @@ export default function StarterKit() {
         <section>
           <h2>Never share these with an AI tool</h2>
           <p>Passwords, bank details, customer records or anything you signed an agreement to keep private. When in doubt, leave it out.</p>
+        </section>
+        <section id="next">
+          <h2>Ready for more than a kit?</h2>
+          <p>Learn to build it with other people, or have it built for your business.</p>
+          <div className="kit-duo"><CommunityOffer from="starter-kit" /><LabsOffer from="starter-kit" /></div>
         </section>
       </main>
       <SiteFooter />

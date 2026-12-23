@@ -10,14 +10,14 @@ export default function TwoWays({ from, className = "" }: { from: string; classN
       {live.community && (
         <Link href={`/community?${q("community")}`} className="tw-c">
           <span className="tw-l">Modern AI Society</span>
-          <b>Learn AI with us</b>
+          <b>Learn AI by building it</b>
           <span className="tw-g">Join the community <i aria-hidden="true">→</i></span>
         </Link>
       )}
       {live.labs && (
         <Link href={`/labs?${q("labs")}`} className="tw-c dk">
           <span className="tw-l">Jade AI Labs</span>
-          <b>Get AI built for your business</b>
+          <b>Get AI working in your business</b>
           <span className="tw-g">See the agency <i aria-hidden="true">→</i></span>
         </Link>
       )}

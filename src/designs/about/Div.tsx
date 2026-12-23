@@ -2,6 +2,8 @@ import MaybeLink from "@/components/MaybeLink";
 import TwoWays from "@/components/TwoWays";
 import Link from "next/link";
 import Pic from "@/components/Pic";
+import BrandIcon from "@/components/BrandIcon";
+import { socials } from "@/content/socials";
 
 
 export default function Div() {
@@ -140,8 +142,13 @@ export default function Div() {
               <dt>
                 Find me
               </dt>
-              <dd>
-                Instagram @omjade_2854 · YouTube @OmJade2854 · LinkedIn /in/om-jade · X @omjade2854 · Facebook Om Jade
+              <dd className="ab-soc">
+                {socials.map((s) => (
+                  <a key={s.brand} href={s.href} target="_blank" rel="noopener noreferrer me" aria-label={`${s.name}: ${s.handle}`}>
+                    <BrandIcon name={s.brand} size={18} />
+                    {s.handle}
+                  </a>
+                ))}
               </dd>
             </div>
           </dl>

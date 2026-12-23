@@ -6,7 +6,7 @@ import { enqueue } from "./outbox";
 import { consentText, type ContactInput, type SubscribeInput } from "@/lib/forms";
 import { contactDetails, type DetailKey } from "@/lib/rules";
 import { site } from "@/lib/site";
-import { brandOf, brands, hello } from "./integrations/mail-template";
+import { brandOf, brands, firstLine, hello, replyLink } from "./integrations/mail-template";
 
 const { people, subscriptions, messages, events, consents, sales, bookings, members } = schema;
 
@@ -50,24 +50,25 @@ export async function captureSignup(input: SubscribeInput) {
       .insert(people)
       .values({ email: input.email, name: input.name || null, firstSource: input.source, firstPage: input.page })
       .onConflictDoUpdate({ target: people.email, set: { updatedAt: sql`now()`, name: sql`coalesce(${people.name}, excluded.name)` } })
-      .returning({ id: people.id });
+      .returning({ id: people.id, name: people.name });
+    const name = person.name ?? undefined; // typed now, or known from an earlier form
     await tx
       .insert(subscriptions)
       .values({ personId: person.id, list: input.list, status: "active", source: input.source, page: input.page })
       .onConflictDoUpdate({ target: [subscriptions.personId, subscriptions.list], set: { status: "active", updatedAt: sql`now()` } });
     await tx.insert(events).values({ personId: person.id, kind: "signup", detail: input.list, source: input.source, page: input.page, utm: input.utm ?? null });
     await tx.insert(consents).values({ personId: person.id, kind: input.list, text: consentText[input.list], page: input.page });
-    const id = await enqueue(tx, "kit.subscribe", { email: input.email, name: input.name, list: input.list, source: input.source });
+    const id = await enqueue(tx, "kit.subscribe", { email: input.email, name, list: input.list, source: input.source });
     if (id) queued.push(id);
     // Tell Om once per person and list, however often they fill in the form.
     const note = await enqueue(tx, "mail.notify", {
       subject: `New signup: ${input.email}`,
-      text: `${input.name ? `${input.name} ` : ""}<${input.email}> joined your email list.\n\nList: ${input.list}\nForm: ${input.source}\nPage: ${input.page}\n\nSee everyone: ${site.productionUrl}/admin/people`,
+      text: `${name ? `${name} ` : ""}<${input.email}> joined your email list.\n\nList: ${input.list}\nForm: ${input.source}\nPage: ${input.page}\n\nSee everyone: ${site.productionUrl}/admin/people`,
       view: {
         brand: brandOf(input.source, input.page),
         tag: "New signup",
-        title: input.name || input.email,
-        rows: [["Email", input.email], ["Name", input.name ?? ""], ["Signed up for", listLabel[input.list] ?? input.list], ["Form", formName(input.source)], ["Page", input.page], ["Campaign", cameFrom(input.utm)], ["Time", `${nowInIndia()} (India)`]],
+        title: name || input.email,
+        rows: [["Email", input.email], ["Name", name ?? ""], ["Signed up for", listLabel[input.list] ?? input.list], ["Form", formName(input.source)], ["Page", input.page], ["Campaign", cameFrom(input.utm)], ["Time", `${nowInIndia()} (India)`]],
         button: { label: "Open in your admin", url: `${site.productionUrl}/admin/people` },
       },
       replyTo: input.email,
@@ -77,8 +78,8 @@ export async function captureSignup(input: SubscribeInput) {
       const kit = await enqueue(tx, "mail.confirm", {
         to: input.email,
         subject: "Your free AI starter kit",
-        text: `${hello(input.name)}\n\n${kitIntro}\n\n${site.productionUrl}/starter-kit\n\nOm Jade\n${site.productionUrl}\n\n${kitWhy}`,
-        view: { brand: "om", title: "Your free AI starter kit", intro: `${hello(input.name)}\n\n${kitIntro}`, button: { label: "Open the starter kit", url: `${site.productionUrl}/starter-kit` }, why: kitWhy },
+        text: `${hello(name)}\n\n${kitIntro}\n\n${site.productionUrl}/starter-kit\n\nOm Jade\n${site.productionUrl}\n\n${kitWhy}`,
+        view: { brand: "om", title: "Your free AI starter kit", intro: `${hello(name)}\n\n${kitIntro}`, button: { label: "Open the starter kit", url: `${site.productionUrl}/starter-kit` }, why: kitWhy },
       }, `starter-kit-${input.email}-${new Date().toISOString().slice(0, 10)}`);
       if (kit) queued.push(kit);
     }
@@ -125,7 +126,7 @@ export async function captureContact(raw: ContactInput) {
         title: input.name,
         rows: [["Name", input.name], ["Email", input.email], ["Topic", label], ["Company or channel", input.org ?? ""], ["Link", input.link ?? ""], ...(Object.keys(contactDetails) as DetailKey[]).map((k): [string, string] => [contactDetails[k], raw[k] ?? ""]), ["Form", formName(input.source)], ["Page", input.page], ["Campaign", cameFrom(input.utm)], ["Time", `${nowInIndia()} (India)`]],
         message: raw.message,
-        button: { label: `Reply to ${input.name}`, url: `mailto:${input.email}?subject=${encodeURIComponent("Re: your message to Om Jade")}` },
+        button: { label: `Reply to ${input.name}`, url: replyLink(input.email, input.name, brand) },
         link: { label: "Open in your admin and mark it replied", url: `${site.productionUrl}/admin/messages` },
       },
       replyTo: input.email,
@@ -143,7 +144,7 @@ export async function captureContact(raw: ContactInput) {
     }, `confirm-${dedupeKey}`);
     for (const id of [a, b]) if (id) queued.push(id);
   });
-  return { message: "Thanks. Your message is in, and I'll reply within two working days.", queued, duplicate };
+  return { message: `${firstLine(input.name)} Your message is in, and ${brandOf(input.source, input.page) === "labs" ? "we" : "I"}'ll reply within two working days.`, queued, duplicate };
 }
 
 type Tx = Parameters<Parameters<Awaited<ReturnType<typeof getDb>>["transaction"]>[0]>[0];
