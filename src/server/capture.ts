@@ -44,6 +44,13 @@ export async function captureSignup(input: SubscribeInput) {
     await tx.insert(consents).values({ personId: person.id, kind: input.list, text: consentText[input.list], page: input.page });
     const id = await enqueue(tx, "kit.subscribe", { email: input.email, name: input.name, list: input.list, source: input.source });
     if (id) queued.push(id);
+    // Tell Om once per person and list, however often they fill in the form.
+    const note = await enqueue(tx, "mail.notify", {
+      subject: `New signup: ${input.email}`,
+      text: `${input.name ? `${input.name} ` : ""}<${input.email}> joined your email list.\n\nList: ${input.list}\nForm: ${input.source}\nPage: ${input.page}\n\nSee everyone: ${site.productionUrl}/admin/people`,
+      replyTo: input.email,
+    }, `signup-${input.list}-${input.email}`);
+    if (note) queued.push(note);
     if (input.list === "weekly" || input.list === "links") {
       const kit = await enqueue(tx, "mail.confirm", {
         to: input.email,

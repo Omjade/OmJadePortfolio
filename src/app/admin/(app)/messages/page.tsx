@@ -20,6 +20,7 @@ export default async function Messages({ searchParams }: { searchParams: Promise
       <div className="adm-filters">
         <Link className={`adm-btn${all ? " light" : ""}`} href="/admin/messages">Unanswered</Link>
         <Link className={`adm-btn${all ? "" : " light"}`} href="/admin/messages?all=1">All</Link>
+        <a className="adm-btn light" href="/admin/export?what=messages">Export to a spreadsheet</a>
       </div>
       <section className="adm-panel">
         <table>

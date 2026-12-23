@@ -36,7 +36,9 @@ export async function deletePerson(formData: FormData) {
   const id = String(formData.get("id"));
   if (!uuid.test(id) || formData.get("confirm") !== "DELETE") return;
   const db = await getDb();
-  await db.delete(schema.people).where(eq(schema.people.id, id));
+  const [p] = await db.delete(schema.people).where(eq(schema.people.id, id)).returning({ email: schema.people.email });
+  // Emails already sent or waiting hold the address too.
+  if (p) await db.delete(schema.outbox).where(sql`${p.email} IN (${schema.outbox.payload}->>'email', ${schema.outbox.payload}->>'to', ${schema.outbox.payload}->>'replyTo')`);
   revalidatePath("/admin", "layout");
   redirect("/admin/people?deleted=1");
 }

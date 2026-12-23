@@ -35,7 +35,7 @@ export default async function People({ searchParams }: { searchParams: Promise<{
           {lists.map((l) => (<option key={l} value={l}>{l}</option>))}
         </select>
         <button className="adm-btn">Filter</button>
-        <a className="adm-btn light" href={`/admin/export?${new URLSearchParams({ q, list })}`}>Export these</a>
+        <a className="adm-btn light" href={`/admin/export?${new URLSearchParams({ q, list })}`}>Export to a spreadsheet</a>
         <span className="adm-muted">{rows.length} shown</span>
       </form>
       <section className="adm-panel">
