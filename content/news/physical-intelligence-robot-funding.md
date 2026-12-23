@@ -12,7 +12,7 @@ sources:
   - title: "Technology.org"
     url: https://www.technology.org/2026/12/17/physical-intelligence-pi1-robot-model-1-5-billion-20-6-billion-valuation/
 published: 2026-12-22T06:30:00Z
-status: draft
+status: published
 ---
 
 The funding was reported by news outlets using unnamed sources. We found no public announcement of the round from the company, so treat the figures as reported, not confirmed.

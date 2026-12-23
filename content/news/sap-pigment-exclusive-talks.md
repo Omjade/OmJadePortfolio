@@ -15,7 +15,7 @@ sources:
   - title: "Tech.eu"
     url: https://tech.eu/2026/12/22/sap-enters-exclusive-talks-to-acquire-french-enterprise-planning-company-pigment/
 published: 2026-12-22T17:00:00Z
-status: draft
+status: published
 ---
 
 This is not a finished deal. Pigment's works council must be consulted first, and regulators have to approve it. SAP expects to close in the first half of 2027.

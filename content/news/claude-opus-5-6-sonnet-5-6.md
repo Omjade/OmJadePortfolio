@@ -22,7 +22,7 @@ sources:
 related: what-is-an-ai-agent
 published: 2026-12-22T08:00:00Z
 top: true
-status: draft
+status: published
 ---
 
 Anthropic says Opus 5.6 works better as a collaborator than the model before it, with gains in complex coding and knowledge work. Sonnet 5.6 is the everyday model, meant for reports, reviews and bug fixes.

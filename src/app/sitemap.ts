@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { live } from "@/lib/sections";
 import { allPosts, postsInCategory, postsInHub } from "@/content/blog";
+import { allStories, desks, storiesInDesk, type DeskKey } from "@/content/news";
 import { countries, guides, industries, services } from "@/content/labs";
 import { offers } from "@/lib/site";
 import { categories, categoryUrl, hubs, type CategoryKey, type HubKey } from "@/content/taxonomy";
@@ -12,7 +13,7 @@ const pages: { path: string; updated: string; priority: number; show?: boolean }
   { path: "/about", updated: "2026-12-22", priority: 0.8 },
   { path: "/portfolio", updated: "2026-12-22", priority: 0.8 },
   { path: "/contact", updated: "2026-12-22", priority: 0.6 },
-  { path: "/news", updated: "2026-12-22", priority: 0.9, show: live.news },
+  { path: "/news", updated: "2026-12-23", priority: 0.9, show: live.news },
   { path: "/blog", updated: "2026-12-22", priority: 0.9, show: live.blog },
   { path: "/free", updated: "2026-12-22", priority: 0.9, show: live.free },
   { path: "/community", updated: "2026-12-22", priority: 0.9, show: live.community },
@@ -35,6 +36,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const h of ["services", "industries", "locations", "guides", "book", "contact"]) out.push({ url: `${base}/labs/${h}`, lastModified: day, priority: 0.6 });
     for (const x of [...services, ...industries, ...countries]) out.push({ url: `${base}/labs/${x.slug}`, lastModified: day, priority: 0.8 });
     for (const g of guides) out.push({ url: `${base}/labs/guides/${g.slug}`, lastModified: new Date(g.updated), priority: 0.7 });
+  }
+  if (live.news) {
+    for (const s of allStories()) if (s.status === "published" && !s.sample) out.push({ url: `${base}/news/${s.desk}/${s.slug}`, lastModified: s.updatedAt, priority: 0.7 });
+    for (const d of Object.keys(desks) as DeskKey[]) {
+      const list = storiesInDesk(d).filter((s) => s.status === "published" && !s.sample);
+      if (list.length) out.push({ url: `${base}/news/${d}`, lastModified: new Date(Math.max(...list.map((s) => s.updatedAt.getTime()))), priority: 0.5 });
+    }
   }
   if (live.blog) {
     const published = allPosts().filter((p) => p.status === "published");

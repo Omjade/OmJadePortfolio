@@ -20,7 +20,7 @@ sources:
   - title: "VentureBeat"
     url: https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode
 published: 2026-12-22T05:30:00Z
-status: draft
+status: published
 ---
 
 OpenAI calls GPT-6.3 Astra its most capable model for coding, design and professional work. It is available to Plus, Pro, Business, Edu and Enterprise users in ChatGPT and Codex. Plus, Pro and Business plans get three times the Astra usage they had with GPT-6.2 Astra.

@@ -14,7 +14,7 @@ sources:
   - title: "CNBC"
     url: https://www.cnbc.com/2026/12/21/anthropic-claude-opus-sonnet-5-6-models.html
 published: 2026-12-22T07:30:00Z
-status: draft
+status: published
 ---
 
 Pretraining is the stage where a language model learns from huge amounts of text. Anthropic co-founder Sam McCandlish wrote that he doesn't want Claude to help build dangerous models without safeguards.

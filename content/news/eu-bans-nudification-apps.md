@@ -14,7 +14,7 @@ sources:
   - title: "The Next Web"
     url: https://thenextweb.com/news/eu-ai-act-nudification-apps-ban-fines
 published: 2026-12-22T06:00:00Z
-status: draft
+status: published
 ---
 
 On the day the ban started, the European Commission also asked Google Play, the Apple App Store, Google Search and Meta to explain how these apps reach users through their services.

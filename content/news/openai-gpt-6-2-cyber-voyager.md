@@ -16,7 +16,7 @@ sources:
   - title: "CNBC"
     url: https://www.cnbc.com/2026/12/21/anthropic-claude-opus-sonnet-5-6-models.html
 published: 2026-12-22T07:00:00Z
-status: draft
+status: published
 ---
 
 OpenAI calls GPT-6.2 Cyber its strongest model for finding exploits, fixing the bugs behind them and testing its own fixes. It is available to selected customers of its approval-based security program, Daybreak Red.

@@ -1,8 +1,7 @@
 // Which sections are live. A link to a section shows only when it is true, so there are never dead links.
 // Flip a flag when its phase passes the quality gates (plan section 9).
 export const live = {
-  // The stories are drafts until Om approves them: shown on this computer, hidden on the live site. Then set this to true.
-  news: process.env.NODE_ENV !== "production",
+  news: true, // Om approved the first 15 stories on 23 December 2026. New ones stay drafts until approved.
   blog: true,
   free: false, // phase 2
   community: true,

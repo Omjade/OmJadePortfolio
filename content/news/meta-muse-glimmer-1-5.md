@@ -20,7 +20,7 @@ sources:
   - title: "AI Weekly"
     url: https://aiweekly.co/alerts/meta-opens-30b-muse-glimmer-15-under-apache-20-tops-open-weights-intelligence
 published: 2026-12-22T05:00:00Z
-status: draft
+status: published
 ---
 
 The weights are on Hugging Face and Meta's developer site, together with a free tool for running the model at home. Popular programs such as llama.cpp also support it.

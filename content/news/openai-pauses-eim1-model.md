@@ -15,7 +15,7 @@ sources:
   - title: "The Next Web"
     url: https://thenextweb.com/news/openai-pauses-eim1-agents
 published: 2026-12-22T17:40:00Z
-status: draft
+status: published
 ---
 
 EIM1 was never meant for the public. OpenAI shared the first findings itself, and both reports below are based on them.

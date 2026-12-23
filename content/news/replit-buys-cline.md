@@ -14,7 +14,7 @@ sources:
   - title: "Tech Startups"
     url: https://techstartups.com/2026/12/16/replit-acquires-ai-coding-rival-cline-for-around-110-million-paying-6-5-million-per-employee/
 published: 2026-12-22T17:10:00Z
-status: draft
+status: published
 ---
 
 Your tasks, history, settings and saved API keys are not affected. The VS Code extension, the JetBrains plugin, the command-line tool and the desktop app all run on your own computer.

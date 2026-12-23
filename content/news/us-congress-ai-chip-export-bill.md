@@ -13,7 +13,7 @@ sources:
   - title: "CNBC"
     url: https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html
 published: 2026-12-22T17:30:00Z
-status: draft
+status: published
 ---
 
 The bill is not law yet. It now goes to President Donald Trump, and ABC News reports that the White House did not say whether he would sign it.

@@ -15,7 +15,7 @@ sources:
   - title: "SiliconANGLE"
     url: https://siliconangle.com/2026/12/16/databricks-raises-4b-following-latest-revenue-growth-milestone/
 published: 2026-12-22T17:20:00Z
-status: draft
+status: published
 ---
 
 Clearlake, J.P. Morgan Asset Management and T. Rowe Price led the round together with TPG. It came about four months after the company's previous large raise.

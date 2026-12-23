@@ -15,7 +15,7 @@ sources:
   - title: "The Paypers"
     url: https://thepaypers.com/fintech/news/robinhood-launches-agentic-trading-in-muse-chatgpt-and-grok-bot
 published: 2026-12-22T17:50:00Z
-status: draft
+status: published
 ---
 
 The agent only sees the money you move into its own account. The rest of your portfolio stays separate, and you can follow its activity in the Robinhood app.

@@ -20,7 +20,7 @@ sources:
   - title: "9to5Google"
     url: https://9to5google.com/2026/12/16/gemini-live-duplex-1/
 published: 2026-12-22T05:10:00Z
-status: draft
+status: published
 ---
 
 Gemini Live Duplex 1 is a developer model for now. Google does not say it is available in the Gemini app, and notes that it works best in English.

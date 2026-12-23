@@ -20,7 +20,7 @@ sources:
   - title: "Constellation Research"
     url: https://www.constellationr.com/insights/news/google-launches-gemini-helium-steps-ai-model-cadence
 published: 2026-12-22T05:20:00Z
-status: draft
+status: published
 ---
 
 Developers can use Gemini Helium in the Gemini API, Google AI Studio and Google Antigravity. In Search, it is part of AI Mode for Google AI Pro and Ultra subscribers.
