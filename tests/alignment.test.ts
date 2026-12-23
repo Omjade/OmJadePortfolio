@@ -15,6 +15,9 @@ describe("frontend, backend and docs match", () => {
     const platform = ["NODE_ENV", "VERCEL", "VERCEL_ENV", "VERCEL_PROJECT_PRODUCTION_URL"];
     expect(all(code, /process\.env\.([A-Z0-9_]+)/g).filter((k) => !platform.includes(k) && !documented.includes(k))).toEqual([]);
   });
+  it("keeps real values out of the public example file", () => {
+    expect(read(".env.example").split(/\r?\n/).filter((l) => /^[A-Z0-9_]+=./.test(l)).map((l) => l.split("=")[0])).toEqual([]);
+  });
   it("documents every key the live build requires", () => {
     expect(all(read("scripts/check-env.ts"), /"([A-Z][A-Z0-9_]{5,})"/g).filter((k) => !needed.includes(k))).toEqual([]);
   });
