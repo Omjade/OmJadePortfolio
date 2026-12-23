@@ -5,7 +5,7 @@ import type { Delivery } from "./kit";
 export async function sendMail(m: { to: string; subject: string; text: string; replyTo?: string }): Promise<Delivery> {
   const key = process.env.RESEND_API_KEY;
   if (!key) return { status: "skipped", note: "RESEND_API_KEY not set" };
-  const from = process.env.MAIL_FROM || "Om Jade <hello@send.omjade.com>";
+  const from = process.env.MAIL_FROM || "Om Jade <hello@omjade.com>";
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { "content-type": "application/json", authorization: `Bearer ${key}` },

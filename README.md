@@ -76,7 +76,7 @@ These are optional; the site works without them:
 | Key | What it changes |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Another site address (default omjade.com) |
-| `MAIL_FROM` | Another sender (default hello@send.omjade.com) |
+| `MAIL_FROM` | Another sender (default hello@omjade.com) |
 | `OWNER_EMAIL` | Where notifications go (default the email in `src/lib/site.ts`) |
 | `GUMROAD_WEBHOOK_SECRET` | Shows Gumroad sales in `/admin`, once Gumroad's Ping points to `/api/webhooks/gumroad?token=SECRET` |
 | `KIT_WEBHOOK_SECRET` | Shows Kit unsubscribes and bounces in `/admin`, once Kit webhooks point to `/api/webhooks/kit` |
