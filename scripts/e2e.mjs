@@ -12,6 +12,9 @@ if (!process.argv[2]) {
   if (await fetch(base).then(() => true, () => false)) { console.error("Port 3200 is already in use."); process.exit(1); }
   server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-p", "3200"], { stdio: "ignore", env: { ...process.env, DATABASE_URL: "", KIT_API_KEY: "", RESEND_API_KEY: "", PGLITE_DIR: join(mkdtempSync(join(tmpdir(), "omjade-e2e-")), "db") } });
   for (let i = 0; i < 60 && !(await fetch(base).then((r) => r.ok, () => false)); i++) await new Promise((r) => setTimeout(r, 500));
+  // Creating the empty test database can take 20 seconds; the live one already exists. Wait for it before timing any form.
+  const ready = await fetch(`${base}/api/health`, { signal: AbortSignal.timeout(60000) }).then((r) => r.ok, () => false);
+  if (!ready) { console.error("The test database did not start."); server.kill(); process.exit(1); }
 }
 const results = [];
 const ok = (name, pass, detail = "") => results.push(`${pass ? "PASS" : "FAIL"} ${name}${detail ? `: ${detail}` : ""}`);
