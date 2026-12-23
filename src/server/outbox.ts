@@ -3,6 +3,7 @@ import { and, eq, inArray, lte, sql } from "drizzle-orm";
 import { getDb, schema, type DB } from "./db/client";
 import { kitSubscribe, type Delivery } from "./integrations/kit";
 import { sendMail } from "./integrations/mail";
+import type { MailView } from "./integrations/mail-template";
 import { site } from "@/lib/site";
 
 const { outbox } = schema;
@@ -21,9 +22,9 @@ async function deliver(kind: string, p: Payload): Promise<Delivery> {
     case "mail.notify":
     case "mail.alert":
     case "mail.summary":
-      return sendMail({ to: process.env.OWNER_EMAIL || site.email, subject: String(p.subject), text: String(p.text), replyTo: p.replyTo as string | undefined });
+      return sendMail({ to: process.env.OWNER_EMAIL || site.email, subject: String(p.subject), text: String(p.text), view: p.view as MailView | undefined, replyTo: p.replyTo as string | undefined });
     case "mail.confirm":
-      return sendMail({ to: String(p.to), subject: String(p.subject), text: String(p.text), replyTo: process.env.OWNER_EMAIL || site.email });
+      return sendMail({ to: String(p.to), subject: String(p.subject), text: String(p.text), view: p.view as MailView | undefined, replyTo: process.env.OWNER_EMAIL || site.email });
     default:
       throw new Error(`unknown outbox kind ${kind}`);
   }

@@ -6,6 +6,7 @@ import { enqueue } from "./outbox";
 import { consentText, type ContactInput, type SubscribeInput } from "@/lib/forms";
 import { contactDetails, type DetailKey } from "@/lib/rules";
 import { site } from "@/lib/site";
+import { brandOf, brands, hello } from "./integrations/mail-template";
 
 const { people, subscriptions, messages, events, consents, sales, bookings, members } = schema;
 
@@ -17,6 +18,19 @@ const topicLabel: Record<string, string> = {
   help: "Community or store help",
   other: "Just saying hi",
 };
+
+const listLabel: Record<string, string> = {
+  weekly: "Weekly email and starter kit",
+  "daily-brief": "Daily AI brief",
+  "course-7-days": "AI in 7 Days course",
+  "store-drops": "New product alerts",
+  links: "Free resources",
+};
+const nowInIndia = () => new Date().toLocaleString("en-GB", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+const cameFrom = (utm: unknown) => (utm && typeof utm === "object" ? Object.values(utm).filter((v) => typeof v === "string" && v).join(" / ") : "");
+
+const kitIntro = "Thanks for signing up. Here is your free AI starter kit: free courses, tools, prompts and a plan for your first week.\n\nStart with one thing today. If you get stuck, reply to this email. I read every one.";
+const kitWhy = "You got this email because you asked for it on omjade.com. If that wasn't you, please ignore it.";
 
 const listWelcome: Record<string, string> = {
   weekly: "You're in. Check your inbox for the free AI starter kit.",
@@ -48,6 +62,12 @@ export async function captureSignup(input: SubscribeInput) {
     const note = await enqueue(tx, "mail.notify", {
       subject: `New signup: ${input.email}`,
       text: `${input.name ? `${input.name} ` : ""}<${input.email}> joined your email list.\n\nList: ${input.list}\nForm: ${input.source}\nPage: ${input.page}\n\nSee everyone: ${site.productionUrl}/admin/people`,
+      view: {
+        brand: brandOf(input.source, input.page),
+        title: "New email signup",
+        rows: [["Email", input.email], ["Name", input.name ?? ""], ["Signed up for", listLabel[input.list] ?? input.list], ["Form", input.source], ["Page", input.page], ["Campaign", cameFrom(input.utm)], ["Time", `${nowInIndia()} (India)`]],
+        button: { label: "Open in your admin", url: `${site.productionUrl}/admin/people` },
+      },
       replyTo: input.email,
     }, `signup-${input.list}-${input.email}`);
     if (note) queued.push(note);
@@ -55,7 +75,8 @@ export async function captureSignup(input: SubscribeInput) {
       const kit = await enqueue(tx, "mail.confirm", {
         to: input.email,
         subject: "Your free AI starter kit",
-        text: `Hi${input.name ? ` ${input.name}` : ""},\n\nThanks for signing up. Here is your free AI starter kit: free courses, tools, prompts and a plan for your first week.\n\n${site.productionUrl}/starter-kit\n\nStart with one thing today. If you get stuck, reply to this email. I read every one.\n\nOm Jade\n${site.productionUrl}\n\nYou asked for this email on omjade.com. If that wasn't you, please ignore it.`,
+        text: `${hello(input.name)}\n\n${kitIntro}\n\n${site.productionUrl}/starter-kit\n\nOm Jade\n${site.productionUrl}\n\n${kitWhy}`,
+        view: { brand: "om", title: "Your free AI starter kit", intro: `${hello(input.name)}\n\n${kitIntro}`, button: { label: "Open the starter kit", url: `${site.productionUrl}/starter-kit` }, why: kitWhy },
       }, `starter-kit-${input.email}-${new Date().toISOString().slice(0, 10)}`);
       if (kit) queued.push(kit);
     }
@@ -92,15 +113,30 @@ export async function captureContact(raw: ContactInput) {
     await tx.insert(events).values({ personId: person.id, kind: "contact", detail: input.topic, source: input.source, page: input.page, utm: input.utm ?? null });
     await tx.insert(consents).values({ personId: person.id, kind: "contact", text: consentText.contact, page: input.page });
     const label = topicLabel[input.topic] ?? input.topic;
+    const brand = brandOf(input.source, input.page);
     const a = await enqueue(tx, "mail.notify", {
-      subject: `New message: ${label} from ${input.name}`,
+      subject: brand === "labs" ? `New agency request from ${input.name}` : `New message: ${label} from ${input.name}`,
       text: `${input.name} <${input.email}>\nTopic: ${label}${input.org ? `\nCompany or channel: ${input.org}` : ""}${input.link ? `\nLink: ${input.link}` : ""}\nPage: ${input.page}\n\n${input.message}\n\nReply directly to this email. Mark it replied in ${site.productionUrl}/admin/messages.`,
+      view: {
+        brand,
+        title: brand === "labs" ? `New project request from ${input.name}` : `New message from ${input.name}`,
+        rows: [["Name", input.name], ["Email", input.email], ["Topic", label], ["Company or channel", input.org ?? ""], ["Link", input.link ?? ""], ...(Object.keys(contactDetails) as DetailKey[]).map((k): [string, string] => [contactDetails[k], raw[k] ?? ""]), ["Form", input.source], ["Page", input.page], ["Campaign", cameFrom(input.utm)], ["Time", `${nowInIndia()} (India)`]],
+        message: raw.message,
+        button: { label: `Reply to ${input.name}`, url: `mailto:${input.email}?subject=${encodeURIComponent("Re: your message to Om Jade")}` },
+        link: { label: "Open in your admin and mark it replied", url: `${site.productionUrl}/admin/messages` },
+      },
       replyTo: input.email,
     }, `notify-${dedupeKey}`);
+    // What was typed is not repeated here: otherwise anyone could use the form to send adverts to strangers.
+    const thanks = brand === "labs"
+      ? "Thanks for telling us about your project. We read every request and reply within two working days with our first thoughts and a time to talk.\n\nWant to add something? Just reply to this email."
+      : "Thanks for writing. I read every message myself and reply within two working days.\n\nWant to add something? Just reply to this email.";
+    const contactWhy = "You got this email because this address was used in a form on omjade.com. If that wasn't you, please ignore it.";
     const b = await enqueue(tx, "mail.confirm", {
       to: input.email,
-      subject: "Got your message",
-      text: `Hi ${input.name},\n\nThanks for writing. I read every message myself and reply within two working days.\n\nYour message:\n${input.message}\n\nOm Jade\n${site.productionUrl}`,
+      subject: brand === "labs" ? "We got your request" : "Got your message",
+      text: `${hello(input.name)}\n\n${thanks}\n\n${brands[brand].name}\n${site.productionUrl}\n\n${contactWhy}`,
+      view: { brand, title: brand === "labs" ? "We got your request" : "Got your message", intro: `${hello(input.name)}\n\n${thanks}`, why: contactWhy },
     }, `confirm-${dedupeKey}`);
     for (const id of [a, b]) if (id) queued.push(id);
   });
