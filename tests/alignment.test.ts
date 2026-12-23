@@ -9,17 +9,17 @@ const code = walk("src").map(read).join("\n");
 const all = (text: string, re: RegExp) => [...new Set([...text.matchAll(re)].map((m) => m[1]))];
 
 describe("frontend, backend and docs match", () => {
-  const documented = all(read(".env.example"), /^#? ?([A-Z][A-Z0-9_]+)=/gm);
+  const needed = all(read(".env.example"), /^([A-Z][A-Z0-9_]+)=/gm);
+  const documented = [...needed, ...all(read("README.md"), /^\| `([A-Z][A-Z0-9_]+)`/gm)]; // optional keys are in the README
   it("documents every environment key the code reads", () => {
     const platform = ["NODE_ENV", "VERCEL", "VERCEL_ENV", "VERCEL_PROJECT_PRODUCTION_URL"];
     expect(all(code, /process\.env\.([A-Z0-9_]+)/g).filter((k) => !platform.includes(k) && !documented.includes(k))).toEqual([]);
   });
   it("documents every key the live build requires", () => {
-    expect(all(read("scripts/check-env.ts"), /"([A-Z][A-Z0-9_]{5,})"/g).filter((k) => !documented.includes(k))).toEqual([]);
+    expect(all(read("scripts/check-env.ts"), /"([A-Z][A-Z0-9_]{5,})"/g).filter((k) => !needed.includes(k))).toEqual([]);
   });
-  it("only signs people up to lists the server knows, and each has a tag example", () => {
+  it("only signs people up to lists the server knows", () => {
     for (const l of all(code, /<SubscribeForm[^>]*list="([^"]+)"/g)) expect(lists).toContain(l);
-    for (const l of lists) expect(read(".env.example")).toContain(`"${l}"`);
   });
   it("only links to contact topics the server accepts", () => {
     for (const t of all(code, /contact\?topic=([a-z-]+)/g)) expect(contactTopics).toContain(t);

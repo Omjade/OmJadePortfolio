@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { desc, eq } from "drizzle-orm";
 import { getDb, schema } from "@/server/db/client";
-import { requireAdmin } from "@/server/admin";
+import { onDay, requireAdmin } from "@/server/admin";
 import { importSkool } from "../actions";
 
 export const dynamic = "force-dynamic";
@@ -28,7 +28,7 @@ export default async function Members({ searchParams }: { searchParams: Promise<
         <table>
           <thead><tr><th>Email</th><th>Name</th><th>Plan</th><th>Joined</th></tr></thead>
           <tbody>
-            {rows.map(({ m, p }) => (<tr key={m.id}><td><Link href={`/admin/people/${p.id}`}>{p.email}</Link></td><td>{p.name}</td><td>{m.plan}</td><td className="adm-muted">{m.joinedAt ? new Date(m.joinedAt).toLocaleDateString("en-GB") : ""}</td></tr>))}
+            {rows.map(({ m, p }) => (<tr key={m.id}><td><Link href={`/admin/people/${p.id}`}>{p.email}</Link></td><td>{p.name}</td><td>{m.plan}</td><td className="adm-muted">{onDay(m.joinedAt)}</td></tr>))}
             {!rows.length && <tr><td colSpan={4} className="adm-muted">No members imported yet.</td></tr>}
           </tbody>
         </table>

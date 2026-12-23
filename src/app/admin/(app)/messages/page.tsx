@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { sql } from "drizzle-orm";
 import { getDb } from "@/server/db/client";
-import { requireAdmin, rowsOf } from "@/server/admin";
+import { requireAdmin, rowsOf, when } from "@/server/admin";
 import { markReplied } from "../actions";
 
 export const dynamic = "force-dynamic";
@@ -27,7 +27,7 @@ export default async function Messages({ searchParams }: { searchParams: Promise
           <tbody>
             {rows.map((m) => (
               <tr key={m.id}>
-                <td className="adm-muted">{new Date(m.created_at).toLocaleString("en-GB")}</td>
+                <td className="adm-muted">{when(m.created_at)}</td>
                 <td><Link href={`/admin/people/${m.person_id}`}>{m.name ?? m.email}</Link><div className="adm-muted">{m.email}</div></td>
                 <td><span className={`adm-tag${m.status === "new" ? " red" : ""}`}>{m.topic}</span></td>
                 <td className="adm-msg">{m.body}</td>

@@ -69,4 +69,20 @@ npm run check:site     # links, titles, descriptions (site must be running)
 npm run check:e2e      # signup, contact, menu, admin lock
 ```
 
-All environment keys are explained in `.env.example`. Never commit real values.
+The keys the live site needs are in `.env.example`. Never commit real values.
+
+These are optional; the site works without them:
+
+| Key | What it changes |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Another site address (default omjade.com) |
+| `MAIL_FROM` | Another sender (default hello@send.omjade.com) |
+| `OWNER_EMAIL` | Where notifications go (default the email in `src/lib/site.ts`) |
+| `GUMROAD_WEBHOOK_SECRET` | Shows Gumroad sales in `/admin`, once Gumroad's Ping points to `/api/webhooks/gumroad?token=SECRET` |
+| `KIT_WEBHOOK_SECRET` | Shows Kit unsubscribes and bounces in `/admin`, once Kit webhooks point to `/api/webhooks/kit` |
+| `NEXT_PUBLIC_CALCOM_URL` | Cal.com booking page on `/labs/book` instead of the request form |
+| `CALCOM_WEBHOOK_SECRET` | Shows Cal.com bookings in `/admin` |
+| `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` | Plausible statistics |
+| `PGLITE_DIR` | Local only: another folder for the embedded database |
+| `NEWS_SAMPLES` | Local only: sample news stories |
+| `SHOW_DRAFTS` | Local only: drafts in a production build |

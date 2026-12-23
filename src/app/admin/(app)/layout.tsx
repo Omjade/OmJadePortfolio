@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireAdmin } from "@/server/admin";
+import Live from "./Live";
 import "../admin.css";
 
 export const metadata: Metadata = { title: "omjade admin", robots: { index: false, follow: false } };
@@ -22,6 +23,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <Link href="/admin/setup">Setup</Link>
           <a href="/admin/export">Export</a>
         </nav>
+        <Live />
         <form action="/api/auth/logout" method="post">
           <button className="adm-btn light" style={{ minHeight: 34 }}>Sign out</button>
         </form>

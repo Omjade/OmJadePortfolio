@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { sql } from "drizzle-orm";
 import { getDb } from "@/server/db/client";
-import { requireAdmin, rowsOf } from "@/server/admin";
+import { onDay, requireAdmin, rowsOf } from "@/server/admin";
 import { lists } from "@/lib/forms";
 
 export const dynamic = "force-dynamic";
@@ -49,7 +49,7 @@ export default async function People({ searchParams }: { searchParams: Promise<{
                 <td>{(r.subs ?? "").split(",").filter(Boolean).map((s) => { const [l, st] = s.split(":"); return <span key={s} className={`adm-tag${st === "active" ? "" : " off"}`}>{l}</span>; })}</td>
                 <td className="adm-muted">{[r.msgs && `${r.msgs} msg`, r.sales && `${r.sales} sale`, r.bookings && `${r.bookings} booking`, r.member && "member"].filter(Boolean).join(" · ")}</td>
                 <td className="adm-muted">{r.first_source}</td>
-                <td className="adm-muted">{new Date(r.created_at).toLocaleDateString("en-GB")}</td>
+                <td className="adm-muted">{onDay(r.created_at)}</td>
               </tr>
             ))}
             {!rows.length && <tr><td colSpan={6} className="adm-muted">Nobody matches.</td></tr>}

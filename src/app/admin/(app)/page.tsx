@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { sql } from "drizzle-orm";
 import { getDb } from "@/server/db/client";
-import { requireAdmin, rowsOf } from "@/server/admin";
+import { requireAdmin, rowsOf, when } from "@/server/admin";
 
 export const dynamic = "force-dynamic";
 
@@ -13,7 +13,7 @@ export default async function Overview() {
     UNION ALL SELECT 'signups7', count(*)::int FROM events WHERE kind='signup' AND created_at > now() - interval '7 days'
     UNION ALL SELECT 'unanswered', count(*)::int FROM messages WHERE status='new'
     UNION ALL SELECT 'bookings', count(*)::int FROM bookings
-    UNION ALL SELECT 'sales', count(*)::int FROM sales
+    UNION ALL SELECT 'sales', count(*)::int FROM sales WHERE status='paid'
     UNION ALL SELECT 'members', count(*)::int FROM members
     UNION ALL SELECT 'failed', count(*)::int FROM outbox WHERE status='failed'
     UNION ALL SELECT 'pending', count(*)::int FROM outbox WHERE status='pending'`));
@@ -75,12 +75,13 @@ export default async function Overview() {
           <tbody>
             {recent.map((r, i) => (
               <tr key={i}>
-                <td className="adm-muted">{new Date(r.created_at).toLocaleString("en-GB")}</td>
+                <td className="adm-muted">{when(r.created_at)}</td>
                 <td><span className="adm-tag">{r.kind}</span>{r.detail}</td>
                 <td>{r.person_id ? <Link href={`/admin/people/${r.person_id}`}>{r.email}</Link> : "-"}</td>
                 <td className="adm-muted">{[r.source, r.page].filter(Boolean).join(" · ")}</td>
               </tr>
             ))}
+            {!recent.length && <tr><td colSpan={4} className="adm-muted">Nothing yet. Signups, messages, bookings and sales appear here.</td></tr>}
           </tbody>
         </table>
       </section>

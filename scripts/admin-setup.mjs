@@ -59,7 +59,7 @@ fs.writeFileSync(file, [...kept, `ADMIN_PASSWORD_HASH=${hash}`, `ADMIN_TOTP_SECR
 console.log("\nDONE. Your sign-in works on this computer now: http://localhost:3300/admin\n");
 console.log("For the live site, add these two in Vercel (Settings, Environment Variables, Production and Preview, marked Sensitive), then redeploy:\n");
 console.log(`ADMIN_PASSWORD_HASH=${hash}\nADMIN_TOTP_SECRET=${secret}\n`);
-console.log("First time only: these four random passwords are also needed in Vercel. Skip them if they are already there:\n");
-for (const k of ["SESSION_SECRET", "CRON_SECRET", "KIT_WEBHOOK_SECRET", "GUMROAD_WEBHOOK_SECRET"]) console.log(`${k}=${randomBytes(32).toString("hex")}`);
-console.log("\nThe first two are also saved in .env.local; the four are not, so copy them now. Don't share this screen or send these to anyone. Close it when you are done.");
+console.log("First time only: these two random passwords are also needed in Vercel. Skip them if they are already there:\n");
+for (const k of ["SESSION_SECRET", "CRON_SECRET"]) console.log(`${k}=${randomBytes(32).toString("hex")}`);
+console.log("\nThe first two are also saved in .env.local; the last two are not, so copy them now. Don't share this screen or send these to anyone. Close it when you are done.");
 process.stdin.destroy();

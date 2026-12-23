@@ -10,4 +10,9 @@ export async function requireAdmin() {
   return session;
 }
 
+// Dates in the dashboard follow Indian time, also on Vercel where the server clock is UTC.
+const zone = { timeZone: "Asia/Kolkata" } as const;
+export const when = (x: Date | string | null) => (x ? new Date(x).toLocaleString("en-GB", { ...zone, day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "");
+export const onDay = (x: Date | string | null) => (x ? new Date(x).toLocaleDateString("en-GB", { ...zone, day: "numeric", month: "short", year: "numeric" }) : "");
+
 export const rowsOf = <T,>(r: unknown): T[] => ((r as { rows?: T[] }).rows ?? (r as T[]));

@@ -46,11 +46,11 @@ Next.js 16 (App Router), React 19, TypeScript. Before changing framework code, r
 npm run dev            # http://localhost:3300; data goes to the embedded database in .data/
 npm run typecheck && npm run lint && npm test
 npm run check:site     # crawl: status, titles, descriptions, canonicals, links (site must be running)
-npm run check:e2e      # browser journeys: signup, contact, phone menu, no-JavaScript form, admin lock
+npm run check:e2e      # after a build, on its own server and throwaway database; browser journeys: signup, contact, phone menu, no-JavaScript form, admin lock
 node scripts/shot.mjs http://localhost:3300/ out/home 390,820,1440 --full   # screenshots + layout check
 ```
 
-Local `/admin` sign-in: run `npm run admin:setup` once. All keys are listed in `.env.example`.
+Local `/admin` sign-in: run `npm run admin:setup` once. Needed keys are in `.env.example`, optional ones in `README.md`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

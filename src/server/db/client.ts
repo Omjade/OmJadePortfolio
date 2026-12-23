@@ -26,6 +26,8 @@ async function create(): Promise<DB> {
   const dir = process.env.PGLITE_DIR || ".data/pglite";
   const { mkdirSync } = await import("node:fs");
   mkdirSync(dir, { recursive: true });
+  const { lockFolder } = await import("./lock");
+  lockFolder(dir);
   const client = new PGlite(dir);
   await client.exec("CREATE TABLE IF NOT EXISTS _migrations (id text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())");
   const done = new Set((await client.query<{ id: string }>("SELECT id FROM _migrations")).rows.map((r) => r.id));

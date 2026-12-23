@@ -7,8 +7,8 @@ const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 export const site = {
   name: "Om Jade",
   legalName: "Om Vinayak Jade",
-  // Live: https://omjade.com (set NEXT_PUBLIC_SITE_URL in Vercel). Preview and local fall back safely.
-  url: fromEnv || (vercelProd ? `https://${vercelProd}` : "http://localhost:3000"),
+  // Live is always omjade.com. Preview and local fall back safely.
+  url: fromEnv || (process.env.VERCEL_ENV === "production" ? "https://omjade.com" : vercelProd ? `https://${vercelProd}` : "http://localhost:3300"),
   productionUrl: "https://omjade.com",
   email: "omjade2854@gmail.com",
   location: { city: "Nashik", country: "IN" },
@@ -53,8 +53,8 @@ export const offers = {
     yearly: 60,
     currency: "USD",
     trial: false, // set true only while Om offers the 7-day trial on Skool
-    checkoutMonthly: process.env.NEXT_PUBLIC_SKOOL_MONTHLY_URL || "https://www.skool.com/modern-ai-society-4973/about",
-    checkoutYearly: process.env.NEXT_PUBLIC_SKOOL_YEARLY_URL || "",
+    checkoutMonthly: "https://www.skool.com/modern-ai-society-4973/about",
+    checkoutYearly: "",
   },
   // Newest first: the first product is the one shown on Home, in the store front, in posts and on /links.
   // Add one here (cover in public/images, then npm run images) and its page and every card follow.

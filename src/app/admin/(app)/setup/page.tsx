@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm";
 import { getDb } from "@/server/db/client";
-import { requireAdmin, rowsOf } from "@/server/admin";
+import { requireAdmin, rowsOf, when } from "@/server/admin";
 import { services } from "@/server/services";
 
 export const dynamic = "force-dynamic";
@@ -26,7 +26,7 @@ export default async function Setup() {
         <table>
           <thead><tr><th>When</th><th>Sign-in</th></tr></thead>
           <tbody>
-            {signins.map((s, i) => <tr key={i}><td className="adm-muted">{new Date(s.created_at).toLocaleString("en-GB", { timeZone: "Asia/Kolkata" })}</td><td><span className={`adm-tag${s.detail === "refused" ? " red" : ""}`}>{s.detail === "refused" ? "! Refused: wrong password or code" : "✓ Allowed"}</span></td></tr>)}
+            {signins.map((s, i) => <tr key={i}><td className="adm-muted">{when(s.created_at)}</td><td><span className={`adm-tag${s.detail === "refused" ? " red" : ""}`}>{s.detail === "refused" ? "! Refused: wrong password or code" : "✓ Allowed"}</span></td></tr>)}
             {!signins.length && <tr><td colSpan={2} className="adm-muted">No sign-ins yet.</td></tr>}
           </tbody>
         </table>

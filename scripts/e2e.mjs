@@ -1,7 +1,18 @@
-// Browser journeys on a running site. Usage: node scripts/e2e.mjs [baseUrl=http://localhost:3300]
+// Browser journeys. Without an address it starts the built site (npm run build first) on port 3200 with a
+// throwaway database, so test people never reach the real one. Usage: node scripts/e2e.mjs [baseUrl]
+import { spawn } from "node:child_process";
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { chromium } from "playwright-core";
 
-const base = (process.argv[2] || "http://localhost:3300").replace(/\/$/, "");
+const base = (process.argv[2] || "http://localhost:3200").replace(/\/$/, "");
+let server;
+if (!process.argv[2]) {
+  if (await fetch(base).then(() => true, () => false)) { console.error("Port 3200 is already in use."); process.exit(1); }
+  server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-p", "3200"], { stdio: "ignore", env: { ...process.env, PGLITE_DIR: join(mkdtempSync(join(tmpdir(), "omjade-e2e-")), "db") } });
+  for (let i = 0; i < 60 && !(await fetch(base).then((r) => r.ok, () => false)); i++) await new Promise((r) => setTimeout(r, 500));
+}
 const results = [];
 const ok = (name, pass, detail = "") => results.push(`${pass ? "PASS" : "FAIL"} ${name}${detail ? `: ${detail}` : ""}`);
 const stamp = Date.now();
@@ -77,6 +88,7 @@ try {
   }
 } finally {
   await browser.close();
+  server?.kill();
 }
 console.log(results.join("\n"));
 process.exit(results.some((r) => r.startsWith("FAIL")) ? 1 : 0);
