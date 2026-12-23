@@ -26,6 +26,7 @@ const listLabel: Record<string, string> = {
   "store-drops": "New product alerts",
   links: "Free resources",
 };
+const formName = (source: string) => source.replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase());
 const nowInIndia = () => new Date().toLocaleString("en-GB", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 const cameFrom = (utm: unknown) => (utm && typeof utm === "object" ? Object.values(utm).filter((v) => typeof v === "string" && v).join(" / ") : "");
 
@@ -64,8 +65,9 @@ export async function captureSignup(input: SubscribeInput) {
       text: `${input.name ? `${input.name} ` : ""}<${input.email}> joined your email list.\n\nList: ${input.list}\nForm: ${input.source}\nPage: ${input.page}\n\nSee everyone: ${site.productionUrl}/admin/people`,
       view: {
         brand: brandOf(input.source, input.page),
-        title: "New email signup",
-        rows: [["Email", input.email], ["Name", input.name ?? ""], ["Signed up for", listLabel[input.list] ?? input.list], ["Form", input.source], ["Page", input.page], ["Campaign", cameFrom(input.utm)], ["Time", `${nowInIndia()} (India)`]],
+        tag: "New signup",
+        title: input.name || input.email,
+        rows: [["Email", input.email], ["Name", input.name ?? ""], ["Signed up for", listLabel[input.list] ?? input.list], ["Form", formName(input.source)], ["Page", input.page], ["Campaign", cameFrom(input.utm)], ["Time", `${nowInIndia()} (India)`]],
         button: { label: "Open in your admin", url: `${site.productionUrl}/admin/people` },
       },
       replyTo: input.email,
@@ -119,8 +121,9 @@ export async function captureContact(raw: ContactInput) {
       text: `${input.name} <${input.email}>\nTopic: ${label}${input.org ? `\nCompany or channel: ${input.org}` : ""}${input.link ? `\nLink: ${input.link}` : ""}\nPage: ${input.page}\n\n${input.message}\n\nReply directly to this email. Mark it replied in ${site.productionUrl}/admin/messages.`,
       view: {
         brand,
-        title: brand === "labs" ? `New project request from ${input.name}` : `New message from ${input.name}`,
-        rows: [["Name", input.name], ["Email", input.email], ["Topic", label], ["Company or channel", input.org ?? ""], ["Link", input.link ?? ""], ...(Object.keys(contactDetails) as DetailKey[]).map((k): [string, string] => [contactDetails[k], raw[k] ?? ""]), ["Form", input.source], ["Page", input.page], ["Campaign", cameFrom(input.utm)], ["Time", `${nowInIndia()} (India)`]],
+        tag: brand === "labs" ? "New project request" : `New message: ${label}`,
+        title: input.name,
+        rows: [["Name", input.name], ["Email", input.email], ["Topic", label], ["Company or channel", input.org ?? ""], ["Link", input.link ?? ""], ...(Object.keys(contactDetails) as DetailKey[]).map((k): [string, string] => [contactDetails[k], raw[k] ?? ""]), ["Form", formName(input.source)], ["Page", input.page], ["Campaign", cameFrom(input.utm)], ["Time", `${nowInIndia()} (India)`]],
         message: raw.message,
         button: { label: `Reply to ${input.name}`, url: `mailto:${input.email}?subject=${encodeURIComponent("Re: your message to Om Jade")}` },
         link: { label: "Open in your admin and mark it replied", url: `${site.productionUrl}/admin/messages` },

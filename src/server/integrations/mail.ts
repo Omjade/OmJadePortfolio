@@ -10,7 +10,7 @@ export async function sendMail(m: { to: string; subject: string; text: string; v
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
-    body: JSON.stringify({ from, to: [m.to], subject: m.subject.replace(/\s+/g, " ").slice(0, 150), text: m.text, html: m.view ? viewHtml(m.view) : textHtml(m.text), reply_to: m.replyTo }),
+    body: JSON.stringify({ from, to: [m.to], subject: m.subject.replace(/\s+/g, " ").slice(0, 150), text: m.text, html: m.view ? viewHtml(m.view) : textHtml(m.subject, m.text), reply_to: m.replyTo }),
     signal: AbortSignal.timeout(10_000),
   });
   if (!res.ok) throw new Error(`Resend ${res.status}: ${(await res.text()).slice(0, 300)}`);
