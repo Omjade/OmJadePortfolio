@@ -9,10 +9,10 @@ export const moreCountries: Country[] = [
   c({
     id: "ireland", name: "Ireland", place: "in Ireland", cities: ["Dublin", "Cork", "Galway", "Limerick"],
     seoTitle: "AI Automation Agency in Ireland | Jade AI Labs",
-    description: "AI automation agency for Irish businesses: AI agents, call answering and workflow automation, with morning overlap and GDPR planned in from the start.",
-    intro: "Jade AI Labs works remotely with businesses across Ireland. Your morning overlaps with our afternoon, so there is time to talk live and see progress on the same day.",
+    description: "AI automation agency for Irish businesses: AI agents, call answering and workflow automation, with GDPR and the EU AI Act planned in from the start.",
+    intro: "Jade AI Labs works remotely with businesses across Ireland. We build AI agents and automations that answer calls, chase paperwork and keep bookings full, with EU privacy rules planned in.",
     facts: [
-      { t: "Time zones", d: "India is 4.5 to 5.5 hours ahead of Ireland, so mornings work best for live calls." },
+      { t: "Calls and enquiries", d: "Agents answer missed calls and web enquiries, then pass anything unusual to your team." },
       { t: "Privacy", d: "GDPR applies, with the Data Protection Commission as regulator. We sign a processing agreement when we handle personal data." },
       { t: "EU AI Act", d: "Some systems need clear labels or extra checks. We tell you early if your idea falls under stricter rules." },
       { t: "Currency", d: "Quotes are in US dollars, with a euro estimate on request." },
@@ -30,31 +30,31 @@ export const moreCountries: Country[] = [
   c({
     id: "new-zealand", name: "New Zealand", place: "in New Zealand", cities: ["Auckland", "Wellington", "Christchurch", "Hamilton"],
     seoTitle: "AI Automation Agency in New Zealand | Jade AI Labs",
-    description: "AI automation agency for New Zealand businesses: AI voice agents, booking and workflow automation, with afternoon calls and the Privacy Act 2020 in mind.",
-    intro: "Jade AI Labs works remotely with businesses across New Zealand. We talk in your afternoon and keep building after your day ends, so you often wake up to progress.",
+    description: "AI automation agency for New Zealand businesses: AI voice agents, booking and workflow automation, planned around the Privacy Act 2020 from the start.",
+    intro: "Jade AI Labs works remotely with businesses across New Zealand. We build AI agents and automations that answer calls, take bookings and cut admin for small teams.",
     facts: [
-      { t: "Time zones", d: "New Zealand is 6.5 to 7.5 hours ahead of India. Your afternoon is our morning." },
+      { t: "Languages", d: "English comes first. We can test te reo Māori greetings and phrases with your team before launch." },
       { t: "Privacy", d: "We plan for the Privacy Act 2020, including its rules on sending personal information overseas." },
       { t: "Messages", d: "Commercial emails and texts need consent, clear sender details and an unsubscribe option." },
       { t: "Currency", d: "Quotes are in US dollars, with a New Zealand dollar estimate on request." },
     ],
     starts: [
       { t: "Trades", d: "Calls answered while you're on site." },
-      { t: "Tourism operators", d: "Bookings and questions from other time zones." },
+      { t: "Tourism operators", d: "Bookings and questions from overseas visitors." },
       { t: "Farming and rural services", d: "Orders, reminders and simple reports." },
     ],
     faq: [
-      { q: "Can we talk during New Zealand hours?", a: "Yes, in your afternoon. Outside that window you get written updates and short recorded demos." },
+      { q: "Can you work with a small New Zealand business?", a: "Yes. We often start with one automation that solves one clear problem, then add more once it works." },
       { q: "Can an agent answer overnight enquiries?", a: "Yes. It can reply to overseas customers at night and leave your team a summary each morning." },
     ],
   }),
   c({
     id: "south-africa", name: "South Africa", place: "in South Africa", cities: ["Johannesburg", "Cape Town", "Durban", "Pretoria"],
     seoTitle: "AI Automation Agency in South Africa | Jade AI Labs",
-    description: "AI automation agency for South African businesses: WhatsApp agents, call handling and workflow automation, planned around POPIA, with a shared working day.",
-    intro: "Jade AI Labs works remotely with businesses across South Africa. We share most of the working day, and we build for WhatsApp first because that is where many customers already are.",
+    description: "AI automation agency for South African businesses: WhatsApp agents, call handling and workflow automation, planned around POPIA. Free first audit.",
+    intro: "Jade AI Labs works remotely with businesses across South Africa. We build for WhatsApp first, because that is where many customers already are.",
     facts: [
-      { t: "Time zones", d: "India is 3.5 hours ahead all year, because neither country changes its clocks." },
+      { t: "Languages", d: "English is a good start. We test Afrikaans, isiZulu and others on your real questions before launch." },
       { t: "Privacy", d: "We plan for POPIA: a clear purpose, only the data you need, and consent for direct marketing." },
       { t: "WhatsApp first", d: "Agents run on the official WhatsApp Business platform, not on unofficial tools." },
       { t: "Power and network cuts", d: "Automations run in the cloud, so they keep working when your office is offline." },
@@ -75,7 +75,7 @@ export const moreCountries: Country[] = [
     description: "AI automation agency for German companies: AI agents, document processing and workflow automation, planned around GDPR, the EU AI Act and works councils.",
     intro: "Jade AI Labs works remotely with companies across Germany. We work in English, build agents that speak German, and document how data moves so your data protection officer can check it.",
     facts: [
-      { t: "Time zones", d: "India is 3.5 to 4.5 hours ahead of Germany, so your whole morning overlaps with our afternoon." },
+      { t: "Currency", d: "Quotes are in US dollars, with a euro estimate on request." },
       { t: "Privacy", d: "GDPR and the Federal Data Protection Act (BDSG) apply. We prepare a processing agreement and a clear data-flow description." },
       { t: "Works councils", d: "If a tool could monitor staff, the Betriebsrat may have a say. We help you describe the system early." },
       { t: "Marketing calls", d: "Advertising calls and emails need prior consent in most cases, so agents only contact people who agreed." },
@@ -96,7 +96,7 @@ export const moreCountries: Country[] = [
     description: "AI automation agency for French companies: AI agents that answer in French, support automation and document processing, planned around GDPR and the CNIL.",
     intro: "Jade AI Labs works remotely with companies across France. We work with you in English and build agents that answer your customers in natural French.",
     facts: [
-      { t: "Time zones", d: "India is 3.5 to 4.5 hours ahead of France, so mornings are ideal for calls." },
+      { t: "Currency", d: "Quotes are in US dollars, with a euro estimate on request." },
       { t: "Privacy", d: "GDPR applies and the CNIL publishes guidance on AI. We keep the purpose clear and the data small." },
       { t: "Language", d: "Customers expect good French. A French speaker on your side reviews replies before launch." },
       { t: "EU AI Act", d: "People should know when they are talking to AI. We build that notice into every agent." },
@@ -117,7 +117,7 @@ export const moreCountries: Country[] = [
     description: "AI automation agency for Dutch businesses: AI agents, logistics updates and workflow automation in English and Dutch, with GDPR and the EU AI Act in mind.",
     intro: "Jade AI Labs works remotely with businesses across the Netherlands. English works well for the project, and your agents can answer customers in Dutch or English.",
     facts: [
-      { t: "Time zones", d: "India is 3.5 to 4.5 hours ahead, so we share your morning and early afternoon." },
+      { t: "Two languages", d: "Agents can answer in Dutch and English. Your team approves the Dutch wording before launch." },
       { t: "Privacy", d: "GDPR (AVG) applies, supervised by the Autoriteit Persoonsgegevens. We document what data is used and why." },
       { t: "Trade and transport", d: "Many teams depend on status emails and spreadsheets. Those are strong first projects." },
       { t: "Currency", d: "Quotes are in US dollars, with a euro estimate on request." },
@@ -141,7 +141,7 @@ export const moreCountries: Country[] = [
       { t: "Four working languages", d: "One agent can serve German, French, Italian and English speakers, with approved wording in each." },
       { t: "Privacy", d: "The revised Data Protection Act (FADP) applies. If you also serve EU customers, GDPR can apply too." },
       { t: "Data location", d: "Some firms want data kept in Switzerland. We look for Swiss regions or self-hosted tools when that matters." },
-      { t: "Time zones", d: "India is 3.5 to 4.5 hours ahead, so mornings are best for calls." },
+      { t: "Currency", d: "Quotes are in US dollars, with a Swiss franc estimate on request." },
     ],
     starts: [
       { t: "Private clinics", d: "Appointments and questions in several languages." },
@@ -162,7 +162,7 @@ export const moreCountries: Country[] = [
       { t: "Nordic languages", d: "One setup can serve several Nordic markets. We test each language with native speakers on your side." },
       { t: "Privacy", d: "GDPR applies, supervised in Sweden by IMY. We keep personal data to what the task needs." },
       { t: "Small teams", d: "High labour costs make even one automated routine task worthwhile for a small company." },
-      { t: "Time zones", d: "India is 3.5 to 4.5 hours ahead, so we share your morning." },
+      { t: "Currency", d: "Quotes are in US dollars, with a Swedish krona estimate on request." },
     ],
     starts: [
       { t: "Software companies", d: "Support answers from your documentation." },
@@ -181,7 +181,7 @@ export const moreCountries: Country[] = [
     intro: "Jade AI Labs works remotely with businesses in Saudi Arabia. We build Arabic and English agents for WhatsApp, web and phone, and we plan around your Sunday to Thursday week.",
     facts: [
       { t: "Working week", d: "We cover Sundays, when your week starts and most agencies are closed." },
-      { t: "Time zones", d: "India is 2.5 hours ahead, so most of the day overlaps." },
+      { t: "WhatsApp first", d: "Agents run on the official WhatsApp Business platform, not on unofficial tools." },
       { t: "Privacy", d: "The Personal Data Protection Law (PDPL) applies, overseen by SDAIA, with rules on moving data abroad." },
       { t: "Arabic", d: "We test Saudi dialect as well as formal Arabic, and your team approves every template." },
     ],
@@ -204,7 +204,7 @@ export const moreCountries: Country[] = [
       { t: "Messenger first", d: "Many customers write on Facebook Messenger, so we connect there as well as on web chat." },
       { t: "Support teams", d: "For BPO teams, AI works well beside people: draft replies, call notes and quality checks." },
       { t: "Privacy", d: "The Data Privacy Act of 2012 applies, supervised by the National Privacy Commission." },
-      { t: "Time zones", d: "The Philippines is 2.5 hours ahead of India, so most of the day overlaps." },
+      { t: "Languages", d: "Agents can reply in English and Filipino. We test both with your team before launch." },
     ],
     starts: [
       { t: "BPO and support teams", d: "Draft replies, summaries and quality checks." },
@@ -225,7 +225,7 @@ export const moreCountries: Country[] = [
       { t: "WhatsApp first", d: "Sales and support often happen on WhatsApp, so that is where we start." },
       { t: "Light on data", d: "We keep messages short and pages small, so they work well on mobile connections." },
       { t: "Privacy", d: "The Nigeria Data Protection Act 2023 applies. We record consent and limit what is stored." },
-      { t: "Time zones", d: "India is 4.5 hours ahead all year. Your morning is best for calls." },
+      { t: "Currency", d: "Quotes are in US dollars, with a naira estimate on request." },
     ],
     starts: [
       { t: "Online sellers", d: "Product questions, orders and delivery updates." },
@@ -246,7 +246,7 @@ export const moreCountries: Country[] = [
       { t: "Mobile money", d: "Many orders are paid with M-Pesa. We can match payments to orders through official APIs." },
       { t: "Languages", d: "Agents can reply in English and Swahili. We test both on your real messages." },
       { t: "Privacy", d: "The Data Protection Act 2019 applies, and some businesses must register with the regulator, the ODPC." },
-      { t: "Time zones", d: "India is 2.5 hours ahead all year, so most of the day overlaps." },
+      { t: "Currency", d: "Quotes are in US dollars, with a Kenyan shilling estimate on request." },
     ],
     starts: [
       { t: "Tour operators", d: "Trip enquiries, quotes and follow-up." },

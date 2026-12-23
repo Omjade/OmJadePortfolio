@@ -495,10 +495,10 @@ const baseCountries: Country[] = [
   country({
     slug: "ai-automation-agency-usa", cities: ["New York", "San Francisco", "Los Angeles", "Austin", "Dallas", "Houston", "Miami", "Chicago", "Boston", "Seattle", "Atlanta", "Denver"], name: "United States", place: "in the USA",
     seoTitle: "AI Automation Agency in the USA | Jade AI Labs",
-    description: "AI automation agency for US businesses: AI agents, voice receptionists and workflow automation, with scheduled calls in your time zone and USD quotes.",
+    description: "AI automation agency for US businesses: AI agents, voice receptionists and workflow automation, with clear quotes in US dollars before work starts.",
     intro: "Jade AI Labs works remotely with businesses across the United States. We build AI agents and automations, quote in US dollars and plan around the privacy rules for your sector and state.",
     facts: [
-      { t: "Time zones", d: "We work from India. Your morning is our evening, so calls are booked in your time zone and progress is written up overnight." },
+      { t: "Your tools", d: "We connect the CRM, calendar and phone system you already use, so your team does not start over." },
       { t: "Privacy", d: "There is no single federal privacy law. We check HIPAA for health data and state laws such as California's CCPA when they apply." },
       { t: "Calls and texts", d: "Automated calls and texts fall under the TCPA. We build consent and opt-out into the flow, and you confirm it with your counsel." },
       { t: "Currency", d: "Quotes and invoices are in US dollars, agreed before work starts." },
@@ -509,7 +509,7 @@ const baseCountries: Country[] = [
       { t: "Real estate teams", d: "Instant replies and viewing bookings." },
     ],
     faq: [
-      { q: "Can you work with US companies from India?", a: "Yes. The work is remote. We agree on regular calls in your time zone, and you get written updates in between." },
+      { q: "Can you work with US companies from India?", a: "Yes. The work is remote. We agree on regular calls that suit you, and you get written updates in between." },
       { q: "Are AI phone calls legal in the US?", a: "Rules depend on the type of call and on consent. AI voices in outbound calls are covered by the TCPA. Answering inbound calls is simpler, but recording rules vary by state." },
     ],
     note: "This page is general information, not legal advice.",
@@ -517,10 +517,10 @@ const baseCountries: Country[] = [
   country({
     slug: "ai-automation-agency-uk", cities: ["London", "Manchester", "Birmingham", "Edinburgh", "Leeds", "Bristol"], name: "United Kingdom", place: "in the UK",
     seoTitle: "AI Automation Agency in the UK | Jade AI Labs",
-    description: "AI automation agency for UK businesses: AI agents, call handling and workflow automation, with morning overlap and UK GDPR in mind from the first call.",
-    intro: "Jade AI Labs works remotely with businesses across the United Kingdom. UK mornings overlap with our working day, so we can talk live, share progress and fix things on the same day.",
+    description: "AI automation agency for UK businesses: AI agents, call handling and workflow automation, planned around UK GDPR and PECR from the first call.",
+    intro: "Jade AI Labs works remotely with businesses across the United Kingdom. We build AI agents and automations that answer calls, chase documents and book jobs, with UK privacy rules planned in.",
     facts: [
-      { t: "Time zones", d: "India is 4.5 to 5.5 hours ahead of the UK, so your whole morning overlaps with our afternoon." },
+      { t: "Calls and enquiries", d: "Agents answer missed calls and web enquiries, then pass anything unusual to your team." },
       { t: "Privacy", d: "We plan for UK GDPR and the Data Protection Act 2018: a clear purpose, little data, and a processing agreement when we handle personal data." },
       { t: "Marketing messages", d: "Electronic marketing falls under PECR, so consent and opt-out are part of the design." },
       { t: "Currency", d: "Quotes are in US dollars, with a pound sterling estimate on request." },
@@ -532,20 +532,20 @@ const baseCountries: Country[] = [
     ],
     faq: [
       { q: "Do you follow UK GDPR?", a: "We design with UK GDPR in mind and sign a data processing agreement when we process personal data for you. You stay the data controller." },
-      { q: "Can we meet during UK working hours?", a: "Yes. UK mornings are the best time for live calls." },
+      { q: "Can you work with a small UK business?", a: "Yes. We often start with one automation that solves one clear problem, then add more once it works." },
     ],
     note: "This page is general information, not legal advice.",
   }),
   country({
     slug: "ai-automation-agency-canada", cities: ["Toronto", "Vancouver", "Montreal", "Calgary"], name: "Canada", place: "in Canada",
     seoTitle: "AI Automation Agency in Canada | Jade AI Labs",
-    description: "AI automation agency for Canadian businesses: AI agents, bilingual support and workflow automation, planned around PIPEDA, CASL and your time zone.",
+    description: "AI automation agency for Canadian businesses: AI agents, bilingual support and workflow automation, planned around PIPEDA, Law 25 and CASL.",
     intro: "Jade AI Labs works remotely with businesses across Canada. We build AI agents and automations that can work in English and French, and we plan for Canadian privacy and email rules from the start.",
     facts: [
       { t: "Two languages", d: "Agents can answer in English and French. We test both with your real questions before launch." },
       { t: "Privacy", d: "PIPEDA covers much of the private sector. Quebec's Law 25 and other provincial laws can add requirements." },
       { t: "Email rules", d: "CASL sets strict consent rules for commercial messages, so we record consent and make unsubscribing easy." },
-      { t: "Time zones", d: "Calls are booked in your time zone. Mornings in the east work best." },
+      { t: "Currency", d: "Quotes are in US dollars, with a Canadian dollar estimate on request." },
     ],
     starts: [
       { t: "Clinics", d: "Booking, reminders and bilingual reception." },
@@ -561,10 +561,10 @@ const baseCountries: Country[] = [
   country({
     slug: "ai-automation-agency-australia", cities: ["Sydney", "Melbourne", "Brisbane", "Perth"], name: "Australia", place: "in Australia",
     seoTitle: "AI Automation Agency in Australia | Jade AI Labs",
-    description: "AI automation agency for Australian businesses: AI voice agents, booking and workflow automation, with afternoon overlap and Privacy Act needs in mind.",
-    intro: "Jade AI Labs works remotely with businesses across Australia. Your afternoon is our morning, so there is time every day for a live call, and we often continue the work after you finish.",
+    description: "AI automation agency for Australian businesses: AI voice agents, booking and workflow automation, planned around the Privacy Act and the Spam Act.",
+    intro: "Jade AI Labs works remotely with businesses across Australia. We build AI agents and automations that answer calls, book jobs and handle the admin that piles up after hours.",
     facts: [
-      { t: "Time zones", d: "Sydney is 4.5 to 5.5 hours ahead of India. Australian afternoons overlap with our mornings." },
+      { t: "On-site teams", d: "Agents take calls and job details while your people are on site, then send them a short summary." },
       { t: "Privacy", d: "We plan for the Privacy Act and the Australian Privacy Principles, including where data is stored and who can see it." },
       { t: "Messages", d: "The Spam Act needs consent, clear identification and an unsubscribe option in commercial messages." },
       { t: "Currency", d: "Quotes are in US dollars, with an Australian dollar estimate on request." },
@@ -576,17 +576,17 @@ const baseCountries: Country[] = [
     ],
     faq: [
       { q: "Can an AI agent answer calls for a trades business?", a: "Yes. It can take the job details, check your calendar, book a time and text you a summary while you're on site." },
-      { q: "When can we talk live?", a: "Early to late afternoon in eastern Australia overlaps with our morning." },
+      { q: "Where is our data stored?", a: "In accounts you control. If you need Australian hosting, we look for services with Australian regions during the audit." },
     ],
     note: "This page is general information, not legal advice.",
   }),
   country({
     slug: "ai-automation-agency-uae", cities: ["Dubai", "Abu Dhabi", "Sharjah"], name: "United Arab Emirates", place: "in Dubai and the UAE",
     seoTitle: "AI Automation Agency in Dubai and the UAE | Jade AI Labs",
-    description: "AI automation agency for Dubai and the UAE: WhatsApp agents, bilingual support and workflow automation, with nearly full working-day overlap from India.",
-    intro: "Jade AI Labs works remotely with businesses in Dubai, Abu Dhabi and across the UAE. India is only 1.5 hours ahead, so we share almost the whole working day.",
+    description: "AI automation agency for Dubai and the UAE: WhatsApp agents, bilingual support and workflow automation, planned around the PDPL. Free first audit.",
+    intro: "Jade AI Labs works remotely with businesses in Dubai, Abu Dhabi and across the UAE. We build WhatsApp, web and phone agents that reply in English and Arabic, and automations that keep leads and bookings moving.",
     facts: [
-      { t: "Time zones", d: "India is 1.5 hours ahead of the UAE, so live calls and same-day fixes are easy." },
+      { t: "Currency", d: "Quotes are in US dollars, with a dirham estimate on request." },
       { t: "WhatsApp first", d: "Many customers prefer WhatsApp. We build agents on the official WhatsApp Business platform." },
       { t: "Languages", d: "Agents can work in English and Arabic. We test the Arabic wording with your team before launch." },
       { t: "Privacy", d: "We plan for the federal data protection law (PDPL). DIFC and ADGM companies follow their own data rules." },
@@ -598,7 +598,7 @@ const baseCountries: Country[] = [
     ],
     faq: [
       { q: "Can you build an Arabic WhatsApp agent?", a: "Yes. We build in English and Arabic, and your team reviews the Arabic replies before customers see them." },
-      { q: "Do you have an office in Dubai?", a: "No. We work remotely from India, with nearly full overlap of the working day." },
+      { q: "Do you have an office in Dubai?", a: "No. We work remotely from India, with regular calls and written updates." },
     ],
     note: "This page is general information, not legal advice.",
   }),
@@ -608,7 +608,7 @@ const baseCountries: Country[] = [
     description: "AI automation agency in India for growing businesses: WhatsApp agents, voice agents and workflow automation in English, Hindi and more. Free first audit.",
     intro: "Jade AI Labs is an Indian studio that works with businesses across India. We build WhatsApp agents, voice agents and automations that fit the tools Indian teams already use.",
     facts: [
-      { t: "Same working day", d: "We are in India too, so calls, demos and fixes happen in your own working hours." },
+      { t: "Your tools", d: "We connect what your team already uses, such as WhatsApp, Google Sheets, Tally or your CRM." },
       { t: "WhatsApp first", d: "Enquiries, bookings and order updates run on the official WhatsApp Business platform." },
       { t: "Languages", d: "English and Hindi are a good start. We test Marathi and other languages for your customers before launch." },
       { t: "Privacy", d: "We plan for the Digital Personal Data Protection Act: clear consent, limited data and simple deletion." },
@@ -627,10 +627,10 @@ const baseCountries: Country[] = [
   country({
     slug: "ai-automation-agency-singapore", cities: ["Singapore"], name: "Singapore", place: "in Singapore",
     seoTitle: "AI Automation Agency in Singapore | Jade AI Labs",
-    description: "AI automation agency for Singapore businesses: AI agents, multilingual support and workflow automation, planned around the PDPA, with daily working overlap.",
+    description: "AI automation agency for Singapore businesses: AI agents, multilingual support and workflow automation, planned around the PDPA. Free first audit.",
     intro: "Jade AI Labs works remotely with businesses in Singapore. We build AI agents and automations for regional teams that serve customers in several languages and markets.",
     facts: [
-      { t: "Time zones", d: "Singapore is 2.5 hours ahead of India, so most of the working day overlaps." },
+      { t: "Currency", d: "Quotes are in US dollars, with a Singapore dollar estimate on request." },
       { t: "Privacy", d: "We plan for the PDPA: clear purpose, consent, limited data and care when data leaves the country." },
       { t: "Languages", d: "English comes first. We can test Mandarin, Malay and Tamil with your team before launch." },
       { t: "Regional work", d: "One workflow can serve several markets, with separate rules for each country." },

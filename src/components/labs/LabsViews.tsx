@@ -249,4 +249,4 @@ export function HubView({ name, title, intro, items, groups, cols }: { name: str
   );
 }
 
-export const locationItems = countries.map((c) => ({ href: `/labs/${c.slug}`, t: c.name, d: c.cities.length > 1 ? c.cities.slice(0, 6).join(", ") : "Remote work across the whole city, with daily overlap." }));
+export const locationItems = countries.map((c) => ({ href: `/labs/${c.slug}`, t: c.name, d: c.cities.length > 1 ? c.cities.slice(0, 6).join(", ") : "Remote work across the whole city." }));
