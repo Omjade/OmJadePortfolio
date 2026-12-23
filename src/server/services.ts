@@ -6,7 +6,7 @@ export const services = () => [
   { name: "Database (Neon)", ok: has("DATABASE_URL"), need: true, does: "Keeps every signup, message, sale and visit" },
   { name: "Admin sign-in", ok: has("ADMIN_PASSWORD_HASH", "ADMIN_TOTP_SECRET"), need: true, does: "Lets only you open this dashboard" },
   { name: "Session secret", ok: (process.env.SESSION_SECRET?.length ?? 0) >= 32, need: true, does: "Signs your sign-in so it can't be faked" },
-  { name: "Email list (Kit)", ok: has("KIT_API_KEY"), need: true, does: "Adds each signup to your email list" },
+  { name: "Email list (Kit)", ok: has("KIT_API_KEY"), need: false, does: "Sends newsletters. Signups are kept here until you connect it, then added to Kit" },
   { name: "Notifications (Resend)", ok: has("RESEND_API_KEY"), need: true, does: "Emails you new messages and sends confirmations" },
   { name: "Spam check (Turnstile)", ok: has("TURNSTILE_SECRET_KEY", "NEXT_PUBLIC_TURNSTILE_SITE_KEY"), need: true, does: "Stops bots filling in the forms" },
   { name: "Scheduled jobs", ok: has("CRON_SECRET"), need: true, does: "Retries emails and sends your daily summary" },

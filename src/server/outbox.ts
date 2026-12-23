@@ -88,6 +88,14 @@ export async function enqueue(db: Pick<DB, "insert">, kind: OutboxKind, payload:
   return rows[0]?.id as string | undefined;
 }
 
+// Signups from before Kit was connected were skipped. Once the key is set, they are sent too.
+export async function queueSkippedSignups() {
+  if (!process.env.KIT_API_KEY) return;
+  const db = await getDb();
+  await db.update(outbox).set({ status: "pending", attempts: 0, nextAttemptAt: sql`now()` }).where(and(eq(outbox.kind, "kit.subscribe"), eq(outbox.status, "skipped"),
+    sql`EXISTS (SELECT 1 FROM people p JOIN subscriptions s ON s.person_id = p.id WHERE p.email = ${outbox.payload}->>'email' AND s.list = ${outbox.payload}->>'list' AND s.status = 'active')`));
+}
+
 export async function retryFailed(id: string) {
   const db = await getDb();
   await db.update(outbox).set({ status: "pending", attempts: 0, nextAttemptAt: sql`now()` }).where(and(eq(outbox.id, id), eq(outbox.status, "failed")));

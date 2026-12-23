@@ -2,7 +2,7 @@
 // Preview and local builds only warn.
 const required = [
   "DATABASE_URL", "SESSION_SECRET", "ADMIN_PASSWORD_HASH", "ADMIN_TOTP_SECRET", "CRON_SECRET",
-  "KIT_API_KEY", "RESEND_API_KEY", "TURNSTILE_SECRET_KEY", "NEXT_PUBLIC_TURNSTILE_SITE_KEY",
+  "RESEND_API_KEY", "TURNSTILE_SECRET_KEY", "NEXT_PUBLIC_TURNSTILE_SITE_KEY",
 ];
 const missing = required.filter((k) => !process.env[k]);
 const live = process.env.VERCEL_ENV === "production";

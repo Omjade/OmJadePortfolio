@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { processOutbox } from "@/server/outbox";
+import { processOutbox, queueSkippedSignups } from "@/server/outbox";
 import { requireCron } from "@/server/handle-form";
 
 export const dynamic = "force-dynamic";
@@ -9,5 +9,6 @@ export const dynamic = "force-dynamic";
 export async function GET(req: NextRequest) {
   const denied = requireCron(req);
   if (denied) return denied;
+  await queueSkippedSignups();
   return NextResponse.json({ ok: true, ...(await processOutbox({ limit: 100 })) });
 }
