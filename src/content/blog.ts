@@ -6,6 +6,7 @@ import { z } from "zod";
 import { parse as parseYaml } from "yaml";
 import { Marked } from "marked";
 import { categories, categoryUrl, hubs, type CategoryKey, type HubKey } from "./taxonomy";
+import { partnerLinks } from "./partners";
 
 // Blog posts live in content/blog/*.md (front matter + Markdown). Required fields are checked at
 // build time, so a post without a title, description or image alt text fails the build, not the visitor.
@@ -50,6 +51,7 @@ export type Post = z.infer<typeof front> & {
   words: number;
   updatedAt: Date;
   image: string;
+  affiliate: boolean; // has at least one paid partner link, so the page shows the note
 };
 
 const slugify = (s: string) => s.toLowerCase().replace(/<[^>]+>/g, "").replace(/&[a-z]+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
@@ -73,9 +75,15 @@ function load(file: string): Post {
     const title = parts[i].trim();
     sections.push({ id: slugify(title), title, html: toHtml(parts[i + 1] || "") });
   }
+  let affiliate = false;
+  for (const s of sections) {
+    const r = partnerLinks(s.html);
+    s.html = r.html;
+    affiliate ||= r.paid;
+  }
   const words = body.split(/\s+/).filter(Boolean).length + parsed.data.dek.split(/\s+/).length;
   const slug = file.replace(/\.md$/, "");
-  return { ...parsed.data, slug, url: `${categoryUrl(parsed.data.category)}/${slug}`, sections, words, readMinutes: Math.max(1, Math.round(words / 230)), updatedAt: parsed.data.updated ?? parsed.data.published, image: parsed.data.hero?.src ?? `/og/blog/${slug}.png` };
+  return { ...parsed.data, slug, url: `${categoryUrl(parsed.data.category)}/${slug}`, sections, words, readMinutes: Math.max(1, Math.round(words / 230)), updatedAt: parsed.data.updated ?? parsed.data.published, image: parsed.data.hero?.src ?? `/og/blog/${slug}.png`, affiliate };
 }
 
 export const allPosts = cache((): Post[] => {

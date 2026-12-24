@@ -1,0 +1,7 @@
+/* The height is kept free before the ad arrives, so the text never jumps while someone reads. */
+.ad-slot { margin: 32px 0; text-align: center; }
+.ad-slot small { display: block; margin-bottom: 6px; font-size: 12px; color: #5A5B60; }
+.ad-slot > div { min-height: 280px; }
+.ad-side { margin: 0; }
+.pg-post .art p.aff-note { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: #5A5B60; }
+.pg-post .art p.aff-note a { text-decoration: underline; }

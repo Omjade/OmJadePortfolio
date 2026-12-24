@@ -39,6 +39,7 @@ Next.js 16 (App Router), React 19, TypeScript. Before changing framework code, r
 13. Industry pages live at `/labs/ai-for-<id>`, country pages at `/labs/ai-automation-agency-<country>`. Name an address after what people search for.
 14. Blog and news pictures are official: a company's real logo (`brand:` in the story, drawn from `BrandIcon.tsx`), a press image with a credit where its terms allow it, or our own screenshots. No AI-made pictures. Stock photos are CC0 only, listed in `docs/photo-sources.md`, and never shown as clients or team.
 15. The agency takes on any AI work. Never write that it does "only" certain things; send open requests to `/labs/contact`.
+16. Affiliate links are written `[text](partner:<id>)` and live only in `src/content/partners.ts`. Never paste one into a post. Recommend only tools Om has used, and never state a rate, result or test that didn't happen. Ad places are in `AdSlot.tsx`; read its notes before switching one on.
 
 ## Commands
 

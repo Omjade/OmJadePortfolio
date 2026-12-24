@@ -3,6 +3,7 @@ import Pic from "@/components/Pic";
 import PostCard from "./PostCard";
 import AgentLoop from "./AgentLoop";
 import TocSpy from "./TocSpy";
+import AdSlot from "./AdSlot";
 import { CommunityMini, CommunityOffer, EmailOffer, LabsMini, LabsOffer, ProductCard } from "./Offers";
 import { ReelCard } from "@/components/Reels";
 import { reelFor } from "@/content/videos";
@@ -61,6 +62,7 @@ export default function PostView({ post, relatedPosts }: { post: Post; relatedPo
               </small>
             </div>
           </div>
+          {post.affiliate && <p className="aff-note">Some links in this post are affiliate links. If you buy through one, I may earn a commission at no extra cost to you. <Link href="/disclosure">How this works</Link></p>}
           <div className="kt">
             <span className="mono">Key takeaways</span>
             <ul>{post.takeaways.map((t) => <li key={t}>{t}</li>)}</ul>
@@ -73,12 +75,14 @@ export default function PostView({ post, relatedPosts }: { post: Post; relatedPo
             </figure>
           )}
           {intro && <div className="prose" dangerouslySetInnerHTML={{ __html: intro.html }} />}
+          <AdSlot place="afterIntro" />
           {body.map((s, i) => (
             <section key={s.id} className="prose-sec" aria-labelledby={s.id}>
               <h2 id={s.id}>{s.title}</h2>
               <div className="prose" dangerouslySetInnerHTML={{ __html: s.html }} />
               {i === 0 && first}
               {i === mid && <EmailOffer slug={post.slug} list={post.emailList} title={post.emailOffer} text={post.emailOfferText} />}
+              {i === mid + 1 && i < body.length - 1 && <AdSlot place="middle" />}
               {i === body.length - 1 && i > mid && second}
             </section>
           ))}
@@ -106,6 +110,7 @@ export default function PostView({ post, relatedPosts }: { post: Post; relatedPo
               </ol>
             </div>
           )}
+          <AdSlot place="end" />
           <div className="author">
             <Pic src="/images/om-jade-portrait.jpg" alt="Om Jade" sizes="72px" />
             <div>
@@ -123,6 +128,7 @@ export default function PostView({ post, relatedPosts }: { post: Post; relatedPo
         <aside className="rail r2" aria-label="From Om Jade">
           {business ? <LabsMini /> : <CommunityMini />}
           <ProductCard />
+          <AdSlot place="side" />
           <ReelCard id={reelFor(cat.path).id} note="Watch" />
         </aside>
       </div>
