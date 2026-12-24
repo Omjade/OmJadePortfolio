@@ -54,6 +54,8 @@ export type Post = z.infer<typeof front> & {
 
 const slugify = (s: string) => s.toLowerCase().replace(/<[^>]+>/g, "").replace(/&[a-z]+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
 const marked = new Marked({ gfm: true });
+// Each table sits in its own frame, so a wide one slides sideways on a phone and the page doesn't.
+const toHtml = (md: string) => (marked.parse(md) as string).replace(/<table>/g, '<div class="tbl" tabindex="0" role="region" aria-label="Table"><table>').replace(/<\/table>/g, "</table></div>");
 
 function load(file: string): Post {
   const raw = fs.readFileSync(path.join(DIR, file), "utf8").replace(/[\u200B-\u200D\u2060\uFEFF]/g, ""); // strip invisible Unicode
@@ -66,10 +68,10 @@ function load(file: string): Post {
   // split the body into H2 sections; each becomes an anchor in "On this page"
   const parts = body.split(/^## +(.+)$/m);
   const sections: Post["sections"] = [];
-  if (parts[0].trim()) sections.push({ id: "intro", title: "", html: marked.parse(parts[0]) as string });
+  if (parts[0].trim()) sections.push({ id: "intro", title: "", html: toHtml(parts[0]) });
   for (let i = 1; i < parts.length; i += 2) {
     const title = parts[i].trim();
-    sections.push({ id: slugify(title), title, html: marked.parse(parts[i + 1] || "") as string });
+    sections.push({ id: slugify(title), title, html: toHtml(parts[i + 1] || "") });
   }
   const words = body.split(/\s+/).filter(Boolean).length + parsed.data.dek.split(/\s+/).length;
   const slug = file.replace(/\.md$/, "");

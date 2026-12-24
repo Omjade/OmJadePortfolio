@@ -69,7 +69,7 @@ If you wonder why this counts as an agent and not a chat, read [what an AI agent
 
 ## What do you need?
 
-- A computer with Claude Code, or another Claude app that can run code
+- A computer with [Claude Code](/blog/tutorials/how-to-use-claude-code), or another Claude app that can run code
 - **ffmpeg**, the free tool that cuts and exports video
 - **Python**, which many of the helper scripts use
 - A vertical clip with clear sound

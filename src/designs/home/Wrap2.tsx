@@ -13,7 +13,7 @@ const meta = { fontSize: "13px", color: "#55575C" };
 function Story({ post, thumb, dek, first }: { post: Post; thumb?: boolean; dek?: boolean; first?: boolean }) {
   return (
     <Link href={post.url} className="story" style={first ? { borderTop: "0", paddingTop: "0" } : undefined}>
-      {thumb && <Thumb kind={thumbOf[post.category]} />}
+      {thumb && <Thumb kind={thumbOf[post.category]} slug={post.slug} />}
       <Kick>{categories[post.category].name}</Kick>
       <span className="np-h" style={{ fontSize: thumb || dek ? "22px" : "19px" }}>{post.title}</span>
       {dek && <span style={{ fontSize: "14px", lineHeight: "1.5", color: "#3A3B3F" }}>{post.description}</span>}
@@ -54,7 +54,7 @@ export default function Wrap2() {
             {` · ${categories[lead.category].name}`}
           </span>
           <span className="np-h" style={{ fontSize: "46px", letterSpacing: "-.035em", lineHeight: "1.02" }}>{lead.title}</span>
-          <Thumb kind={thumbOf[lead.category]} />
+          <Thumb kind={thumbOf[lead.category]} slug={lead.slug} />
           <p className="dek" style={{ margin: "0", fontSize: "17px", lineHeight: "1.6", color: "#3A3B3F" }}>{lead.dek}</p>
           <span style={meta}>By Om Jade · {lead.readMinutes} min read</span>
         </Link>

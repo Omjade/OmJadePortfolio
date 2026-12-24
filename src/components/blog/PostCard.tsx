@@ -21,10 +21,10 @@ export const dotOf: Record<CategoryKey, string> = {
 };
 
 // One post card, as designed (design 23/24 .pc). Needs the page's design CSS (blog or post).
-export default function PostCard({ post, feat }: { post: Pick<Post, "url" | "title" | "description" | "category" | "readMinutes">; feat?: boolean }) {
+export default function PostCard({ post, feat }: { post: Pick<Post, "slug" | "url" | "title" | "description" | "category" | "readMinutes">; feat?: boolean }) {
   return (
     <Link href={post.url} className={`pc${feat ? " feat" : ""}`}>
-      <Thumb kind={thumbOf[post.category]} />
+      <Thumb kind={thumbOf[post.category]} slug={post.slug} />
       <div className="pc-b">
         <span className="pc-c">
           <i style={{ background: dotOf[post.category] }} />

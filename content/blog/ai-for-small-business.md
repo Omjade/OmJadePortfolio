@@ -86,13 +86,13 @@ You don't need all ten. One that works is better than five half-built ones.
 
 ### Customer messages, bookings and missed calls
 
-Start here if you lose work because you can't answer fast enough. For AI customer service, write your ten most common questions and one approved answer for each. An AI chatbot, or an assistant on WhatsApp or email, can then use only those answers.
+Start here if you lose work because you can't answer fast enough. For AI customer service, write your ten most common questions and one approved answer for each. An [AI chatbot for a small business](/blog/business/ai-chatbot-for-small-business), or an assistant on WhatsApp or email, can then use only those answers.
 
-For appointment booking, connect it to your real calendar so it offers only free times. For missed calls, a short text back can be enough: "Sorry we missed you. What do you need, and when can we call?" You don't need a talking robot on day one.
+For [appointment booking](/blog/business/ai-appointment-scheduling), connect it to your real calendar so it offers only free times. For missed calls, a short text back can be enough: "Sorry we missed you. What do you need, and when can we call?" You don't need a talking robot on day one.
 
 ### New leads and quotes
 
-A new lead goes cold while you are busy with a customer. AI can answer in a minute, ask your three key questions and put the answers in a sheet. When you call, you already know the job, the place and the budget.
+A [new lead](/blog/business/ai-lead-generation) goes cold while you are busy with a customer. AI can answer in a minute, ask your three key questions and put the answers in a sheet. When you call, you already know the job, the place and the budget.
 
 For quotes, let AI fill your own template from your notes or a voice message. Prices should come from your price list, never from the model.
 
@@ -135,7 +135,7 @@ Use numbers from your own business. Here is an example with made-up numbers, so 
 - If the tools cost $40 a month, you are $110 better off each month.
 - If setup took 12 hours, it cost $240. It pays for itself in a little over two months.
 
-Most people forget two things in this sum: the time to check the results and the time to set it up. Include both, and the return on investment is honest. Then add what is harder to count, such as faster replies or fewer missed bookings, as a bonus and not as the reason.
+Most people forget two things in this sum: the time to check the results and the time to set it up. Include both, and the [return on investment](/blog/business/ai-roi) is honest. Then add what is harder to count, such as faster replies or fewer missed bookings, as a bonus and not as the reason.
 
 ## What does the first week look like?
 
@@ -150,7 +150,7 @@ If it doesn't save time after two weeks, stop. That is a useful answer too, and 
 
 ## What rules should your team follow?
 
-You don't need a long AI policy for employees. One page that people read is better than twenty that they don't. Start with these:
+You don't need a long AI policy for employees. One page that people read is better than twenty that they don't, and you can copy this [AI policy template](/blog/business/ai-policy-template). Start with these:
 
 1. **Never paste** passwords, card numbers, health details or customer lists into an AI tool.
 2. **Use the approved tools only.** List them by name, with the account to use.

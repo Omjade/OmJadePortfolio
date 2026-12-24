@@ -90,7 +90,7 @@ Don't wait until you feel ready. Move on when you can do the thing in the last c
 
 **Model APIs.** Call a large language model (LLM) from code without a framework. Learn to write a clear prompt, to get structured output such as JSON, and to handle slow or failed calls. Write down what each call costs.
 
-**Retrieval.** Split documents into parts, turn them into embeddings, store them in a vector database and fetch the right parts for a question. Look at the fetched text before you look at the answer. When a RAG system is wrong, it often found the wrong passage.
+**Retrieval.** Split documents into parts, turn them into embeddings, store them in a vector database and fetch the right parts for a question. Look at the fetched text before you look at the answer. When a [RAG system](/blog/learn/what-is-rag-in-ai) is wrong, it often found the wrong passage.
 
 **Agents.** Some companies now hire for this alone, under titles such as agentic AI engineer. Give a model two or three tools and a limit on steps. Start with [how an AI agent works](/blog/learn/what-is-an-ai-agent), then build one by hand before you try a framework such as LangGraph.
 
@@ -167,7 +167,7 @@ Practise answering these out loud, with one of your own projects:
 5. How would you make it cheaper or faster?
 6. What did you get wrong, and what did you change?
 
-You won't need perfect answers. Interviewers want to see how you think when something is not clear.
+You won't need perfect answers, and you can practise with these [25 interview questions](/blog/careers/ai-engineer-interview-questions). Interviewers want to see how you think when something is not clear.
 
 ## What should you avoid?
 

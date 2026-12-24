@@ -9,12 +9,12 @@ import { categories, categoryUrl, hubs, type CategoryKey, type HubKey } from "@/
 
 // Real update dates per page. Change the date when the page's content changes.
 const pages: { path: string; updated: string; priority: number; show?: boolean }[] = [
-  { path: "/", updated: "2026-12-22", priority: 1 },
+  { path: "/", updated: "2026-12-25", priority: 1 },
   { path: "/about", updated: "2026-12-22", priority: 0.8 },
   { path: "/portfolio", updated: "2026-12-22", priority: 0.8 },
   { path: "/contact", updated: "2026-12-22", priority: 0.6 },
   { path: "/news", updated: "2026-12-23", priority: 0.9, show: live.news },
-  { path: "/blog", updated: "2026-12-22", priority: 0.9, show: live.blog },
+  { path: "/blog", updated: "2026-12-25", priority: 0.9, show: live.blog },
   { path: "/free", updated: "2026-12-22", priority: 0.9, show: live.free },
   { path: "/community", updated: "2026-12-22", priority: 0.9, show: live.community },
   { path: "/store", updated: "2026-12-22", priority: 0.8, show: live.store },

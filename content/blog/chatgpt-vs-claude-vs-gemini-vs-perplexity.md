@@ -132,7 +132,7 @@ Be careful with private information too. Read the data settings, turn off anythi
 
 ### Why do AI assistants make things up?
 
-A language model writes the words that are likely to come next. Often those words are true. Sometimes they only sound true, and this is called a **hallucination**. It happens more with rare facts, exact numbers, quotes and anything recent.
+A language model writes the words that are likely to come next. Often those words are true. Sometimes they only sound true, and this is called a **hallucination**. Here is [why it happens and how to check](/blog/learn/ai-hallucinations). It happens more with rare facts, exact numbers, quotes and anything recent.
 
 You can lower the risk. Give the assistant the document instead of asking from memory. Ask it to say "I don't know" when the answer is not there. Ask for the exact sentence it used. And check anything you would be embarrassed to get wrong.
 
@@ -165,7 +165,7 @@ The way you ask makes a bigger difference than the brand. Five habits help every
 - **Set limits.** Length, tone, format and what to leave out.
 - **Ask for questions first.** "Ask me anything you need before you start."
 
-Save instructions you repeat as custom instructions or in a project. You can find ready prompts in the free [AI starter kit](/starter-kit).
+Save instructions you repeat as [custom instructions](/blog/tutorials/chatgpt-custom-instructions) or in a project. You can find ready prompts in the free [AI starter kit](/starter-kit).
 
 ## What should you do next?
 

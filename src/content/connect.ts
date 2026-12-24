@@ -20,6 +20,14 @@ const industries: Record<string, string[]> = {
   "edit-reels-with-claude": ["coaches-and-creators", "marketing-agencies"],
   "chatgpt-vs-claude-vs-gemini-vs-perplexity": ["education", "startups-and-it"],
   "how-to-become-an-ai-engineer": ["saas", "startups-and-it"],
+  "ai-chatbot-for-small-business": ["restaurants", "salons-and-spas", "ecommerce"],
+  "ai-policy-template": ["law-firms", "accounting-firms", "healthcare"],
+  "ai-roi": ["manufacturing", "logistics"],
+  "ai-appointment-scheduling": ["dental-clinics", "salons-and-spas", "veterinary-clinics"],
+  "ai-lead-generation": ["real-estate", "home-services", "marketing-agencies"],
+  "n8n-vs-zapier": ["ecommerce", "startups-and-it"],
+  "what-is-rag-in-ai": ["law-firms", "saas"],
+  "ai-automation-specialist": ["marketing-agencies"],
 };
 
 export type PageLink = { href: string; label: string };

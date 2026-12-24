@@ -1,8 +1,11 @@
 // Category thumbnails drawn in CSS, taken from the designs (post.css / blog.css th-* classes).
 // Used by post cards on the blog, hubs, related posts and the homepage.
+import PostArt, { hasArt } from "./PostArt";
+
 export type ThumbKind = "bip" | "biz" | "career" | "com" | "learn" | "news" | "tools" | "tut";
 
-export default function Thumb({ kind }: { kind: ThumbKind }) {
+export default function Thumb({ kind, slug }: { kind: ThumbKind; slug?: string }) {
+  if (hasArt(slug)) return <PostArt slug={slug} />; // the post's own drawing; the ones below are per category
   switch (kind) {
     case "bip":
       return (

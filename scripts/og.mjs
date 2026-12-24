@@ -61,10 +61,11 @@ for (const c of cards) {
 const base = process.env.OG_BASE || "http://localhost:3300";
 const site = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, reducedMotion: "reduce" });
 await site.goto(`${base}/blog`, { waitUntil: "load" });
-await site.addStyleTag({ content: "section{content-visibility:visible!important}.niche .th{height:300px!important;border:0!important}.niche .pc{transition:none!important}" });
+const drawAt = () => site.addStyleTag({ content: "section{content-visibility:visible!important}.niche .th{height:300px!important;border:0!important}.niche .pc{transition:none!important}.th.pa{width:367px!important;height:300px!important}" });
+await drawAt();
 for (const c of posts) {
   const own = site.locator(`.niche-grid a.pc[href="${c.href}"] .th`);
-  if (!(await own.count())) await site.goto(`${base}${c.href.replace(/\/[^/]+$/, "")}`, { waitUntil: "load" });
+  if (!(await own.count())) { await site.goto(`${base}${c.href.replace(/\/[^/]+$/, "")}`, { waitUntil: "load" }); await drawAt(); }
   const th = (await own.count()) ? own : site.locator(`a.pc[href="${c.href}"] .th`).first();
   const img = (await th.screenshot()).toString("base64");
   await page.setContent(html({ ...c, photo: false, art: `data:image/png;base64,${img}` }), { waitUntil: "networkidle" });

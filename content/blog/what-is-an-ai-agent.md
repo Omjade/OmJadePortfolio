@@ -110,7 +110,7 @@ If an agent seems forgetful, check what it was given before you blame the model.
 
 Each tool is a small, named action with a clear description, such as "find order by number". The model reads the descriptions and asks for the tool it wants. Your software then runs the action.
 
-You will also hear about the **Model Context Protocol**, or MCP. It is an open standard for connecting AI apps to outside data and tools. Its own documentation compares it to a USB-C port: one shared way to plug things in, instead of a custom cable for every app.
+You will also hear about the **Model Context Protocol**, or MCP. It is an open standard for connecting AI apps to outside data and tools. Its own documentation compares it to a USB-C port: one shared way to plug things in, instead of a custom cable for every app. You can [build a small MCP server](/blog/tutorials/how-to-build-an-mcp-server) yourself.
 
 ## Do you need an agent or a workflow?
 
@@ -218,7 +218,7 @@ Run the same 20 cases again each time you change the instructions. Without that,
 - **Agentic AI:** systems where the model decides some of its own steps.
 - **Prompt:** the text you give the model, including the instructions.
 - **Tool calling:** when a model asks your software to run an action.
-- **RAG:** finding the right passages in your documents and giving them to the model before it answers.
+- **[RAG](/blog/learn/what-is-rag-in-ai):** finding the right passages in your documents and giving them to the model before it answers.
 - **Orchestration:** the code or tool that decides what runs, and in which order.
 - **Guardrails:** the checks and limits around an agent.
 

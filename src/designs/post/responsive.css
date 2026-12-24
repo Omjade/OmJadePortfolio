@@ -11,7 +11,9 @@
 .pg-post .prose code { font: 500 .9em var(--f-mono); background: #F2F2EE; padding: 2px 6px; border-radius: 6px; }
 .pg-post .prose pre { margin: 0; padding: 18px; background: #0E0E0E; color: #F4F4F1; border-radius: 16px; overflow-x: auto; }
 .pg-post .prose pre code { background: none; padding: 0; color: inherit; }
-.pg-post .prose table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 16px; border: 1.5px solid #0E0E0E; border-radius: 18px; overflow: hidden; }
+.pg-post .prose .tbl { border: 1.5px solid #0E0E0E; border-radius: 18px; overflow: auto hidden; max-width: 100%; }
+.pg-post .prose table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 16px; }
+@media (max-width: 700px) { .pg-post .prose .tbl:has(th:nth-child(4)) table { min-width: 540px; } .pg-post .prose .tbl:has(th:nth-child(5)) table { min-width: 640px; } }
 .pg-post .prose th { background: #0E0E0E; color: #F4F4F1; text-align: left; font: 700 14px var(--f-tight); padding: 12px 14px; }
 .pg-post .prose td { padding: 12px 14px; border-top: 1px solid #CBCBC4; vertical-align: top; }
 .pg-post .prose tr td:first-child { font-weight: 600; }
@@ -92,3 +94,7 @@
 .pg-post .prose-sec .c-email, .pg-post .prose-sec .o-box { margin-top: 28px; }
 .pg-post .rail .o-mini { padding: 12px 14px; }
 @media (max-height: 760px) and (min-width: 1001px) { .pg-post .rail .r1 { display: none; } }
+/* long code words inside a table break onto the next line, so the table never gets wider than a phone */
+.pg-post .prose td code, .pg-post .prose th code { white-space: normal; overflow-wrap: anywhere; }
+.pg-post .prose :not(pre) > code { overflow-wrap: anywhere; }
+@media (max-width: 700px) { .pg-post .prose .tbl:has(th:nth-child(4))::before { content: "Slide the table to see every column \2192"; position: sticky; left: 0; display: block; width: fit-content; padding: 10px; font: 600 13px/1.3 var(--f-sans); color: #3A3B3F; } }
