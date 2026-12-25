@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { areaOf, channelOf, cleanHost, cleanPath, cleanTag, deviceOf, isBot, isGoal } from "@/lib/visit";
-import { askQuestion } from "@/lib/ask-ai";
+import { askQuestion, askTools } from "@/lib/ask-ai";
 import { nextSteps, type Facts } from "@/lib/insights";
 
 describe("visit statistics", () => {
@@ -36,6 +36,7 @@ describe("visit statistics", () => {
     }
     expect(askQuestion("/labs/ai-for-dental-clinics")).toContain('"ai for dental clinics"');
     expect(askQuestion("/blog/tools/n8n-pricing")).toContain('"n8n pricing"');
+    for (const t of askTools) expect(decodeURIComponent(t.url(askQuestion("/labs")!))).toContain("https://omjade.com/labs\n\nRead this page"); // no tool opens empty
     expect(askQuestion("/privacy")).toBeNull();
   });
   it("skips bots and reads the device", () => {

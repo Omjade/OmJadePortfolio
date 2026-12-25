@@ -36,11 +36,11 @@ export function askQuestion(path: string): string | null {
   return null;
 }
 
-// Gemini has no address that takes a question, so its button copies the question first.
+// The Gemini app ignores a question in a link (tested 25 December 2026), so Google is reached through AI Mode, which runs on Gemini.
 export const askTools = [
   { id: "openai", name: "ChatGPT", url: (q: string) => `https://chatgpt.com/?hints=search&q=${encodeURIComponent(q)}` },
   { id: "claude", name: "Claude", url: (q: string) => `https://claude.ai/new?q=${encodeURIComponent(q)}` },
-  { id: "gemini", name: "Gemini", copy: true, url: () => "https://gemini.google.com/app" },
+  { id: "google", name: "Google AI", url: (q: string) => `https://www.google.com/search?udm=50&q=${encodeURIComponent(q)}` },
   { id: "perplexity", name: "Perplexity", url: (q: string) => `https://www.perplexity.ai/search?q=${encodeURIComponent(q)}` },
   { id: "x", name: "Grok", url: (q: string) => `https://grok.com/?q=${encodeURIComponent(q)}` },
 ] as const;
