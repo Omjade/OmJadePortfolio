@@ -207,3 +207,11 @@
 @media (min-width: 620px) and (max-width: 900px) { .pg-home .pm { max-width: 520px; align-self: center; } }
 /* an open panel keeps its full text colour under the pointer or after a tap */
 .pg-home .pn:hover { color: #0E0E0E; }
+/* small laptops and sideways tablets: slim closed panels, so the open one has room for its picture */
+@media (min-width: 901px) and (max-width: 1240px) {
+  .pg-home .pn { min-width: 92px; padding: 28px 20px; }
+  .pg-home .pn.on, .pg-home .acc:hover .pn:hover { flex-grow: 30; }
+  .pg-home .pm { right: 20px; left: 260px; }
+  .pg-home .art-chat p { max-width: 92%; font-size: 15px; padding: 11px 14px; }
+}
+@media (min-width: 901px) and (max-width: 1010px) { .pg-home .pm { display: none; } .pg-home .pn .more { width: 100%; } }
