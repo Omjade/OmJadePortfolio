@@ -13,7 +13,7 @@ const pages: { path: string; updated: string; priority: number; show?: boolean }
   { path: "/about", updated: "2026-12-22", priority: 0.8 },
   { path: "/portfolio", updated: "2026-12-22", priority: 0.8 },
   { path: "/contact", updated: "2026-12-22", priority: 0.6 },
-  { path: "/news", updated: "2026-12-23", priority: 0.9, show: live.news },
+  { path: "/news", updated: "2026-12-25", priority: 0.9, show: live.news },
   { path: "/blog", updated: "2026-12-25", priority: 0.9, show: live.blog },
   { path: "/free", updated: "2026-12-22", priority: 0.9, show: live.free },
   { path: "/community", updated: "2026-12-22", priority: 0.9, show: live.community },

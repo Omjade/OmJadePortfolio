@@ -1,5 +1,5 @@
 // Renders share images (1200x630) in the brand fonts with the installed Edge/Chrome.
-// Usage: node scripts/og.mjs [blog]  -> public/og/<name>.png and one per post in public/og/blog/ ("blog": posts only)
+// Usage: node scripts/og.mjs [blog [slug ...]]  -> public/og/<name>.png and one per post in public/og/blog/ ("blog": posts only, slugs: just those)
 import { chromium } from "playwright-core";
 import fs from "node:fs";
 import path from "node:path";
@@ -24,6 +24,8 @@ const posts = fs.readdirSync("content/blog").filter((f) => f.endsWith(".md")).ma
   return { name: `blog/${f.replace(".md", "")}`, slug: f.replace(".md", ""), href: `/blog/${paths[m.category] ?? m.category}/${f.replace(".md", "")}`, kicker: names[m.category], title: m.title };
 });
 if (process.argv[2] === "blog") cards.length = 0;
+const only = process.argv.slice(3);
+if (only.length) posts.splice(0, posts.length, ...posts.filter((p) => only.includes(p.slug)));
 
 const photo = "data:image/jpeg;base64," + fs.readFileSync("public/images/om-jade-portrait.jpg").toString("base64");
 const html = (c) => `<!doctype html><html><head><meta charset="utf-8">

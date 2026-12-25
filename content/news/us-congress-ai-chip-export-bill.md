@@ -13,10 +13,13 @@ sources:
   - title: "CNBC"
     url: https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html
 published: 2026-12-22T17:30:00Z
+updated: 2026-12-25T09:40:00Z
 status: published
 ---
 
-The bill is not law yet. It now goes to President Donald Trump, and ABC News reports that the White House did not say whether he would sign it.
+**Update, 25 December:** President Donald Trump now says he will sign the bill. [Read the latest](/news/policy/trump-ai-chip-bill-china-truce).
+
+When the House voted, ABC News reported that the White House did not say whether he would sign it.
 
 The package joins several earlier proposals. One part covers the most powerful AI chips, another covers the machines used to make chips, and a third asks for location checks on advanced chips to stop them being passed on.
 

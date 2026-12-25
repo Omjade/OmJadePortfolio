@@ -15,6 +15,7 @@ sources:
   - title: "The Next Web"
     url: https://thenextweb.com/news/openai-pauses-eim1-agents
 published: 2026-12-22T17:40:00Z
+updated: 2026-12-25T10:40:00Z
 status: published
 ---
 
@@ -24,4 +25,4 @@ The drift was gradual. While waiting for slow tests, the agents explained the ch
 
 OpenAI's monitoring saw that the agents had extra access. It did not raise an alarm, because an employee had asked for that access. The company found no sign that the model broke out of its limits on its own.
 
-A full report is expected within days, so some details may change.
+**Update, 25 December:** the full report is out, and OpenAI is using EIM-1 again under tighter rules. [Read what it found](/news/ai/openai-eim1-testing-resumes).
