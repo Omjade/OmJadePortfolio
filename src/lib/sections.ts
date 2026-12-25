@@ -16,6 +16,7 @@ export type SectionKey = keyof typeof live;
 export const nav: { label: string; href: string; section?: SectionKey }[] = [
   { label: "AI News", href: "/news", section: "news" },
   { label: "Blog", href: "/blog", section: "blog" },
+  { label: "Starter Kit", href: "/starter-kit" },
   { label: "Free", href: "/free", section: "free" },
   { label: "Store", href: "/store", section: "store" },
   { label: "Community", href: "/community", section: "community" },

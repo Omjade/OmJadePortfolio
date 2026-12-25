@@ -16,6 +16,7 @@ Next.js 16 (App Router), React 19, TypeScript. Before changing framework code, r
 | `src/lib/sections.ts` | Which sections are live. Links to a section show only when it is live |
 | `src/lib/forms.ts` | Form rules, used in the browser and on the server |
 | `src/content/`, `content/` | Blog and news loaders, Labs pages, videos; posts and stories as Markdown |
+| `src/components/dot/`, `src/content/dot.ts` | Dot, the logo dot that peeks from the corner with one line and one link per section |
 | `src/components/labs/` | Jade AI Labs header, footer and page templates |
 | `src/server/` | Database, capture (save first), delivery queue, Kit, Resend, guards |
 | `scripts/` | Converter, screenshots and layout check, site crawl, browser journeys, migrations |

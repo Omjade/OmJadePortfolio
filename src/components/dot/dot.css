@@ -1,0 +1,27 @@
+/* Dot, the logo's lime dot, playing hide and seek at the right edge of the screen.
+   --show is how much of Dot peeks out: never more than the empty margin beside the page (--gut in globals.css). */
+.ojd { --size: 62px; --show: clamp(17px, calc(var(--gut, 20px) - 5px), 46px); position: fixed; right: env(safe-area-inset-right); z-index: 30; width: 0; height: 0; }
+.ojd-face { position: absolute; top: calc(var(--size) / -2); left: 0; width: var(--size); height: var(--size); padding: 0; border: 0; background: none; cursor: pointer; visibility: hidden; transform: translateX(8px) rotate(14deg); transition: transform .6s cubic-bezier(.3,1.5,.5,1), visibility 0s .6s; -webkit-tap-highlight-color: transparent; }
+.ojd.peek .ojd-face { visibility: visible; transform: translateX(calc(var(--show) * -1)) rotate(-7deg); transition-delay: 0s; }
+.ojd.open .ojd-face { visibility: visible; transform: translateX(calc((var(--size) + 12px) * -1)) rotate(0deg); transition-delay: 0s; }
+.ojd-art { display: block; width: 100%; height: 100%; overflow: visible; transform-origin: 50% 90%; }
+.ojd.peek:not(.open) .ojd-art { animation: ojd-look 2.6s ease-in-out .7s 2; }
+.ojd.open .ojd-art { animation: ojd-hop 1s ease .15s 2; }
+.ojd-eye { transform-box: fill-box; transform-origin: center; animation: ojd-blink 3.4s infinite; }
+.ojd-top { transform-origin: 52px 30px; } .ojd.open .ojd-top { animation: ojd-tip 1s ease .15s 2; }
+.ojd-face:focus-visible { outline: 3px solid #0E0E0E; outline-offset: 2px; border-radius: 50%; }
+.ojd-say { position: absolute; right: calc(var(--size) + 22px); top: 0; box-sizing: border-box; width: max-content; max-width: min(250px, calc(100vw - var(--size) - 46px)); padding: 13px 38px 9px 16px; border: 2px solid #0E0E0E; border-radius: 18px 18px 5px 18px; background: #FFF; color: #0E0E0E; visibility: hidden; opacity: 0; transform: translateY(-50%) translateX(14px) scale(.92); transform-origin: 100% 60%; transition: transform .35s cubic-bezier(.2,1.3,.4,1), opacity .2s ease, visibility 0s .35s; }
+.ojd.open .ojd-say { visibility: visible; opacity: 1; transform: translateY(-50%); transition-delay: .12s, .12s, 0s; }
+.ojd-say p { margin: 0; font: 600 15px/1.35 var(--f-sans); text-wrap: balance; }
+:root:root .ojd-say a { display: inline-block; padding: 10px 0; color: #0E0E0E; font: 700 15px/1.2 var(--f-sans); text-decoration: underline; text-decoration-color: #8FB81F; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.ojd-say button { position: absolute; top: 2px; right: 2px; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 99px; background: none; color: #55575C; font: 500 20px/1 var(--f-sans); cursor: pointer; }
+.ojd-say button:hover { background: #F0F0EC; color: #0E0E0E; }
+@keyframes ojd-blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.08); } }
+@keyframes ojd-look { 0%, 100% { transform: none; } 30% { transform: translateX(-2px) rotate(-6deg); } 65% { transform: translateX(3px) rotate(4deg); } }
+@keyframes ojd-hop { 0%, 60%, 100% { transform: none; } 12% { transform: scale(1.08, .9); } 30% { transform: translateY(-11px) scale(.95, 1.06); } 48% { transform: scale(1.06, .93); } }
+@keyframes ojd-tip { 0%, 60%, 100% { transform: none; } 32% { transform: translateY(-5px) rotate(-5deg); } }
+@media (max-width: 700px) { .ojd { --size: 50px; } }
+/* phones held sideways: too little height to play */
+@media (max-height: 420px) { .ojd { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ojd *, .ojd { animation: none !important; transition: none !important; } }
+@media print { .ojd { display: none; } }

@@ -19,6 +19,17 @@ const words: [RegExp, string][] = [
 ];
 const industryOf = (t: string) => words.find(([r]) => r.test(t))?.[1] ?? "industries";
 
+// We build the content system; Blaze Vista Studio edits the videos.
+const MadeForYou = () => (
+  <section className="wrap reveal lt-made" style={{ paddingBottom: "var(--sec)" }}>
+    <div>
+      <h2 className="disp">Rather have the videos <span className="lime">made for you?</span></h2>
+      <p>Blaze Vista Studio is a creative studio that edits Reels, Shorts, YouTube videos, podcasts and ads for creators and brands, and designs thumbnails and motion graphics.</p>
+      <a href="https://blazevistastudio.com/?utm_source=omjade&utm_medium=site&utm_campaign=ai-content" className="btn b-line" target="_blank" rel="noopener">Visit Blaze Vista Studio <span className="ar" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+);
+
 export function ServiceView({ s }: { s: Service }) {
   return (
     <>
@@ -60,6 +71,7 @@ export function ServiceView({ s }: { s: Service }) {
           ))}
         </div>
       </section>
+      {s.slug === "ai-content" && <MadeForYou />}
       <Process />
       <section className="paper" style={{ padding: "var(--sec) 0" }}>
         <div className="wrap lt-two">

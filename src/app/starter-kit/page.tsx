@@ -7,7 +7,7 @@ import { CommunityOffer, LabsOffer, ProductCard } from "@/components/blog/Offers
 import { pageMeta } from "@/lib/seo";
 import "./kit.css";
 
-// The free AI starter kit, sent by email after signup. Kept out of search so it stays a subscriber extra.
+// The free AI starter kit, sent by email after signup and linked in the menu and footer. Kept out of search results.
 export const metadata = pageMeta({ title: "Your Free AI Starter Kit | Om Jade", description: "Free AI courses, tools, prompts and a 7-day plan.", path: "/starter-kit", noindex: true });
 
 const courses = [
@@ -67,7 +67,7 @@ function ReadNext({ part }: { part: keyof typeof guides }) {
 export default function StarterKit() {
   return (
     <>
-      <SiteHeader />
+      <SiteHeader current="/starter-kit" />
       <main id="main" className="kit oj-wrap">
         <header className="kit-head">
           <h1>Your free <span>AI starter kit.</span></h1>

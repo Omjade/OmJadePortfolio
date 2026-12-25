@@ -14,6 +14,7 @@ const columns: { title: string; links: L[] }[] = [
     links: [
       { label: "AI News", href: "/news", section: "news" },
       { label: "Blog", href: "/blog", section: "blog" },
+      { label: "Free AI starter kit", href: "/starter-kit" },
       { label: "Free guides", href: "/free", section: "free" },
       { label: "The Weekly", href: "/#newsletter" },
     ],

@@ -177,3 +177,5 @@
 }
 .lt-mail { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin: 0; padding-top: 22px; border-top: 1px solid #1F342C; font-size: 15px; color: #A8B7B0; }
 :root:root .lt-mail a { display: inline-flex; align-items: center; min-height: 44px; color: #C9F543; font: 700 clamp(18px, 2vw, 22px)/1.2 var(--f-tight); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; overflow-wrap: anywhere; }
+.lt-made > div { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: clamp(24px, 4vw, 48px); border: 1px solid #24503F; border-radius: 28px; background: #0B1F18; }
+.lt-made h2 { margin: 0; font-size: clamp(28px, 4vw, 44px); line-height: 1.05; } .lt-made p { margin: 0; max-width: 680px; font-size: 17px; line-height: 1.6; color: #C7D1CB; }

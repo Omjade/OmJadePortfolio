@@ -3,6 +3,7 @@ import { Instrument_Sans, Inter_Tight, JetBrains_Mono, Instrument_Serif } from "
 import { site } from "@/lib/site";
 import Analytics from "@/components/Analytics";
 import Visits from "@/components/Visits";
+import Dot from "@/components/dot/Dot";
 import "./globals.css";
 
 // Variable fonts: one file per family covers every weight the designs use.
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {children}
         <Analytics />
         <Visits />
+        <Dot />
       </body>
     </html>
   );
