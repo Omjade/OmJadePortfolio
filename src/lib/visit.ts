@@ -30,6 +30,9 @@ export function channelOf(host: string, utmMedium = ""): string {
   return groups.find(([re]) => re.test(host))?.[1] ?? "Other sites";
 }
 
+// Pages where a visitor joins, books, buys or writes. Clicks that lead there are counted as button clicks.
+export const isGoal = (p: string) => /^\/(community|contact|starter-kit|labs\/(book|contact)|store\/[\w-]+)\/?$/.test(p);
+
 export const deviceOf = (ua: string) => (/ipad|tablet|(android(?!.*mobile))/i.test(ua) ? "Tablet" : /mobi|iphone|android/i.test(ua) ? "Phone" : "Computer");
 export const isBot = (ua: string) => !ua || /bot|crawl|spider|slurp|preview|headless|lighthouse|monitor|curl|wget|python|axios|node/i.test(ua);
 export const cleanPath = (p: unknown) => (typeof p === "string" && /^\/[\w\-./]{0,199}$/.test(p) && !/^\/(admin|api)(\/|$)/.test(p) ? p.replace(/(.)\/$/, "$1") : null);

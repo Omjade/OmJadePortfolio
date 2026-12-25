@@ -40,6 +40,9 @@ export async function analyse(days: number) {
       (SELECT count(*) FROM messages m WHERE m.page = v.path AND m.created_at > ${since})::int messages
     FROM visits v WHERE v.created_at > ${since} GROUP BY v.path ORDER BY views DESC, v.path LIMIT 200`);
   const clicks = await q<N & { path: string }>(sql`SELECT target k, path, count(*)::int n FROM visits WHERE kind = 'click' AND created_at > ${since} GROUP BY 1, 2 ORDER BY n DESC LIMIT 15`);
+  const buttons = await q<N & { path: string }>(sql`SELECT target k, path, count(*)::int n FROM visits WHERE kind = 'button' AND created_at > ${since} GROUP BY 1, 2 ORDER BY n DESC LIMIT 25`);
+  const leads = await q<{ page: string; kind: string; first: string | null; came: string | null; n: number }>(sql`
+    SELECT coalesce(page, '/') page, kind, utm->>'first_page' "first", utm->>'came_from' came, count(*)::int n FROM events WHERE kind IN ('signup', 'contact') AND created_at > ${since} GROUP BY 1, 2, 3, 4 ORDER BY n DESC LIMIT 25`);
   const areaRows = await q<{ area: string; views: number; visits: number; clicks: number }>(sql`
     SELECT area, count(*) FILTER (WHERE kind = 'view')::int views, count(*) FILTER (WHERE entry)::int visits, count(*) FILTER (WHERE kind = 'click')::int clicks FROM visits WHERE created_at > ${since} GROUP BY area`);
   const formRows = await q<{ page: string; kind: string; n: number }>(sql`SELECT coalesce(page, '/') page, kind, count(*)::int n FROM events WHERE kind IN ('signup', 'contact') AND created_at > ${since} GROUP BY 1, 2`);
@@ -61,7 +64,7 @@ export async function analyse(days: number) {
     communityViews: area("community").views, communityClicks: out("skool"),
     daysSincePost: posts.length ? Math.floor((Date.now() - posts[0].published.getTime()) / 86_400_000) : 99,
   });
-  return { t, daily, channels, referrers, campaigns, countries, devices, pages, clicks, area, formRows, out, steps };
+  return { t, daily, channels, referrers, campaigns, countries, devices, pages, clicks, buttons, leads, area, formRows, out, steps };
 }
 
 export async function pageNumbers(days: number) {

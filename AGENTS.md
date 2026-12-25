@@ -33,7 +33,7 @@ Next.js 16 (App Router), React 19, TypeScript. Before changing framework code, r
 9. When you add an environment key, form list or scheduled job, `tests/alignment.test.ts` checks that code, docs and settings still match.
 
 10. Post addresses are `/blog/<niche>/<title>` (niche = `path` in `src/content/taxonomy.ts`). Use `post.url` and `categoryUrl()`, never a hand-written address.
-11. Visits are counted without cookies, visitor IDs or stored IP addresses (`src/lib/visit.ts`, `src/app/api/hit/`). Keep it that way, and keep `/privacy` true.
+11. Visits are counted without cookies, visitor IDs or stored IP addresses (`src/lib/visit.ts`, `src/app/api/hit/`). Keep it that way, and keep `/privacy` true. A form also sends the first page of the visit (`src/lib/arrival.ts`, memory only).
 12. `/admin` opens only with Om's password and phone code (`src/server/signin.ts`). There is no other way in, also not in development. Every admin page and action checks the session itself. New form or job routes must use the guards in `src/server/guard.ts`; new outside scripts or embeds need a line in the CSP in `next.config.ts`.
 
 13. Industry pages live at `/labs/ai-for-<id>`, country pages at `/labs/ai-automation-agency-<country>`. Name an address after what people search for.

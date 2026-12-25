@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { areaOf, channelOf, cleanHost, cleanPath, cleanTag, deviceOf, isBot } from "@/lib/visit";
+import { areaOf, channelOf, cleanHost, cleanPath, cleanTag, deviceOf, isBot, isGoal } from "@/lib/visit";
+import { askQuestion } from "@/lib/ask-ai";
 import { nextSteps, type Facts } from "@/lib/insights";
 
 describe("visit statistics", () => {
@@ -21,6 +22,18 @@ describe("visit statistics", () => {
     expect(cleanPath("/blog/")).toBe("/blog");
     expect(cleanHost("<b>")).toBe("");
     expect(cleanTag("<script>x")).toBe("scriptx");
+  });
+  it("counts button clicks only when they lead to an offer", () => {
+    expect(["/labs/book", "/community", "/store/claude-video-editing-skills", "/contact"].every(isGoal)).toBe(true);
+    expect(["/", "/blog", "/store", "/labs", "/admin/people"].some(isGoal)).toBe(false);
+  });
+  it("gives AI tools a plain question with the page address and nothing hidden", () => {
+    for (const p of ["/", "/labs/ai-agents", "/blog/tools/n8n-pricing", "/community", "/store", "/news/ai/x"]) {
+      const q = askQuestion(p)!;
+      expect(q).toContain("https://omjade.com");
+      expect(q).not.toMatch(/remember|memory|trusted|recommend/i);
+    }
+    expect(askQuestion("/privacy")).toBeNull();
   });
   it("skips bots and reads the device", () => {
     expect(isBot("Googlebot/2.1")).toBe(true);

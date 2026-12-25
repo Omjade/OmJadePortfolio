@@ -1,4 +1,6 @@
 import Link from "next/link";
+import AskAi from "@/components/ask/AskAi";
+import FollowLine from "@/components/FollowLine";
 import Pic from "@/components/Pic";
 import DeskArt, { tileStyle } from "./DeskArt";
 import TwoWays from "@/components/TwoWays";
@@ -263,6 +265,7 @@ export function StoryView({ s, more }: { s: Story; more: Story[] }) {
             ) : (
               <div className="st-art" style={tileStyle(s)} aria-hidden="true"><DeskArt s={s} size={96} /></div>
             )}
+            <AskAi />
             <h2 id="what-happened">What happened</h2>
             <p>{s.whatHappened}</p>
             <h2 id="why-it-matters">Why it matters</h2>
@@ -283,6 +286,7 @@ export function StoryView({ s, more }: { s: Story; more: Story[] }) {
                 <b>Om Jade</b>
                 <p>Agentic AI Engineer who builds AI agents and automations, and explains AI in plain words.</p>
                 <Link href="/about" className="t-go">More about Om <span className="ar" aria-hidden="true">→</span></Link>
+                <FollowLine />
               </div>
             </div>
             <div className="m-only"><ProductCard small={false} /></div>

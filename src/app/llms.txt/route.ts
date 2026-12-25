@@ -17,6 +17,15 @@ export function GET() {
     "",
     `> ${site.oneLine}`,
     "",
+    ...block("About Om Jade", [
+      `- Full name: ${site.legalName}, known online as Om Jade and omjade`,
+      "- Work: Agentic AI Engineer who builds AI agents, automations and apps powered by large language models",
+      "- Teaches: AI in plain words, through videos, blog posts and checked AI news",
+      "- Founder of Jade AI Labs, an AI automation agency for businesses worldwide",
+      "- Host of Modern AI Society, an online community for people learning AI by building with it",
+      "- Education: B.Tech in Artificial Intelligence and Data Science",
+      `- Based in ${site.location.city}, India. Contact: ${site.email}`,
+    ]),
     ...block("Key pages", [
       item("Home", "/", "AI & tech content creator and Agentic AI Engineer"),
       item("About", "/about", "who Om Jade is, and what Om builds and believes"),

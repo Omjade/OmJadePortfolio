@@ -5,6 +5,8 @@ import { checkEmail, type List } from "@/lib/rules";
 import { submitForm } from "./submit";
 import { attachTurnstile } from "./turnstile";
 import { track } from "./track";
+import { followLinks } from "@/content/socials";
+import "../follow-line.css";
 
 type Props = {
   list: List;
@@ -59,6 +61,11 @@ export default function SubscribeForm({ list, source, children, className, style
       <p role="status" aria-live="polite" style={{ margin: 0, minHeight: state.kind === "idle" ? 0 : undefined, fontSize: 14, fontWeight: 600, ...statusStyle }}>
         {state.kind === "sending" ? "Sending..." : state.message}
       </p>
+      {state.kind === "ok" && list !== "links" && (
+        <p className="follow-after" style={statusStyle}>
+          Follow me too: {followLinks().map((s, i) => <span key={s.brand}>{i > 0 && " · "}<a href={s.href} target="_blank" rel="noopener noreferrer me">{s.name}</a></span>)}
+        </p>
+      )}
     </form>
   );
 }

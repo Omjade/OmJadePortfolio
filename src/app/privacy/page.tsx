@@ -9,15 +9,15 @@ export default function Privacy() {
     <LegalPage
       title="Privacy Policy"
       path="/privacy"
-      updated="22 December 2026"
+      updated="25 December 2026"
       intro={`This page explains what omjade.com collects, why, and what you can do about it. The site is run by Om Jade, based in ${site.location.city}, India. Questions: ${site.email}.`}
       sections={[
         { h: "What we collect", p: [{ list: [
           "Your email address, and your name if you give it, when you sign up for an email or send a message.",
           "What you write in the contact form, and the company and link if you add them.",
-          "Which page and form you used, and campaign tags in the link you followed (for example utm_source), so we know which pages help.",
+          "Which page and form you used, and campaign tags in the link you followed (for example utm_source), so we know which pages help. A form also sends the first page you opened on that visit and the site you came from.",
           "A record of what you agreed to and when (consent record).",
-          "Anonymous visit counts: the page, the site you came from, the country, the kind of device and clicks on outside links. We do not store your IP address or give you an ID, so a visit can't be linked to you. If your browser sends a Global Privacy Control signal, we count nothing.",
+          "Anonymous visit counts: the page, the site you came from, the country, the kind of device, and clicks on outside links and on buttons that lead to our offers. We do not store your IP address or give you an ID, so a visit can't be linked to you. If your browser sends a Global Privacy Control signal, we count nothing.",
           "Bookings and purchases made through Cal.com, Gumroad or Skool, so all your requests are in one place.",
         ] }, "We do not collect payment card details. Payments happen on Gumroad or Skool."] },
         { h: "Why we use it", p: [{ list: [

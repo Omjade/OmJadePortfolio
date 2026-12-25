@@ -1,6 +1,7 @@
 import Link from "next/link";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
+import FollowLine from "@/components/FollowLine";
 import { pageMeta } from "@/lib/seo";
 import "./thanks.css";
 
@@ -32,6 +33,7 @@ export default async function Thanks({ searchParams }: { searchParams: Promise<R
             <Link href="/" className="oj-btn">Back to the homepage <span className="ar" aria-hidden="true">→</span></Link>
           )}
         </div>
+        {!error && <FollowLine text="While you are here, follow me for short AI videos" />}
       </main>
       <SiteFooter />
     </>

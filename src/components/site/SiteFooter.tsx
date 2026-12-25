@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { isLive, type SectionKey } from "@/lib/sections";
 import { site } from "@/lib/site";
+import AskAi from "@/components/ask/AskAi";
 import BrandIcon, { type Brand } from "@/components/BrandIcon";
 import Year from "@/components/Year";
 import "./site.css";
@@ -84,6 +85,7 @@ export default function SiteFooter() {
             );
           })}
         </div>
+        <AskAi footer />
         <p className="oj-wordmark" aria-hidden="true">
           omjade<span>.</span>
         </p>

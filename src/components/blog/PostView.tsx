@@ -4,6 +4,8 @@ import PostCard from "./PostCard";
 import AgentLoop from "./AgentLoop";
 import TocSpy from "./TocSpy";
 import AdSlot from "./AdSlot";
+import AskAi from "@/components/ask/AskAi";
+import FollowLine from "@/components/FollowLine";
 import { CommunityMini, CommunityOffer, EmailOffer, LabsMini, LabsOffer, ProductCard } from "./Offers";
 import { ReelCard } from "@/components/Reels";
 import { reelFor } from "@/content/videos";
@@ -67,6 +69,7 @@ export default function PostView({ post, relatedPosts }: { post: Post; relatedPo
             <span className="mono">Key takeaways</span>
             <ul>{post.takeaways.map((t) => <li key={t}>{t}</li>)}</ul>
           </div>
+          <AskAi />
           {post.diagram === "agent-loop" && <AgentLoop />}
           {post.hero && (
             <figure className="fig">
@@ -118,6 +121,7 @@ export default function PostView({ post, relatedPosts }: { post: Post; relatedPo
               <b>Om Jade</b>
               <p>Agentic AI Engineer who builds AI agents and automations, and explains AI in plain words.</p>
               <Link href="/about" className="t-go">More about Om <span className="ar" aria-hidden="true">→</span></Link>
+              <FollowLine business={business} />
             </div>
           </div>
           <div className="m-only">

@@ -1,3 +1,6 @@
+import Link from "next/link";
+import FollowLine from "@/components/FollowLine";
+import { allPosts } from "@/content/blog";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 import { CommunityOffer, LabsOffer, ProductCard } from "@/components/blog/Offers";
@@ -41,6 +44,26 @@ const days = [
   "Write down what saved you time. Keep two habits and drop the rest.",
 ];
 
+// Our own guides that go with each part. A post that is not published is left out, so there are no dead links.
+const guides = {
+  courses: ["what-is-an-ai-agent", "how-to-become-an-ai-engineer"],
+  tools: ["chatgpt-vs-claude-vs-gemini-vs-perplexity", "how-to-use-notebooklm"],
+  prompts: ["chatgpt-custom-instructions", "ai-hallucinations"],
+  build: ["n8n-ai-email-assistant", "n8n-pricing"],
+  safety: ["ai-policy-template"],
+};
+
+function ReadNext({ part }: { part: keyof typeof guides }) {
+  const posts = guides[part].map((slug) => allPosts().find((p) => p.slug === slug)).filter((p) => p !== undefined);
+  if (!posts.length) return null;
+  return (
+    <div className="kit-next">
+      <b>{part === "build" ? "Want every step in detail?" : "Read next"}</b>
+      {posts.map((p) => <Link key={p.slug} href={p.url}>{p.title}</Link>)}
+    </div>
+  );
+}
+
 export default function StarterKit() {
   return (
     <>
@@ -55,21 +78,25 @@ export default function StarterKit() {
           <h2>Free courses worth your time</h2>
           <p>All of them can be started for free. Certificates change, so check each site.</p>
           <div className="kit-grid">{courses.map((c) => <a key={c.t} className="kit-card" href={c.u} target="_blank" rel="noopener"><small>{c.by} · {c.l}</small><b>{c.t}</b><span>{c.d}</span></a>)}</div>
+          <ReadNext part="courses" />
         </section>
         <section id="tools">
           <h2>Tools to start with</h2>
           <p>Each has a free way to begin. You don&apos;t need a paid plan in week one.</p>
           <div className="kit-grid">{tools.map((c) => <a key={c.t} className="kit-card" href={c.u} target="_blank" rel="noopener"><svg aria-hidden="true" width="30" height="30"><use href={`/sprites/tools.svg#${c.i}`} /></svg><b>{c.t}</b><span>{c.d}</span></a>)}</div>
+          <ReadNext part="tools" />
         </section>
         <ProductCard small={false} />
         <section id="prompts">
           <h2>Six prompts to copy</h2>
           <p>Replace the [brackets] with your own words. More detail gives a better answer.</p>
           <div className="kit-grid">{prompts.map((c) => <div key={c.t} className="kit-card kit-prompt"><b>{c.t}</b><p>{c.p}</p></div>)}</div>
+          <ReadNext part="prompts" />
         </section>
         <section id="week">
           <h2>Your first seven days</h2>
           <ol className="kit-days">{days.map((d, i) => <li key={d}><b>Day {i + 1}</b><span>{d}</span></li>)}</ol>
+          <FollowLine text="Learning this week? Follow me for short AI videos" />
         </section>
         <section id="build">
           <h2>Your first automation</h2>
@@ -81,10 +108,12 @@ export default function StarterKit() {
             <li>Add a Gmail step that saves the reply as a draft. Do not let it send on its own.</li>
             <li>Send yourself three test emails and read every draft before you trust it.</li>
           </ol>
+          <ReadNext part="build" />
         </section>
         <section>
           <h2>Never share these with an AI tool</h2>
           <p>Passwords, bank details, customer records or anything you signed an agreement to keep private. When in doubt, leave it out.</p>
+          <ReadNext part="safety" />
         </section>
         <section id="next">
           <h2>Ready for more than a kit?</h2>

@@ -1,0 +1,14 @@
+.follow-line { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; padding-top: 16px; border-top: 1px solid #DEDED9; }
+.follow-line > span { font: 600 15px/1.4 var(--f-sans); color: #3A3B3F; }
+.follow-line > div { display: flex; flex-wrap: wrap; gap: 8px; }
+:root:root .follow-line a { display: inline-flex; align-items: center; gap: 8px; box-sizing: border-box; min-height: 44px; padding: 0 15px; border: 1px solid #D3D3CD; border-radius: 999px; background: #FFF; color: #0E0E0E; font: 600 14.5px/1 var(--f-sans); text-decoration: none; transition: background .2s ease, color .2s ease; }
+:root:root .follow-line a:hover { background: #0E0E0E; color: #FFF; }
+.thanks .follow-line { align-items: center; margin-top: 18px; padding-top: 26px; }
+.thanks .follow-line > div { justify-content: center; }
+/* After an email signup: plain links that take the colour of the form they sit in */
+:root:root .follow-after { margin: 0; font-size: 14px; line-height: 1.9; }
+:root:root .follow-after a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 600px) {
+  .follow-line > div { gap: 6px; }
+  :root:root .follow-line a { flex: 1 1 auto; justify-content: center; gap: 5px; padding: 0 6px; font-size: 14px; }
+}

@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { countries, guides, industries, services } from "@/content/labs";
 import { site } from "@/lib/site";
+import AskAi from "@/components/ask/AskAi";
 import Year from "@/components/Year";
 import LabsMenu from "./LabsMenu";
 import "./labs-kit.css";
@@ -80,6 +81,7 @@ export function LabsFooter() {
             <Link href="/blog/topic/ai-for-business">AI for business</Link>
           </div>
         </div>
+        <AskAi footer />
         <div className="lk-big" aria-hidden="true" />
         <div className="lk-end">
           <div>© <Year /> Jade AI Labs. A studio by <Link href="/about">Om Jade</Link>.</div>

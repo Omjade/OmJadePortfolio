@@ -136,6 +136,28 @@ export default async function Analysis({ searchParams }: { searchParams: Promise
       </section>
 
       <section className="adm-panel">
+        <h2>Where leads come from</h2>
+        <table>
+          <thead><tr><th>Lead</th><th>Form was on</th><th>First page of the visit</th><th>Came from</th><th>Count</th></tr></thead>
+          <tbody>
+            {a.leads.map((l, i) => <tr key={i}><td>{l.kind === "signup" ? "Email signup" : "Message or audit"}</td><td>{l.page}</td><td>{l.first ?? "Unknown"}</td><td>{l.came ?? "Unknown"}</td><td>{num(Number(l.n))}</td></tr>)}
+            {!a.leads.length && <tr><td colSpan={5} className="adm-muted">No signups or messages in this period.</td></tr>}
+          </tbody>
+        </table>
+      </section>
+
+      <section className="adm-panel">
+        <h2>Button clicks to your offers</h2>
+        <table>
+          <thead><tr><th>Leads to</th><th>From page</th><th>Clicks</th></tr></thead>
+          <tbody>
+            {a.buttons.map((c) => <tr key={c.k + c.path}><td>{c.k}</td><td>{c.path}</td><td>{num(Number(c.n))}</td></tr>)}
+            {!a.buttons.length && <tr><td colSpan={3} className="adm-muted">No clicks yet.</td></tr>}
+          </tbody>
+        </table>
+      </section>
+
+      <section className="adm-panel">
         <h2>Clicks to outside sites</h2>
         <table>
           <thead><tr><th>To</th><th>From page</th><th>Clicks</th></tr></thead>

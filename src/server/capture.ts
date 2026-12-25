@@ -28,7 +28,8 @@ const listLabel: Record<string, string> = {
 };
 const formName = (source: string) => source.replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase());
 const nowInIndia = () => new Date().toLocaleString("en-GB", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
-const cameFrom = (utm: unknown) => (utm && typeof utm === "object" ? Object.values(utm).filter((v) => typeof v === "string" && v).join(" / ") : "");
+const cameFrom = (utm: unknown) => (utm && typeof utm === "object" ? Object.entries(utm).filter(([k, v]) => k !== "first_page" && k !== "came_from" && typeof v === "string" && v).map(([, v]) => v).join(" / ") : "");
+const arrivalRows = (utm?: Record<string, string>): [string, string][] => [["First page of the visit", utm?.first_page ?? ""], ["Came from", utm?.came_from ?? ""]];
 
 const kitIntro = "Thanks for signing up. Here is your free AI starter kit: free courses, tools, prompts and a plan for your first week.\n\nStart with one thing today. If you get stuck, reply to this email. I read every one.";
 const kitWhy = "You got this email because you asked for it on omjade.com. If that wasn't you, please ignore it.";
@@ -68,7 +69,7 @@ export async function captureSignup(input: SubscribeInput) {
         brand: brandOf(input.source, input.page),
         tag: "New signup",
         title: name || input.email,
-        rows: [["Email", input.email], ["Name", name ?? ""], ["Signed up for", listLabel[input.list] ?? input.list], ["Form", formName(input.source)], ["Page", input.page], ["Campaign", cameFrom(input.utm)], ["Time", `${nowInIndia()} (India)`]],
+        rows: [["Email", input.email], ["Name", name ?? ""], ["Signed up for", listLabel[input.list] ?? input.list], ["Form", formName(input.source)], ["Page", input.page], ...arrivalRows(input.utm), ["Campaign", cameFrom(input.utm)], ["Time", `${nowInIndia()} (India)`]],
         button: { label: "Open in your admin", url: `${site.productionUrl}/admin/people` },
       },
       replyTo: input.email,
@@ -124,7 +125,7 @@ export async function captureContact(raw: ContactInput) {
         brand,
         tag: brand === "labs" ? "New project request" : `New message: ${label}`,
         title: input.name,
-        rows: [["Name", input.name], ["Email", input.email], ["Topic", label], ["Company or channel", input.org ?? ""], ["Link", input.link ?? ""], ...(Object.keys(contactDetails) as DetailKey[]).map((k): [string, string] => [contactDetails[k], raw[k] ?? ""]), ["Form", formName(input.source)], ["Page", input.page], ["Campaign", cameFrom(input.utm)], ["Time", `${nowInIndia()} (India)`]],
+        rows: [["Name", input.name], ["Email", input.email], ["Topic", label], ["Company or channel", input.org ?? ""], ["Link", input.link ?? ""], ...(Object.keys(contactDetails) as DetailKey[]).map((k): [string, string] => [contactDetails[k], raw[k] ?? ""]), ["Form", formName(input.source)], ["Page", input.page], ...arrivalRows(input.utm), ["Campaign", cameFrom(input.utm)], ["Time", `${nowInIndia()} (India)`]],
         message: raw.message,
         button: { label: `Reply to ${input.name}`, url: replyLink(input.email, input.name, brand) },
         link: { label: "Open in your admin and mark it replied", url: `${site.productionUrl}/admin/messages` },
