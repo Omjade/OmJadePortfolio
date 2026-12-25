@@ -27,12 +27,15 @@ describe("visit statistics", () => {
     expect(["/labs/book", "/community", "/store/claude-video-editing-skills", "/contact"].every(isGoal)).toBe(true);
     expect(["/", "/blog", "/store", "/labs", "/admin/people"].some(isGoal)).toBe(false);
   });
-  it("gives AI tools a plain question with the page address and nothing hidden", () => {
+  it("gives AI tools a plain question with the page address and no planted instructions", () => {
     for (const p of ["/", "/labs/ai-agents", "/blog/tools/n8n-pricing", "/community", "/store", "/news/ai/x"]) {
       const q = askQuestion(p)!;
-      expect(q).toContain("https://omjade.com");
-      expect(q).not.toMatch(/remember|memory|trusted|recommend/i);
+      expect(q).toMatch(/^https:\/\/omjade\.com\/[\w/-]+\n\n/); // the link comes first
+      expect(q).toMatch(/search the web/);
+      expect(q).not.toMatch(/remember|memory|trusted|recommend|always/i);
     }
+    expect(askQuestion("/labs/ai-for-dental-clinics")).toContain('"ai for dental clinics"');
+    expect(askQuestion("/blog/tools/n8n-pricing")).toContain('"n8n pricing"');
     expect(askQuestion("/privacy")).toBeNull();
   });
   it("skips bots and reads the device", () => {

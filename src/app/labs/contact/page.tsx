@@ -2,6 +2,7 @@ import JsonLd from "@/components/JsonLd";
 import { LabsShell } from "@/components/labs/LabsKit";
 import LabsForm from "@/components/labs/LabsForm";
 import { breadcrumbs, graph, pageMeta } from "@/lib/seo";
+import { site } from "@/lib/site";
 import { labsOrg } from "@/lib/labs-seo";
 import "@/designs/labs-service/labs-service.css";
 
@@ -31,6 +32,10 @@ export default function LabsContact() {
             <ol className="lt-next">
               {next.map(([t, d], i) => <li key={t}><i aria-hidden="true">{i + 1}</i><span><b>{t}</b>{d}</span></li>)}
             </ol>
+            <p className="lt-mail">
+              <span>Prefer email? Write to us directly.</span>
+              <a href={`mailto:${site.email}?subject=${encodeURIComponent("Project for Jade AI Labs")}`}>{site.email}</a>
+            </p>
           </div>
           <LabsForm source="labs-contact" full title="Your project" button="Send my request" />
         </section>

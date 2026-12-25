@@ -9,11 +9,11 @@ export default function AskLinks({ icons, footer }: { icons: Record<string, Reac
   const q = askQuestion(path);
   if (!q || (footer && /^\/(blog(?!\/topic)|news(?!\/weekly))\/[\w-]+\/[\w-]+$/.test(path))) return null;
   const copy = () => {
-    navigator.clipboard?.writeText(q).then(() => setNote("Question copied. Paste it into Gemini."), () => setNote("Copy the question above and paste it into Gemini."));
+    navigator.clipboard?.writeText(q).then(() => setNote("Question copied. Paste it into Gemini."), () => setNote(`Ask Gemini this: ${q}`));
   };
   return (
     <aside className={`ask-ai${footer ? " in-footer" : ""}`} aria-label="Ask AI about this page">
-      <p className="ask-t"><b>{path === "/" || path === "/about" ? "Ask AI about Om Jade" : "Ask AI about this page"}</b><span>&ldquo;{q}&rdquo;</span></p>
+      <p className="ask-t"><b>{path === "/" || path === "/about" ? "Ask AI about Om Jade" : "Ask AI about this page"}</b><span>Pick your favourite AI tool. Your question is ready to send.</span></p>
       <div className="ask-l">
         {askTools.map((t) => (
           <a key={t.id} href={t.url(q)} target="_blank" rel="noopener noreferrer" onClick={"copy" in t ? copy : undefined} title={"copy" in t ? "Copies the question and opens Gemini" : undefined}>
