@@ -121,7 +121,7 @@ export default function Pg({ product }: { product?: Product }) {
                   $29
                 </b>
                 <span>
-                  one-time · ZIP about 32 MB
+                  one-time · ZIP about 32 MB · final sale
                 </span>
               </div>
               <a href="https://omjade.gumroad.com/l/claude-video-editing-skills" className="btn dark big" target="_blank" rel="noopener">

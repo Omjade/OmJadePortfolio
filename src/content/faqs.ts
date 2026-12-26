@@ -19,5 +19,6 @@ export const productFaq: Record<string, QA[]> = {
     { q: "What do I need?", a: "An AI assistant that supports Agent Skills and can run code, like Claude Code or the Claude desktop app with code execution, plus free tools: ffmpeg and Python 3.10+." },
     { q: "Does it add music?", a: "No. It adds sound design and leaves headroom so you can add your own licensed music." },
     { q: "Can I use it for client videos?", a: "Yes, for unlimited personal and client videos. Resale or redistribution of the files is not allowed." },
+    { q: "Can I get a refund?", a: "No. It is an instant download, so all sales are final. If a file is missing or won't open, email me and I'll send you a working copy." },
   ],
 };

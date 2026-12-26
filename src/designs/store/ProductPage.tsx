@@ -12,7 +12,7 @@ export default function ProductPage({ p }: { p: Product }) {
           <h1>{p.name}</h1>
           <p className="pk-d">{p.about}</p>
           <div className="buy">
-            <div><b>${p.price}</b><span>one-time · instant download</span></div>
+            <div><b>${p.price}</b><span>one-time · instant download · final sale</span></div>
             <a href={p.url} className="btn dark big" target="_blank" rel="noopener">Buy on Gumroad <span className="ar" aria-hidden="true">→</span></a>
           </div>
           <dl className="dt">{p.tags.map((t) => <div key={t}><dt>Included</dt><dd>{t}</dd></div>)}</dl>

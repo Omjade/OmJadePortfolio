@@ -3,7 +3,7 @@ import { communityFaq } from "@/content/faqs";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbs, faqLd, graph, organization, pageMeta, personId } from "@/lib/seo";
+import { breadcrumbs, digitalSale, faqLd, graph, organization, pageMeta, personId } from "@/lib/seo";
 import { absolute, offers, site } from "@/lib/site";
 
 export const metadata = pageMeta({
@@ -15,7 +15,7 @@ export const metadata = pageMeta({
 
 export default function Community() {
   const c = offers.community;
-  const offer = (name: string, price: number, unitCode: string) => ({ "@type": "Offer", name, price, priceCurrency: "USD", url: absolute("/community#join"), availability: "https://schema.org/InStock", priceSpecification: { "@type": "UnitPriceSpecification", price, priceCurrency: "USD", unitCode, billingDuration: 1 } });
+  const offer = (name: string, price: number, unitCode: string) => ({ "@type": "Offer", name, price, priceCurrency: "USD", url: absolute("/community#join"), availability: "https://schema.org/InStock", priceSpecification: { "@type": "UnitPriceSpecification", price, priceCurrency: "USD", unitCode, billingDuration: 1 }, ...digitalSale });
   return (
     <>
       <JsonLd

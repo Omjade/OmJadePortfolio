@@ -77,4 +77,18 @@ export function breadcrumbs(items: { name: string; path: string }[]) {
 export const graph = (...nodes: object[]) => ({ "@context": "https://schema.org", "@graph": nodes });
 export { personId, orgId, websiteId };
 
+// Delivery and refunds for things sold online, as Google's product data asks. Both must match /refunds:
+// nothing is posted, so delivery is free and instant, and sales are final. Ratings go in only when real buyers gave them.
+const soldIn = ["US", "GB", "CA", "AU", "IN", "AE", "SG", "DE"];
+const noDays = { "@type": "QuantitativeValue", minValue: 0, maxValue: 0, unitCode: "DAY" };
+export const digitalSale = {
+  shippingDetails: {
+    "@type": "OfferShippingDetails",
+    shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "USD" },
+    shippingDestination: soldIn.map((addressCountry) => ({ "@type": "DefinedRegion", addressCountry })),
+    deliveryTime: { "@type": "ShippingDeliveryTime", handlingTime: noDays, transitTime: noDays },
+  },
+  hasMerchantReturnPolicy: { "@type": "MerchantReturnPolicy", applicableCountry: soldIn, returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted", merchantReturnLink: absolute("/refunds") },
+};
+
 export const faqLd = (items: { q: string; a: string }[]) => ({ "@type": "FAQPage", mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) });

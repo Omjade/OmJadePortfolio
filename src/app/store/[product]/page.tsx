@@ -5,7 +5,7 @@ import { productFaq } from "@/content/faqs";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbs, faqLd, graph, pageMeta, personId } from "@/lib/seo";
+import { breadcrumbs, digitalSale, faqLd, graph, pageMeta, personId } from "@/lib/seo";
 import { absolute, offers } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -40,7 +40,7 @@ export default async function Product({ params }: { params: Promise<{ product: s
             brand: { "@type": "Brand", name: "Om Jade" },
             manufacturer: { "@id": personId },
             category: "Digital product",
-            offers: { "@type": "Offer", price: p.price, priceCurrency: p.currency, url: absolute(`/store/${p.slug}`), availability: "https://schema.org/InStock" },
+            offers: { "@type": "Offer", price: p.price, priceCurrency: p.currency, url: absolute(`/store/${p.slug}`), availability: "https://schema.org/InStock", ...digitalSale },
           },
           ...(productFaq[p.slug] ? [faqLd(productFaq[p.slug])] : []),
           breadcrumbs([{ name: "Store", path: "/store" }, { name: p.name, path: `/store/${p.slug}` }]),

@@ -21,7 +21,7 @@ const pages: { path: string; updated: string; priority: number; show?: boolean }
   { path: "/labs", updated: "2026-12-22", priority: 0.9, show: live.labs },
   { path: "/privacy", updated: "2026-12-22", priority: 0.2 },
   { path: "/terms", updated: "2026-12-22", priority: 0.2 },
-  { path: "/refunds", updated: "2026-12-22", priority: 0.2 },
+  { path: "/refunds", updated: "2026-12-26", priority: 0.2 },
   { path: "/disclosure", updated: "2026-12-22", priority: 0.2 },
 ];
 
